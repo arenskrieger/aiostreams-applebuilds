@@ -23,13 +23,21 @@
       ],
       "versions": [
         {
+          "version": "1.4.9",
+          "date": "2026-12-16T14:06:41Z",
+          "localizedDescription": "What's new in v1.4.9\r\n\r\n📱 iPhone and iPad\r\n- Your own subtitle font works. A font picked in Settings → Subtitles → Font file now shows up in subtitles. Before, the setting changed but subtitles stayed in the system font. ASS subtitles keep their own fonts unless Override styled is on.\r\n- Picture in Picture stays off when you turn it off. With Picture in Picture off under Leaving the app (Settings → Player), iOS could still open the window by itself when you swiped home. Now it can't.\r\n- Firmer haptics for choices. Picking a tab, flipping a switch, changing a filter or a sort order now gives a light tap.",
+          "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.4.9/AIOStreams.ipa",
+          "size": 24707883,
+          "minOSVersion": "18.0",
+          "sha256": "4cd139fc12ddc2bf0563ea14eac9fc7ec02d03f6819d0dda15bead14db54f841"
+        },
+        {
           "version": "1.4.8",
           "date": "2026-12-16T00:57:06Z",
           "localizedDescription": "What's new in v1.4.8\r\n\r\n📱 iPhone and iPad\r\n- New \"Leaving the app\" settings (Settings → Player), the same as the Android app has:\r\n  - Picture in Picture: turn the video opening in a small window by itself when you leave the app on or off. The player's Picture in Picture button works either way.\r\n  - Play in the background: keeps the sound playing when you leave the app or lock the screen.\r\n\r\n> ⚠️ Heads up: Play in the background is off by default, as on Android. Locking your screen or leaving the app mid-video now pauses it, unless it goes into Picture in Picture. Turn the switch on to keep the sound going, as before.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.4.8/AIOStreams.ipa",
           "size": 24696121,
-          "minOSVersion": "18.0",
-          "sha256": "d6cef7f15eb03ad27ea4f1deb909107d873fde6e9b943e61c36063daf0355bb9"
+          "minOSVersion": "18.0"
         },
         {
           "version": "1.4.7",
