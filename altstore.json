@@ -23,13 +23,21 @@
       ],
       "versions": [
         {
+          "version": "1.5.0",
+          "date": "2026-12-17T05:04:45Z",
+          "localizedDescription": "What's new in v1.5.0\r\n\r\n📱 iPhone and iPad\r\n- Runs on iOS and iPadOS 17.4 and later again. The app needed iOS 18 before, so older iPads on 17.x can install it now.\r\n- Installs on iOS 17.4 to 25 again. Some of the app's playback libraries wrongly said they needed iOS 26, which could stop the app installing on older systems.\r\n- Swipe back works on iPad in any window. Swiping in from the edge of a title's page now goes back to where you were, even when the app isn't full screen (windowed apps, Stage Manager, Split View, Slide Over).\r\n\r\n📺 Apple TV\r\n- Runs on tvOS 17.4 and later again, down from tvOS 18.\r\n\r\n🎬 Both apps\r\n- Player engine update: seeking again while a seek is still loading no longer gets stuck, seek-bar previews appear faster, and fewer hitches when your audio output changes.",
+          "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.5.0/AIOStreams.ipa",
+          "size": 24717277,
+          "minOSVersion": "17.4",
+          "sha256": "9b4a1985c8aab6f0873c81c962f04986d4534e73bc70af708d1202c6cdded42a"
+        },
+        {
           "version": "1.4.9",
           "date": "2026-12-16T14:06:41Z",
           "localizedDescription": "What's new in v1.4.9\r\n\r\n📱 iPhone and iPad\r\n- Your own subtitle font works. A font picked in Settings → Subtitles → Font file now shows up in subtitles. Before, the setting changed but subtitles stayed in the system font. ASS subtitles keep their own fonts unless Override styled is on.\r\n- Picture in Picture stays off when you turn it off. With Picture in Picture off under Leaving the app (Settings → Player), iOS could still open the window by itself when you swiped home. Now it can't.\r\n- Firmer haptics for choices. Picking a tab, flipping a switch, changing a filter or a sort order now gives a light tap.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.4.9/AIOStreams.ipa",
           "size": 24707883,
-          "minOSVersion": "18.0",
-          "sha256": "4cd139fc12ddc2bf0563ea14eac9fc7ec02d03f6819d0dda15bead14db54f841"
+          "minOSVersion": "17.4"
         },
         {
           "version": "1.4.8",
@@ -37,7 +45,7 @@
           "localizedDescription": "What's new in v1.4.8\r\n\r\n📱 iPhone and iPad\r\n- New \"Leaving the app\" settings (Settings → Player), the same as the Android app has:\r\n  - Picture in Picture: turn the video opening in a small window by itself when you leave the app on or off. The player's Picture in Picture button works either way.\r\n  - Play in the background: keeps the sound playing when you leave the app or lock the screen.\r\n\r\n> ⚠️ Heads up: Play in the background is off by default, as on Android. Locking your screen or leaving the app mid-video now pauses it, unless it goes into Picture in Picture. Turn the switch on to keep the sound going, as before.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.4.8/AIOStreams.ipa",
           "size": 24696121,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "1.4.7",
@@ -45,7 +53,7 @@
           "localizedDescription": "What's new in v1.4.7\r\n\r\n📱 iPhone and iPad\r\n- Rewind live TV. A channel is now kept from when you tune to it, so you can rewind and fast forward, with a seek bar over what's kept and Go live to get back. Set how far back in Settings → Player → Live TV → Rewind (off to 2 hours, 30 minutes by default). It uses up to a quarter of your free space, so a fuller device or a high-quality channel keeps less.\r\n- Long-press a channel in the guide or the channel list for Watch live, Play from the start when the programme on now has catch-up, and Add favourite or Remove favourite.\r\n- Catch-up is much more reliable:\r\n  - a programme played from the start keeps playing while it's still on air, and moves on to the live channel when it catches up;\r\n  - seeks land on the second you picked, not the start of that minute;\r\n  - a stream that drops out picks up where it was, skipping a minute past a stretch the provider can't send;\r\n  - your subtitles and audio track stay as they were after a seek, and switching audio track works;\r\n  - added subtitles stay in time after seeking;\r\n  - programmes the server gives no length for get all of this too, and seek bar pictures work.\r\n- Haptic feedback. A light tap as you pick a tab, flip a switch or long-press, as in iOS's own apps. Turn it off in Settings → Interface → Haptic feedback.\r\n- No more accidental zooming with a pinch or double tap.\r\n- Outside players work better:\r\n  - Infuse shows the title, with the episode for an episode, instead of the file name;\r\n  - SenPlayer and VidHub are new choices;\r\n  - Infuse, SenPlayer, VidHub and Outplayer bring you back to the app when you're done.\r\n- Trailers keep their captions. Trailers now play on Apple's own player, which keeps the captions some trailer files carry; before, they were lost. With Subtitles on Always they show in your language, otherwise they follow iOS's caption settings.\r\n- Remember brightness: a new switch in Settings → Player → Controls. The player opens at the brightness you last set in it, and leaving the player still puts your screen's brightness back.\r\n\r\n🔧 Both apps\r\n- Player engine: AetherEngine 7.83.1, with Mickey's improvements on top:\r\n  - pressing play right after pausing an Atmos video resumes it;\r\n  - playback no longer stalls after a seek into a part of the video that's already downloaded.\r\n- Web app: updated to the latest upstream version (AIOStreams 2.39.2), with updated Catalan, Brazilian Portuguese and Swedish translations.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.4.7/AIOStreams.ipa",
           "size": 24695861,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "1.4.6",
@@ -53,7 +61,7 @@
           "localizedDescription": "What's new in v1.4.6\r\n\r\n📱 iPhone and iPad\r\n- Chapters work. A file's chapters now reach the player, so the Chapters button and the marks on the seek bar show up, and the chapter list shows its pictures.\r\n- Picture in Picture steps aside. Starting Picture in Picture from the player's button now takes you to the Home screen with the video in its window, instead of leaving an empty player behind. Coming back to the app brings the video back, as before.\r\n- Side panels are easier to close. The versions, episodes, chapters and channels panels keep their close button away from the screen's rounded corner, and no longer leave a wide empty band on the right in landscape.\r\n- Dialogs stay clear of the clock and home bar. Tall dialogs like the community browser, quick filters and badges no longer start under the status bar.\r\n- No full screen button on iPhone. The player already fills the screen there. iPad and Split View keep the button.\r\n\r\n📺 Apple TV\r\n- Custom themes look right:\r\n  - themes that colour the page background (like Nord Sway) no longer hide the backdrop\r\n  - top bars that themes pin in place (like the Netflix theme) no longer get stuck partway down the screen after scrolling a title page with its trailer playing\r\n  - the hero art's fade from the left (like in the Notflix theme) is smooth again instead of ending in a hard edge\r\n\r\n🔧 Other\r\n- The repo has a new name: aiostreams-applebuilds. Both apps' update checks and links point there now. Your AltStore and Apple TV sources keep working at their old addresses, so there's nothing to re-add. The new addresses are:\r\n  - iPhone and iPad: https://raw.githubusercontent.com/wizaarddlabs/aiostreams-applebuilds/altstore/altstore.json\r\n  - Apple TV: https://raw.githubusercontent.com/wizaarddlabs/aiostreams-applebuilds/altstore/altstore-tvos.json\r\n- Fixed the release build step that kept v1.4.5's AltStore sources from updating.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.4.6/AIOStreams.ipa",
           "size": 24652978,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "1.4.5",
@@ -61,7 +69,7 @@
           "localizedDescription": "AIOStreams for iPhone, iPad and Apple TV, together 🎉\r\n\r\nThis is the first release with both apps in one place. The Apple TV app is now Mickey's AIOStreamsTVOS, built and released here alongside the iPhone and iPad app, and Mickey works on the project directly. Both apps share one version number from now on, which is why this release jumps to 1.4.4.\r\n\r\n⚠️ Apple TV: one-time reinstall for some of you\r\n- If you used the Apple TV app from this repository: this release updates it in place to the new app.\r\n- If you installed AIOStreamsTVOS from Mickey's repository: delete it and install this one. Its app ID changed, so it can't update in place, and you'll need to sign in again. Future updates come from here: add https://raw.githubusercontent.com/wizaarddlabs/aiostreams-ios/altstore/altstore-tvos.json to your Apple TV sideloader.\r\n\r\niPhone and iPad\r\n- Streams pick up where you left off after time away. If you left the app mid-stream for a few minutes, the video could sit on its spinner until you closed it and played it again. It now reloads at the same spot by itself and waits paused. If iOS closed the page in the background, the stream also starts again where you were, not where you first pressed play.\r\n- More of the player settings now work. Some settings were shown but did nothing:\r\n  - Hardware decoding: turning it off plays the next video on the software player, as on Apple TV.\r\n  - Subtitle brightness over HDR: subtitles are dimmed by your chosen amount while the video is HDR10, HDR10+, HLG or Dolby Vision.\r\n  - Dolby Vision: turning it off plays Dolby Vision videos as their HDR10 or HLG picture. Profile 5 stays Dolby Vision.\r\n  - Dolby Vision profile 7 FEL: a new switch under Dolby Vision, on by default, as on Apple TV.\r\n- Settings the iPhone can't use are hidden. Surround passthrough, its formats, the Dolby Digital switch and cache size no longer show. iOS sends Dolby over AirPlay or HDMI by itself, and the player sizes its own buffer.\r\n\r\nApple TV\r\n- The home banner fades between titles. When the banner moves on to the next title by itself, the new artwork fades in over the old one, as on the web app, instead of cutting straight to it. The background behind a selected card fades the same way.\r\n- iPhone-style keyboards. The search field gets tvOS's one-row keyboard, with your results still in view behind it. Other fields (addresses, names, emails, filters, passwords and PINs) open tvOS's full-screen keyboard, as Apple's own apps do.\r\n- Upscaling: SD video uses super resolution then Lanczos, and 720p uses Lanczos alone, which keeps it sharp. A12 Apple TVs upscale SD too.\r\n- Updates now come from this repository. The app's update notice checks here and opens this repository's releases.\r\n\r\nBoth apps\r\n- Player engine: now AetherEngine 7.83.0 with Mickey's own improvements on top:\r\n  - movies start and resume sooner on slow connections, with more read ahead and faster forward seeks;\r\n  - live TV can start before the first segment has fully downloaded;\r\n  - a short network dropout (10 to 15 seconds) no longer stops a movie or a live channel;\r\n  - re-encoded TrueHD no longer drifts ahead of the picture over a long film;\r\n  - seeking back on a DTS or TrueHD track no longer stalls for seconds;\r\n  - sound no longer runs ahead of the picture on files whose audio timestamps drift;\r\n  - 7.1 sound from the software player uses the correct speaker layout;\r\n  - Atmos stops sending a silent stream while Picture in Picture is open;\r\n  - HD videos that played too bright now look right;\r\n  - live channels that switch video format mid-stream keep their picture;\r\n  - subtitle fixes: fonts in files with FLAC audio load at once, and empty ASS lines no longer stay on screen for 5 seconds.\r\n- Streaming engine: updated to v1.2.11, with usenet fixes for providers that reject sign-ins, encrypted split archives and reading files, and a fix for streams that can't be served.\r\n- Web app: updated to the latest upstream version (AIOStreams 2.39.1):\r\n  - search waits a moment after you stop typing and keeps the last results meanwhile;\r\n  - gamepad fixes;\r\n  - new translations;\r\n  - on Apple TV, the player's buttons no longer show tooltips, and the quick filter row scrolls like the season pills.\r\n\r\nThanks to Mickey for bringing his Apple TV app here ❤️",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.4.5/AIOStreams.ipa",
           "size": 24650024,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.18.3",
@@ -69,7 +77,7 @@
           "localizedDescription": "iPhone and iPad\r\n- Streams pick up where you left off after leaving the app. If you switched away mid-stream and came back a while later, the video sat there without loading until you closed it and played it again. It now reloads at the same spot by itself, and stays paused if it was paused.\r\n- Skipping to the next episode counts as watched. If you move on from the up-next prompt before the credits finish, the episode is now marked as watched.\r\n\r\nApple TV\r\n- Custom CSS goes much further. Themes can now style:\r\n  - shadows (inner and outer), gradients, borders and different corner sizes for each corner;\r\n  - text: size, weight, italics, letter spacing, line height, alignment, underline and the number of lines;\r\n  - spacing and size: padding, margins (negative margins too), width and height.\r\n- New selectors: :has(), :focus-within, and the + and ~ sibling selectors.\r\n- @import and nested rules work, so themes written for the web app load as they are.\r\n- The TV's screens use the web app's names. The top bar, page backgrounds, home rows, title pages, the player's chapters and episodes lists, playlists and versions now use the same names as the web app, so one theme styles both. Settings isn't included yet.\r\n- Skipping to the next episode counts as watched. If you move on from the up-next prompt before the credits finish, the episode is now marked as watched.\r\n\r\nBoth apps\r\n- Streaming engine: updated to v1.2.9, which speeds up streaming.\r\n- Web app: updated to the latest upstream version, with new translations.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.18.3/AIOStreams.ipa",
           "size": 23908024,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.18.2",
@@ -77,7 +85,7 @@
           "localizedDescription": "Both apps\r\n- Usenet streaming: the streaming engine is updated to v1.2.8. Usenet streams load faster, especially when you seek or the player jumps around in the file:\r\n  - parts of the file that arrive after the player stopped waiting for them are kept, so they don't have to be fetched again;\r\n  - connections stuck fetching parts nobody needs any more are closed, so they're free for the parts you're waiting on;\r\n  - checks on a file's parts aren't repeated for each reader.\r\n- Player engine: AetherEngine is updated to 7.81.0.\r\n  - Some Dolby Atmos (E-AC-3) tracks that played silent now play in 5.1.\r\n  - A recording that's still being written can now play.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.18.2/AIOStreams.ipa",
           "size": 23866654,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.18.1",
@@ -85,7 +93,7 @@
           "localizedDescription": "Apple TV\r\n- Settings no longer crashes the app. Opening Settings crashed the app straight away in v0.18.0. Settings is back to how it was in v0.17.9, so Custom CSS doesn't restyle Settings for now.\r\n- Focus styling in Custom CSS no longer crashes the app. A rule that changed how something looks only while it had focus could crash the app. Focus now changes only colours, corners and filters.\r\n- Crash reports. If the app crashes, it keeps a record of what it was doing. The next time you open it and sign in, it asks whether to send that report to your server's logs, where it helps track down the problem.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.18.1/AIOStreams.ipa",
           "size": 23811066,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.18.0",
@@ -93,7 +101,7 @@
           "localizedDescription": "Apple TV\r\n- More of the app takes Custom CSS: rules written for the web app now also reach the player, Live TV, the calendar, settings and more, by the same data-ui names and attributes as on the web.\r\n  - Player: the top and bottom bars, each button by its data-name, the timeline, and the subtitle, audio and speed menus. Also the episode and chapter lists, skip buttons, the next-episode and \"still watching\" cards, and the loading screen. Rules for html.playing apply while a video plays.\r\n  - Live TV: channel rows, the group and Guide/Channels pills, and the day picker. In the guide, the times, channels, rows, the now line and each programme, which is marked when it's on now, can be watched from the start, or has a reminder.\r\n  - Calendar and Activity: the month buttons, the grid with today marked, the day list and each day of activity.\r\n  - Discover and search: the catalog's label and count, the catalog and genre pickers, genre and type pills, and search results.\r\n  - Settings: the tabs, the page heading, and each card with its title, description and rows. Cards are named after their English titles.\r\n  - Elsewhere: card previews, page titles, the sign-in screens, watch parties and person pages.\r\n- Card menu: Custom CSS can remove items from a card's menu, such as [data-ui='item-menu'] [data-name='favourite'] { display: none; }.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.18.0/AIOStreams.ipa",
           "size": 23811062,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.17.9",
@@ -101,7 +109,7 @@
           "localizedDescription": "Apple TV\r\n- Custom CSS: the Apple TV app now applies the web app's Custom CSS. Your own CSS, the CSS items you turned on in Settings → Theme, and the server's CSS apply in the same order as on the web.\r\n  - Rules can hide things, and change colours, opacity, rounded corners and filters such as greyscale and blur. Rows, posters, wide cards, the featured banner, title pages, episodes, the cast, the navigation and the version list all take them.\r\n  - Theme variables change the app's colours, so --background, --paper, --ring, --brand and the gray and brand shades work, including the \"True black\" example.\r\n  - @media rules apply as they do in the web app on a TV, and html[data-tv], data-nav and html.playing work as on the web.\r\n  - Some things only a browser can draw aren't supported, such as ::before and ::after content, :has() and sizes or spacing. A rule that uses them is skipped, and the rest of your CSS still applies.\r\n- Background colour: the Background colour in Settings → Theme now shades panels and text as it does in the web app.\r\n- Black icon: the app icon and Top Shelf picture are now on black, as the official apps have them.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.17.9/AIOStreams.ipa",
           "size": 23811067,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.17.8",
@@ -109,7 +117,7 @@
           "localizedDescription": "Apple TV\r\n- Starting playback: a new section in Settings → Playback, matching the web app's. It is saved on this Apple TV only.\r\n  - Try the next version when one doesn't start (on by default): if a version stops partway, or keeps buffering for 15 seconds, it is opened again once from where it stopped. If that fails too, or a version doesn't load at all, the next version in the list plays from the same point. Versions that already failed are skipped. This doesn't apply to Live TV, trailers or watch parties.\r\n  - Versions starting at once: when a version is slow to start, the next one starts beside it, and the first to be ready plays. A version from an addon's link counts as ready once the addon has found the file, which can add it to your debrid service. Links that return an error, or a small clip instead of the file, are skipped.\r\n  - Start the next after: how long to wait before starting another version alongside a slow one.\r\n  - Wait for the one chosen: how long a later version that is ready waits for an earlier one still starting.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.17.8/AIOStreams.ipa",
           "size": 23811765,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.17.6",
@@ -117,7 +125,7 @@
           "localizedDescription": "Apple TV\r\n- Loading screen everywhere: the \"Finding a version…\" note no longer appears. The title's loading screen shows from the moment you press Play until the stream starts, including in a watch party and when moving on to the next episode in the player.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.17.6/AIOStreams.ipa",
           "size": 23778652,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.17.5",
@@ -125,7 +133,7 @@
           "localizedDescription": "Apple TV\r\n- Instant loading screen: pressing Play now opens the title's loading screen straight away, with its backdrop, logo and loading bar. The app finds the stream behind it, so the \"Finding a version…\" note at the bottom of the page no longer shows first. If there's nothing to play straight away, the versions list opens instead. Press Back to leave before playback starts.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.17.5/AIOStreams.ipa",
           "size": 23778651,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.17.4",
@@ -133,7 +141,7 @@
           "localizedDescription": "Apple TV\r\n- Loading screen: before a title starts playing, the player shows the same loading screen as the official app. It has the title's dimmed backdrop, its logo, the episode underneath (for example \"S01E02 · Gran Dillama\") and a thin loading bar. It fades away when playback begins. If the stream stalls later, the usual spinner shows instead.\r\n- Collections in Discover: choosing Collections no longer pushes the page under the sidebar or off the right edge. The cards now share the width beside the sidebar: 5 across for small posters, 4 for medium and 3 for large.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.17.4/AIOStreams.ipa",
           "size": 23778652,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.17.3",
@@ -141,7 +149,7 @@
           "localizedDescription": "What's fixed\r\n\r\nApple TV\r\n- Collections in Discover: the wide collection cards no longer spill under the sidebar or push the page's title, tabs and filters off the left edge. The grid now fills the space beside the sidebar: 5, 4 or 3 across depending on poster size.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.17.3/AIOStreams.ipa",
           "size": 23778653,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.17.2",
@@ -149,7 +157,7 @@
           "localizedDescription": "What's new\r\n\r\nApple TV\r\n- Custom CSS for poster text: the TV app now follows Custom CSS rules (Settings > Theme) that hide the text under poster cards. For example:\r\n\r\n  css\r\n  [data-ui=\"poster-card\"][data-type=\"BoxSet\"][data-shape=\"landscape\"] [data-ui=\"poster-card-text\"] {\r\n    display: none;\r\n  }\r\n  \r\n\r\n  This hides the names under landscape collection cards on the TV, as it already did on iPhone and iPad.\r\n  - What can be hidden: the title and year together, or just one of them.\r\n  - Which cards: by type, shape, watched, favourite or in progress.\r\n\r\n  The TV app is built natively, so it doesn't apply any other CSS.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.17.2/AIOStreams.ipa",
           "size": 23778651,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.17.1",
@@ -157,7 +165,7 @@
           "localizedDescription": "What's fixed\r\n\r\nApple TV\r\n- Collections in Discover: the wide collection cards no longer spill under the sidebar, which used to push the page's title, tabs and filters off the left edge. The grid now fits the space the page gives it, still 5, 4 or 3 across depending on poster size.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.17.1/AIOStreams.ipa",
           "size": 23778652,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.17.0",
@@ -165,7 +173,7 @@
           "localizedDescription": "What's new\r\n\r\nApple TV\r\n- Show on home: Home now follows each catalog's Home setting, as in the official app. A catalog with Home turned off (for example in AIOMetadata) no longer gets a row on Home but stays in Discover. You can still pick it for the Featured titles at the top of Home.\r\n- Collection grid: landscape grids such as Collections in Discover now fill the page with 4 cards across, as in the official app. Like there, it's 5 across with small posters and 3 with large.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.17.0/AIOStreams.ipa",
           "size": 23778655,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.16.0",
@@ -173,7 +181,7 @@
           "localizedDescription": "What's new\r\n\r\nApple TV\r\n- Landscape collection cards: collections with landscape artwork now show as wide cards in their full artwork, as in the official app, instead of being cropped into posters. A row or grid switches to wide cards when most of its titles have landscape art, and its \"See all\" card matches.\r\n- Square artwork: titles with square artwork now get square cards.\r\n\r\nPlayback (iPhone, iPad and Apple TV)\r\n- AetherEngine 7.79.1:\r\n  - faster upscaling, with the same picture as before;\r\n  - deinterlacing about 40% faster.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.16.0/AIOStreams.ipa",
           "size": 23778648,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.15.0",
@@ -181,7 +189,7 @@
           "localizedDescription": "What's new\r\n\r\niPhone & iPad\r\n- Latest AIOStreams web app.\r\n  - Continue watching and Next up are one row by default. You can turn this off in settings.\r\n  - Drop show in the menu of Next up's episodes takes a show off Next up for good.\r\n  - Community site: add custom CSS, quick filter packs, templates and formatters from the AIOStreams community site.\r\n\r\nApple TV\r\n- Continue watching and Next up are one row by default, on the home screen and in the Top Shelf, as in the web app. Settings → Merge continue watching and next up turns it off.\r\n- Drop show: hold Select on a Next up episode to drop its show from Next up. This needs a server that supports it.\r\n\r\nBoth\r\n- AIOStreams engine v1.2.6: usenet releases with articles posted out of order now stream correctly.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.15.0/AIOStreams.ipa",
           "size": 23775080,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.14.0",
@@ -189,7 +197,7 @@
           "localizedDescription": "What's new\r\n\r\niPhone & iPad\r\n- Liquid glass. Settings → Theme → Glass surface now has a Liquid glass option beside Frosted and Solid. It's clear glass, lit along its edges, rather than frosted.\r\n- Native Liquid glass tab bar (iOS 26). With Liquid glass chosen, the bottom bar is drawn as the system's own glass, which bends what's behind it like Apple's apps. It slides down out of the way as you scroll and back up when you scroll up.\r\n- Glass everywhere else too. Menus, popovers, sheets, settings cards, tab groups and pill tabs all turn to clear glass with Liquid glass on.\r\n- AirPlay with picture for more titles. AV1, VP9, VC-1 and other titles your device decodes itself used to send only sound to an AirPlay TV. They're now re-encoded on the fly so the picture goes too.\r\n\r\nApple TV\r\n- A new Discover page, laid out like the web app's:\r\n  - the catalog's name with its type beside it, and a title count;\r\n  - Movies, Shows and Collections tabs;\r\n  - a catalog picker, and the catalog's genres (as pills, or a picker when there are many);\r\n  - All and Unwatched filters, plus more filters and sorts on a plain Jellyfin server;\r\n  - a poster grid with watched checkmarks and progress bars that loads more as you scroll;\r\n  - it reopens the catalog you last browsed.\r\n\r\nBoth\r\n- AetherEngine 7.79.0, the playback engine.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.14.0/AIOStreams.ipa",
           "size": 23744028,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.13.0",
@@ -197,7 +205,7 @@
           "localizedDescription": "What's new\r\n\r\nApple TV\r\n- Multiple servers. Change server now opens a Choose a server screen with a card for each server you've connected to. Each card shows the server's logo, name, address and who's signed in. Every server keeps its own sign-in, so switching doesn't make you sign in again. Use Add a server to connect another one. Hold Select on a card to sign out of that server or remove it. Your current server carries over from the last version, and you stay signed in.\r\n- Torrent versions play directly on the Apple TV, through AIOStreams' streaming engine (the same one behind usenet playback in v0.12.0). It's off by default: turn on Play torrent versions in Settings → Playback → Streaming on this device. You'll be warned first that peers can see your IP address unless your router uses a VPN.\r\n- Upload while playing sets how much the Apple TV uploads to other peers, from nothing (the default) to no limit.\r\n- When a torrent holds several files, the server picks the right one for the episode or film. If it can't, the largest file plays.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.13.0/AIOStreams.ipa",
           "size": 23220282,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.12.0",
@@ -205,7 +213,7 @@
           "localizedDescription": "tvOS\r\n\r\nNew\r\n- Usenet on Apple TV. AIOStreams' own engine (v1.2.5) now runs inside the Apple TV app too. Usenet versions are listed and stream straight from the usenet servers in your configuration, without the server streaming them. You can turn this off under Settings → Playback → Streaming on this device.\r\n  - A release with several files plays the one your server picks for the episode or film.\r\n  - Torrents still aren't listed on Apple TV.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.12.0/AIOStreams.ipa",
           "size": 23220284,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.11.0",
@@ -213,7 +221,7 @@
           "localizedDescription": "iOS / iPadOS\r\n\r\nNew\r\n- Torrents and usenet, streamed on your iPhone or iPad. AIOStreams' own engine (v1.2.5, the same one the Android app uses) now runs inside the app. Torrent and usenet versions play straight from peers and usenet servers, without the server streaming them. Turn it on under Settings → Player → Streaming on this device, where you can also set the upload limit, disk cache and VPN.\r\n  - It streams while you watch, including in Picture in Picture. iOS pauses it when the app is in the background without playing.\r\n  - Torrent and usenet versions can't be downloaded for offline yet.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.11.0/AIOStreams.ipa",
           "size": 23220769,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.10.1",
@@ -221,7 +229,7 @@
           "localizedDescription": "v0.10.0\r\n\r\niOS / iPadOS\r\n\r\nFixed\r\n- Pressing Back after \"No versions were found\" now goes straight to where you pressed Play. It used to take two presses, because the title page was opened a second time behind the version list. This happened when \"play the first version\" was on. (#20)",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.10.1/AIOStreams.ipa",
           "size": 19369615,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.9.9",
@@ -229,7 +237,7 @@
           "localizedDescription": "Apple TV\r\n- Fixes the player getting stuck on its spinner after pressing Home and going back into the app; it now picks up where it was, paused.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.9.9/AIOStreams.ipa",
           "size": 19369686,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.9.8",
@@ -237,7 +245,7 @@
           "localizedDescription": "iPhone & iPad\r\n- Updated to the latest AIOStreams web app: updated translations, with unfinished ones no longer shown.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.9.8/AIOStreams.ipa",
           "size": 19369686,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.9.7",
@@ -245,7 +253,7 @@
           "localizedDescription": "iPhone & iPad\r\n- Fixes the app getting stuck on its logo at launch in v0.9.6.\r\n- Includes everything from v0.9.6: the latest AIOStreams web app with an account menu in the top bar, playback moving on to the next version by itself when one fails or stalls, links typed into search playing directly, a new \"tiny\" subtitle size, the artwork background on every page, and faster settings.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.9.7/AIOStreams.ipa",
           "size": 19363745,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.9.6",
@@ -253,7 +261,7 @@
           "localizedDescription": "iPhone & iPad\r\n- Updated to the latest AIOStreams web app:\r\n  - an account menu in the top bar;\r\n  - playback moves on to the next version by itself when one fails or stalls;\r\n  - links typed into search play directly;\r\n  - a new \"tiny\" subtitle size, with picture subtitles shrinking too;\r\n  - the artwork background on every page;\r\n  - faster settings and updated translations.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.9.6/AIOStreams.ipa",
           "size": 19363758,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.9.5",
@@ -261,7 +269,7 @@
           "localizedDescription": "Apple TV\r\nNew player timeline, closer to Apple's own player:\r\n- The current time follows the playhead, with time played and time left at either end of the bar.\r\n- The preview frame shows above the bar while scrubbing, no longer behind the controls.\r\n- The controls open on the timeline.\r\n- Click quickly left or right to fast forward or rewind; each further click goes faster (10×, 30×, 60×, 120×), and the other way slows down, then reverses. Holding scrubs more smoothly too.\r\n- While paused, moving along the timeline picks a spot without jumping, with a mark where you were. Press Select or play/pause to go there and play, or Back to stay put.\r\n\r\nAlso:\r\n- New Lossless TrueHD and DTS setting (Settings → Audio): sends them as lossless PCM up to 7.1 instead of Dolby Digital Plus 5.1. For receivers on HDMI or eARC.\r\n- Top Shelf shows Continue watching and Next up again on tvOS 26 and later (you may need to restart the Apple TV once).\r\n- You now opens Who's watching? to switch profiles, and shows your name in the side menu. Focus starts on the first profile, and Back goes back to the app.\r\n\r\niPhone & iPad\r\n- Joining a Watch Together session catches up to the group in fewer jumps.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.9.5/AIOStreams.ipa",
           "size": 19249571,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.9.4",
@@ -269,7 +277,7 @@
           "localizedDescription": "Apple TV\r\n- The Live TV guide looks more like the official apps':\r\n  - Channels without a guide show their name across the row and in the panel above.\r\n  - Channel names are bolder and can wrap onto two lines.\r\n  - Logos sit on a tile.\r\n  - The time ruler has half-hour dividers.\r\n  - The picture has a play mark.\r\n  - The guide sits on a card of its own.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.9.4/AIOStreams.ipa",
           "size": 19249482,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.9.3",
@@ -277,7 +285,7 @@
           "localizedDescription": "Both apps\r\n- Subtitle backgrounds now sit behind each line's words. Before, they could be out of line with the text, and an empty strip could show under the last line.\r\n- Subtitles no longer fail to appear in files whose first subtitle track starts late in the video.\r\n- Turning subtitles off while they're loading now keeps them off.\r\n- Pressing play while a video is still loading no longer hides the loading spinner early.\r\n\r\nApple TV\r\n- AV1 videos show a picture on the Apple TV 4K (4th generation), instead of sound over a black screen.\r\n- On TVs that can't take HDR over the current connection, HDR titles after the first now start much sooner.\r\n\r\niPhone & iPad\r\n- Updated to the latest AIOStreams web app: faster scrolling in long lists, the overview banner's artwork fades out smoothly at the edges, and updated Greek, Swedish, Portuguese and Polish translations.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.9.3/AIOStreams.ipa",
           "size": 19249482,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.9.2",
@@ -285,7 +293,7 @@
           "localizedDescription": "Both apps\r\n- Subtitle backgrounds now sit behind each line's words. Before, they could be out of line with the text, and an empty strip could show under the last line.\r\n\r\niPhone & iPad\r\n- Updated to the latest AIOStreams web app: faster scrolling in long lists, the overview banner's artwork fades out smoothly at the edges, and updated Greek, Swedish, Portuguese and Polish translations.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.9.2/AIOStreams.ipa",
           "size": 19229293,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.9.1",
@@ -293,7 +301,7 @@
           "localizedDescription": "Apple TV\r\n- The Live TV guide keeps its time position as you move up and down between channels.\r\n- Holding up or down and clicking in the guide no longer leaves it blank.\r\n- The red current-time line now runs unbroken from the times into the guide.\r\n- Smoother scrolling in the guide.\r\n- Live TV's channel groups no longer scroll under the day and Guide/Channels buttons.\r\n- Back in Live TV goes to the top of the page first; Back again goes Home.\r\n- New Show report in Settings → About: the app's recent log on screen, to photograph when reporting a problem.\r\n\r\nBoth apps\r\n- Catch-up rewinding works with providers whose logins contain special characters.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.9.1/AIOStreams.ipa",
           "size": 19225366,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.9.0",
@@ -301,7 +309,7 @@
           "localizedDescription": "Apple TV\r\n- Live TV redesigned after the official app:\r\n  - A programme panel above the guide shows the channel, title, time left with a progress bar, the description, and Watch, From the start or Reminder, with the programme's picture beside it.\r\n  - The selected programme is highlighted in white, and a red line marks the current time through the guide.\r\n  - Guide/Channels and the day picker sit beside the channel groups.\r\n  - Moving up and down the guide keeps its time position instead of jumping sideways.\r\n- Hold Play on a title's page to choose a version, or to play straight away if Play normally lists versions.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.9.0/AIOStreams.ipa",
           "size": 19225506,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.8.81",
@@ -309,7 +317,7 @@
           "localizedDescription": "Both apps\r\n- Catch-up rewind and fast-forward now also work with the other common Xtream catch-up link format (timeshift.php).\r\n- Diagnostics reports now show a catch-up link's format and whether it can be seeked.\r\n\r\nApple TV\r\n- Home loads all its rows at once, so one slow row no longer holds up the rest.\r\n- Diagnostics reports now name any server request that takes more than 5 seconds.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.8.81/AIOStreams.ipa",
           "size": 19225507,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.8.8",
@@ -317,7 +325,7 @@
           "localizedDescription": "Both apps\r\n- AetherEngine 7.77.0:\r\n  - Fixes catch-up programmes failing right at the start.\r\n  - Smoother playback on some Blu-ray remuxes.\r\n  - Apple TV: stereo after a surround title no longer comes out as 5.1, and 7.1 reaches 5.1 soundbars as 5.1.\r\n\r\nApple TV\r\n- Catch-up programmes can now be rewound and fast-forwarded. Jumps past what's loaded restart the stream from that minute.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.8.8/AIOStreams.ipa",
           "size": 19219462,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.8.7",
@@ -325,7 +333,7 @@
           "localizedDescription": "Both apps\r\n- .ass/.ssa subtitles now follow your subtitle Size and Position settings, like the official apps. Regular dialogue moves and scales, while signs the file places itself stay put.\r\n\r\nApple TV\r\n- Channels without guide data can now be selected and played from the guide.\r\n\r\niPhone and iPad\r\n- Diagnostics reports now show whether Dialogue boost, Night mode, the channel limit and Binaural were applied to the current stream.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.8.7/AIOStreams.ipa",
           "size": 19186641,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.8.6",
@@ -333,7 +341,7 @@
           "localizedDescription": "iPhone and iPad\r\n- The Binaural for headphones switch, and \"iOS app\" in About, now show their text instead of a code.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.8.6/AIOStreams.ipa",
           "size": 19185389,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.8.5",
@@ -341,7 +349,7 @@
           "localizedDescription": "Both apps\r\n- .ass and .ssa subtitles now show as their authors styled them, using libass as the official apps do: positions, fonts (including those embedded in the file), sizes, colours, borders and karaoke. Turn on \"Override styled\" to keep your own subtitle style instead.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.8.5/AIOStreams.ipa",
           "size": 19182851,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.8.4",
@@ -349,7 +357,7 @@
           "localizedDescription": "Both apps\r\n- AetherEngine 7.76.0:\r\n  - Faster starts on slow connections.\r\n  - Faster and more precise seeking.\r\n  - Some .ass subtitle tracks that showed nothing now display.\r\n  - Colour fixes for upscaled and deinterlaced video.\r\n- New Binaural for headphones option (Apple TV: Settings → Audio; iPhone/iPad: Settings → Sound): surround and Atmos sound around you on any headphones.\r\n\r\niPhone and iPad\r\n- Dialogue boost, Night mode and the audio channel limit in Settings → Sound now work. They were shown but not applied before.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.8.4/AIOStreams.ipa",
           "size": 18366120,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.8.3",
@@ -357,7 +365,7 @@
           "localizedDescription": "Both apps\r\n- Seek bar previews now work across the whole timeline, not just the part already loaded.\r\n- Subtitle background bands now match each line's width (the first line of a two-line subtitle no longer stretches).\r\n- Subtitle outlines no longer show spikes on letters like M and N.\r\n- Dark styled subtitles (.ass) get a light outline so they stay readable.\r\n\r\nApple TV\r\n- The remote's OK button now plays or pauses on the first click.\r\n- Switch user keeps you signed in and switches profile without a password (only a PIN if the profile has one), so profiles signed in with Quick Connect can switch. Sign out is now its own button.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.8.3/AIOStreams.ipa",
           "size": 18332446,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.8.2",
@@ -365,7 +373,7 @@
           "localizedDescription": "Both apps\r\n- AetherEngine 7.75.0:\r\n  - Faster starts for anime MKV files with embedded subtitle fonts.\r\n  - Resume position is kept if the stream restarts while starting.\r\n  - A full device now shows an error instead of hanging at 0:00.\r\n  - Resuming a transcoded stream from the server is more reliable.\r\n  - Faster AV1 decoding.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.8.2/AIOStreams.ipa",
           "size": 18327849,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.8.1",
@@ -373,7 +381,7 @@
           "localizedDescription": "Both apps\r\n- The subtitle background now sits behind each line of text, as in the official AIOStreams apps, instead of one box around the whole subtitle.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.8.1/AIOStreams.ipa",
           "size": 18294779,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.8.0",
@@ -381,7 +389,7 @@
           "localizedDescription": "Both apps\r\n- AetherEngine 7.74.0:\r\n  - Slow subtitles from the server no longer stall or fail playback.\r\n  - FLAC 7.1 audio plays on the correct speakers.\r\n  - Live channels that fall behind rebuffer instead of losing sound.\r\n  - Rewinding after resuming no longer downloads the title again.\r\n  - Anime typesetting no longer shows as rows of numbers.\r\n\r\niPhone and iPad\r\n- Catch-up programmes can now be rewound and fast-forwarded. A jump past what's already loaded restarts the stream from that minute.\r\n- Live TV on iPhone shows the channel that's playing at the top of the page, with a Close button.\r\n\r\nApple TV\r\n- One click on the remote now plays or pauses (it used to take up to three).",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.8.0/AIOStreams.ipa",
           "size": 18294778,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.18",
@@ -389,7 +397,7 @@
           "localizedDescription": "Apple TV\r\n- The \"Who's watching?\" screen now wraps profiles into rows of five instead of running off the sides. With more than ten profiles, the list scrolls.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.18/AIOStreams.ipa",
           "size": 18188260,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.17",
@@ -397,7 +405,7 @@
           "localizedDescription": "iPhone and iPad\r\n- Fixed catch-up programmes failing with \"source origin answers byte ranges with other bytes\".",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.17/AIOStreams.ipa",
           "size": 18188259,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.16",
@@ -405,7 +413,7 @@
           "localizedDescription": "iPhone and iPad\r\n- Tapping the middle of the player now reliably brings up the controls. Volume and brightness swipes only work along the outer edges: brightness on the left, volume on the right.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.16/AIOStreams.ipa",
           "size": 18187590,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.15",
@@ -413,7 +421,7 @@
           "localizedDescription": "iPhone\r\n- The Live TV guide now works on iPhone, in portrait and landscape. Switch to Guide at the top of Live TV. Scrolling down gives the guide the whole screen, and tapping a past programme that supports catch-up plays it from the start.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.15/AIOStreams.ipa",
           "size": 18187530,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.14",
@@ -421,7 +429,7 @@
           "localizedDescription": "iPhone and iPad\r\n- Fixed the app getting stuck on the loading spinner after signing out, even after restarting it, until it was reinstalled.\r\n- If the app ever stays stuck loading for about 20 seconds, it now offers Reset. Reset clears the app's saved data and sign-ins, as reinstalling would, but keeps your downloads.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.14/AIOStreams.ipa",
           "size": 18187389,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.13",
@@ -429,7 +437,7 @@
           "localizedDescription": "Apple TV\r\n- New Settings → Interface → Screen margins: shrinks the whole app towards the middle of the screen (1% to 6% on each side), for older TVs and projectors that cut off the edges.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.13/AIOStreams.ipa",
           "size": 18180524,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.12",
@@ -437,7 +445,7 @@
           "localizedDescription": "Apple TV\r\n- The player shows when the title ends (\"Ends at 10:42 PM\") under the clock.\r\n- New Subtitles → Delay setting: a subtitle offset every title starts with, from −10 to +10 seconds. You can still adjust it during playback in the Timing panel.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.12/AIOStreams.ipa",
           "size": 18180524,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.11",
@@ -445,7 +453,7 @@
           "localizedDescription": "Both apps\r\n- AetherEngine 7.73.0: Film that was converted for TV broadcast is restored to its original frame rate on the GPU, which is faster and uses less power.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.11/AIOStreams.ipa",
           "size": 18180524,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.10",
@@ -453,7 +461,7 @@
           "localizedDescription": "Both apps\r\n- AetherEngine 7.72.1: VC-1 and WMV3 video (older Blu-ray and Windows Media files) decodes on several cores for smoother playback.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.10/AIOStreams.ipa",
           "size": 18152745,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.9",
@@ -461,7 +469,7 @@
           "localizedDescription": "Both apps\r\n- AetherEngine 7.72.0:\r\n  - Live channels switch audio without restarting.\r\n  - Old NTSC film releases play at their original frame rate for smoother motion.\r\n  - Better deinterlacing.\r\n  - HDR video that isn't labelled is now shown in HDR.\r\n  - Dolby Digital audio no longer plays too quietly.\r\n  - Subtitles reappear correctly after rewinding.\r\n- Fixed signing failures in FlareStore and other zsign-based sideloading tools (\"Can't parse BundleExecute file\").",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.9/AIOStreams.ipa",
           "size": 18150310,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.8",
@@ -469,7 +477,7 @@
           "localizedDescription": "Apple TV\r\n- ATVLoadly and FlareStore source: add https://raw.githubusercontent.com/wizaarddlabs/aiostreams-ios/altstore/altstore-tvos.json to install the Apple TV app and get updates automatically.\r\n\r\niPhone and iPad\r\n- Latest web app, as shipped with AIOStreams Android 0.18.0:\r\n  - Press P on an iPad keyboard to toggle Picture in Picture.\r\n  - Touching the screen no longer wakes hidden player controls.\r\n  - Smaller layout and subtitle fixes.\r\n  - Ready for the new collection pages, which need an AIOStreams server update.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.8/AIOStreams.ipa",
           "size": 18101274,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.7",
@@ -477,7 +485,7 @@
           "localizedDescription": "Apple TV\r\n- Easier navigation on title pages: pressing up from the cast or seasons rows now reaches Play and the other buttons from anywhere in the row, not only from directly beneath them.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.7/AIOStreams.ipa",
           "size": 18069525,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.6",
@@ -485,7 +493,7 @@
           "localizedDescription": "Both apps\r\n- AetherEngine 7.71.2: smoother handling of IPTV streams that send data in tiny pieces, and Dolby Vision is labelled correctly in live recordings.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.6/AIOStreams.ipa",
           "size": 18069536,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.5",
@@ -493,7 +501,7 @@
           "localizedDescription": "Both apps\r\n- AetherEngine 7.71.1: more reliable sound at the start of some titles, faster resuming of certain files, and quicker scrubbing previews.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.5/AIOStreams.ipa",
           "size": 18069598,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.4",
@@ -501,7 +509,7 @@
           "localizedDescription": "Apple TV\r\n- Live TV no longer disappears: if the server doesn't respond when the app starts, for example while it's restarting after an update, the app now retries instead of hiding Live TV until the app is restarted. It also checks again whenever you return to the app.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.4/AIOStreams.ipa",
           "size": 18061845,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.3",
@@ -509,7 +517,7 @@
           "localizedDescription": "iPhone and iPad\r\n- Home no longer reloads endlessly: fixes Home crashing and reloading over and over right after opening the app on some iPhones. Artwork now loads without the background-sharpening step that triggered it.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.3/AIOStreams.ipa",
           "size": 18061852,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.2",
@@ -517,7 +525,7 @@
           "localizedDescription": "Apple TV\r\n- Audio and subtitle menus work again: opening Audio, Subtitles, Speed, Chapters, Sync or Episodes in the player now puts you straight onto the list, on the option currently in use, so you can pick a track right away.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.2/AIOStreams.ipa",
           "size": 18061829,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.1",
@@ -525,7 +533,7 @@
           "localizedDescription": "Apple TV\r\n- Catch-up from Xtream and similar IPTV providers plays: programmes no longer fail with \"Source origin answers byte ranges with other bytes\". Catch-up programmes now play straight through from the start, and other streams that hit this error retry automatically. Skipping within a catch-up programme isn't possible with these providers.\r\n\r\nBoth apps\r\n- AetherEngine 7.71.0: live channels start faster, recordings in progress are joined from their start, some MP4 files open faster, resuming can reuse what was already downloaded, plus fixes for captions, seeking and 4K on older Apple TVs.\r\n\r\nInstall\r\n- New AltStore source address, which always works, even while a new release is being built:\r\n  https://raw.githubusercontent.com/wizaarddlabs/aiostreams-ios/altstore/altstore.json",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.1/AIOStreams.ipa",
           "size": 18061832,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.7.0",
@@ -533,7 +541,7 @@
           "localizedDescription": "Apple TV\r\n- Faster playback starts: films and episodes start without waiting for subtitle addons. Addon subtitles load in the background and are added once playback begins, switching on automatically if your subtitle settings choose one.\r\n\r\niPhone and iPad\r\n- Latest web app, as shipped with AIOStreams Android 0.17.0:\r\n  - Faster starts: subtitle addons no longer hold up playback.\r\n  - Pages you go back to stay loaded, so Back is quicker.\r\n  - Settings sections open in a slide-over.\r\n  - A more reliable pause screen.\r\n  - Tidier page layouts.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.7.0/AIOStreams.ipa",
           "size": 17940756,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.12",
@@ -541,7 +549,7 @@
           "localizedDescription": "Apple TV\r\n- Liquid Glass: Settings → Theme → Glass, as in the official AIOStreams apps.\r\n  - Glass surface: choose Solid (as before), Frosted glass, or Liquid glass (tvOS 26) for the sidebar and top bar.\r\n  - Glass panels: put settings, menus, the calendar and other panels on glass too, when Background from artwork is on.\r\n  - Slower Apple TVs may feel the extra drawing.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.12/AIOStreams.ipa",
           "size": 17939354,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.11",
@@ -549,7 +557,7 @@
           "localizedDescription": "Apple TV\r\n- Catch-up goes back in time: the Live TV day picker now offers past days as far back as your server keeps programmes (up to a month), not just today and the days ahead.\r\n\r\niPhone and iPad\r\n- Download over cellular: Settings → Downloads now has Only on Wi-Fi. Turn it off to let downloads use cellular data.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.11/AIOStreams.ipa",
           "size": 17939354,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.10",
@@ -557,7 +565,7 @@
           "localizedDescription": "Apple TV\r\n- Better IPTV compatibility: live channels now identify themselves to the stream as VLC when the stream doesn't ask for anything else, as the official AIOStreams apps do. Some IPTV providers refuse other players, so channels from those providers should now play.\r\n\r\niPhone and iPad\r\n- Latest web app:\r\n  - Live channels identify themselves as VLC, as on Apple TV.\r\n  - The profile picker now also lists profiles from your other saved servers.\r\n  - Updated translations.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.10/AIOStreams.ipa",
           "size": 17939335,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.9",
@@ -565,7 +573,7 @@
           "localizedDescription": "Apple TV\r\n- Catch-up further back: the Live TV guide has a day picker, so you can browse and play catch-up from earlier days, as far back as your server's guide goes. Each day shows in full, and today's guide now covers the whole day.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.9/AIOStreams.ipa",
           "size": 17934740,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.8",
@@ -573,7 +581,7 @@
           "localizedDescription": "iPhone and iPad\r\n- Native-feeling back swipe: swiping back from a title now slides the page away to show the previous one underneath, right where you left it, like the Android app. No more white screen while the page reloads. Works from either edge of the screen.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.8/AIOStreams.ipa",
           "size": 17934737,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.7",
@@ -581,7 +589,7 @@
           "localizedDescription": "Apple TV\r\n- Less interruption while watching: pausing, resuming and skipping no longer bring up the player controls. A brief icon shows what happened instead: pause, play, or a skip back or forward. The \"Show the controls on pause and skip\" setting has been removed, as in the official AIOStreams apps.\r\n\r\niPhone and iPad\r\n- Latest web app fixes:\r\n  - The player controls stay hidden when you swipe, skip or pause.\r\n  - A top bar you've scrolled away stays hidden while the page keeps scrolling.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.7/AIOStreams.ipa",
           "size": 17932642,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.6",
@@ -589,7 +597,7 @@
           "localizedDescription": "Both apps\r\n- Subtitle formatting codes are now fully hidden: codes like {\\an8} no longer show up in subtitles, including in lines with italics, which v0.6.5 missed. Lines that ask to sit at the top now do.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.6/AIOStreams.ipa",
           "size": 17932815,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.5",
@@ -597,7 +605,7 @@
           "localizedDescription": "Both apps\r\n- Cleaner subtitles: formatting codes left in some subtitle files, such as {\\an8}, no longer show up as text.\r\n- Lines that ask to sit at the top now do, keeping them clear of on-screen text like captions and news banners.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.5/AIOStreams.ipa",
           "size": 17932441,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.4",
@@ -605,7 +613,7 @@
           "localizedDescription": "iPhone and iPad\r\n- Latest web app: updated to the version shipped with AIOStreams Android 0.16.1.\r\n  - Swiping back slides the page the same way from either edge.\r\n  - The artwork background no longer flashes when you go back to a page without it.\r\n  - Remote and keyboard navigation no longer jumps back when leaving a menu.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.4/AIOStreams.ipa",
           "size": 17930960,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.3",
@@ -613,7 +621,7 @@
           "localizedDescription": "Apple TV\r\n- Smoother backdrop blur on title pages:\r\n  - The blurred backdrop no longer shows a border at its edges.\r\n  - It now uses the same blur and darkening as the background behind the sidebar, so the two match.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.3/AIOStreams.ipa",
           "size": 17930932,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.2",
@@ -621,7 +629,7 @@
           "localizedDescription": "Apple TV\r\n- Clearer title pages: the backdrop now blurs and darkens when you scroll down to the cast, episodes and More like this, so they're easier to read. It turns sharp again when you scroll back to the top.\r\n\r\niPhone and iPad\r\n- Subtitles on trailers and streams (#6):\r\n  - Subtitle types are respected: subtitles now follow your Subtitle types order, so with SDH first, the SDH track is picked.\r\n  - The app's style is used: these subtitles now use the app's subtitle style (size, colour, font, background and outline) instead of the system caption style.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.2/AIOStreams.ipa",
           "size": 17930931,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.1",
@@ -629,7 +637,7 @@
           "localizedDescription": "Apple TV\r\n- Settings regrouped: settings now follow the same layout as the latest official AIOStreams apps.\r\n  - Watching: Playback, Player, Audio and Subtitles.\r\n  - Look and feel: Interface, Browsing and Theme.\r\n  - App: Account and About.\r\n- Background from artwork by page: choose where it shows: title pages; Home, search and catalogs; and other pages. By default it shows behind title pages only. Synced with the web app and the other official apps.\r\n- New Live TV setting: show Live TV on Home and in the navigation, in the navigation only, or hide it. Hiding it also removes channels from search. Synced with the web app and the other official apps.\r\n\r\niPhone and iPad\r\n- Latest web app: updated to the version shipped with AIOStreams Android 0.16.0 and Desktop 0.26.0.\r\n  - Regrouped settings with a search.\r\n  - The new Live TV and Background from artwork settings.\r\n  - A switch for each player gesture.\r\n  - Card previews in search results.\r\n  - OK brings up the controls during live streams.\r\n  - Updated translations.\r\n- Subtitles on trailers and streams (#6):\r\n  - With subtitles set to Always, they now turn on in your language automatically.\r\n  - They use the app's subtitle style instead of the system caption style.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.1/AIOStreams.ipa",
           "size": 17925334,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.6.0",
@@ -637,7 +645,7 @@
           "localizedDescription": "Apple TV\r\n- Redesigned Calendar: the Calendar now shows a whole month, like the official AIOStreams app.\r\n  - Use the arrows to move between months; Today brings you back to this month.\r\n  - Each day shows artwork from what airs that day, today's date is highlighted, and up to two shows are listed with their episode and air time, plus how many more.\r\n  - Shows you've watched are greyed out, and days outside the month are dimmed.\r\n  - Select a day to see everything airing on it, then choose one to open its page.\r\n  - Episodes without an air time now show on the right day.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.6.0/AIOStreams.ipa",
           "size": 17869502,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.5.9",
@@ -645,7 +653,7 @@
           "localizedDescription": "Both apps\r\n- AetherEngine 7.70.0: a big round of fixes inside the player.\r\n  - Leaving the app, phone calls and other interruptions are handled more reliably, and playback no longer keeps running in the background longer than iOS allows after one.\r\n  - More reliable streaming: the player copes better with unusual server responses and redirects, and retries video pieces that fail to download.\r\n  - Cleaner handling of audio switching and sound adjustments such as dialogue boost and night mode.\r\n  - Logs no longer include tokens, cookies or passwords, so problem reports stay private.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.5.9/AIOStreams.ipa",
           "size": 17869507,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.5.8",
@@ -653,7 +661,7 @@
           "localizedDescription": "Apple TV\r\n- HDR10 tone mapping: a new setting under Settings → Playback → Video, off by default.\r\n  - Pick your TV's peak brightness, and HDR10 brighter than that is toned down so highlights keep their detail.\r\n  - Needs tvOS 26. Titles it adjusts have no Picture in Picture, and Atmos in Dolby Digital Plus plays without its height channels.\r\n- More reliable Live TV:\r\n  - A channel that loads but doesn't start is paused and played once automatically.\r\n  - A channel whose sound can't be read is reloaded through Apple's own player.\r\n- Guide: \"No guide for this channel\" now stays next to the channel names as you scroll.\r\n- About: shows Source code and Documentation links, each with a QR code to scan with your phone.\r\n- Donate: a new Donate button under the settings sections shows the AIOStreams developer's GitHub Sponsors and Ko-fi as QR codes.\r\n\r\nBoth apps\r\n- AetherEngine 7.69.1:\r\n  - Live channels start sooner.\r\n  - Live channels stay live after you switch audio tracks.\r\n  - On iPhone and iPad, a video's sound keeps playing in the background.\r\n  - Fixes Atmos output between streams and playback of DASH sources.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.5.8/AIOStreams.ipa",
           "size": 17816976,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.5.7",
@@ -661,7 +669,7 @@
           "localizedDescription": "iPhone and iPad\r\n- Trailers use your subtitle settings: when you open a trailer that's playing behind the Home banner or on a title's page, its subtitles now follow your subtitle mode and languages, as the trailer page's do (#6). While the trailer plays in the background, subtitles stay hidden as before.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.5.7/AIOStreams.ipa",
           "size": 17814859,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.5.6",
@@ -669,7 +677,7 @@
           "localizedDescription": "iPhone and iPad\r\n- Background trailers show their picture: trailers that play behind the Home banner and on a title's page now show their video, not just their sound (#6).\r\n\r\nBoth apps\r\n- AetherEngine 7.69.0:\r\n  - 4K HEVC with a 2176-line picture now shows at the correct 2160 on Apple TV.\r\n  - A live channel keeps playing when its audio switches layout, for example from stereo to 5.1.\r\n  - MPEG-DASH sources start sooner.\r\n  - Seek-bar thumbnails load ahead of where you are.\r\n  - Upscaling runs faster.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.5.6/AIOStreams.ipa",
           "size": 17814845,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.5.5",
@@ -677,7 +685,7 @@
           "localizedDescription": "Apple TV\r\n- Redesigned settings: settings now look like the official AIOStreams app.\r\n  - The sections are listed down the left side in two groups: Watching (Playback, Audio, Subtitles) and App (Interface, Theme, Account, About). Moving onto a section opens it.\r\n  - Each section has a header with its icon and a short description. Its settings sit in dark rounded cards, with each setting's help text right under it.\r\n  - Every setting works as before; some have moved to the section they fit best:\r\n    - Playback: skipping and the next episode, player controls, Live TV and Video.\r\n    - Audio: sound, and Atmos and DTS:X.\r\n    - Subtitles: subtitle style.\r\n    - Interface: language.\r\n- Profile button: the profile button in the navigation now opens your Account settings.\r\n\r\niPhone and iPad\r\n- Downloads survive leaving the app: leaving the app right after tapping Download no longer fails with \"Could not find versions: Can't reach the server\". The app now asks iOS for extra time to finish finding the version. If that's still cut short, it tries again when you come back instead of failing. Once found, the download carries on in the background as before.\r\n  - Swiping the app away (force-quitting) still stops downloads until you open it again. That's an iOS rule for every app.\r\n  - A download that already failed this way needs one tap on its retry button.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.5.5/AIOStreams.ipa",
           "size": 17742503,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.5.4",
@@ -685,7 +693,7 @@
           "localizedDescription": "Apple TV\r\n- Home keeps your place: coming back from the player now returns you to the card you were on, instead of jumping to the top of Home. Thanks to lgalway89 (#3).\r\n- Home stays up to date: rows update when a title's progress or watched mark changes, so a film you finish shows as watched.\r\n\r\nBoth apps\r\n- AetherEngine 7.68.0:\r\n  - Dolby Vision Profile 20 (MV-HEVC) plays, in 2D or in 3D where the device supports it.\r\n  - TV display mode switches finish sooner.\r\n  - Interlaced H.264 shows a steady picture on AirPlay receivers.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.5.4/AIOStreams.ipa",
           "size": 17742535,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.5.3",
@@ -693,7 +701,7 @@
           "localizedDescription": "Apple TV\r\n- Live TV channels play again: starting a channel uses the same requests as v0.5.1. In v0.5.2, channels could get stuck on a flickering loading icon.\r\n- Guide: programmes no longer draw underneath the channel list when you scroll right.\r\n- Top bar look: the art on Home and title pages now runs up under the bar, so the coloured strip and grey line below it are gone.\r\n- Top bar layout: the tabs are centred between the AIOStreams logo and the settings and profile buttons.\r\n- Edge padding: in top bar mode, pages sit further in from the left edge of the screen, lined up with the logo, so posters, rows and cast no longer touch it.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.5.3/AIOStreams.ipa",
           "size": 17695068,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.5.2",
@@ -701,7 +709,7 @@
           "localizedDescription": "Apple TV\r\n- Top bar fixed: pressing down from the top bar now moves into the page again.\r\n- Smaller top bar: it fits the screen and no longer pushes pages, the logo or the account button off the edges. When there isn't room for every tab's name, only the tab you're on is named.\r\n- Faster Live TV guide: it scrolls smoothly up, down, left and right with large channel lists. It only builds the rows on screen, and more channels load as you scroll down.\r\n- Channel column back: the channel names down the side of the guide show again.\r\n- Quicker channel start: channels ask the server for less before they start, the way the web app does.\r\n- New Live TV settings: *Match frame rate* and *Match dynamic range*, each on its own. Turning them off keeps the TV in its current mode, so channels start sooner without the black screen of a mode change. Both need the Apple TV's own Match Content setting turned on to work.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.5.2/AIOStreams.ipa",
           "size": 17695069,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.5.1",
@@ -709,7 +717,7 @@
           "localizedDescription": "Apple TV\r\n\r\nWatch together\r\n\r\nWatch with friends, each on their own device. When anyone plays, pauses or skips, it happens for everyone.\r\n\r\n- Start a party from Watch together in the sidebar. You get a code (like ABCDE-12345) for others to join with.\r\n- Join a party by typing its code.\r\n- Works with the AIOStreams web app, so friends can join from their phone, computer or TV.\r\n- Each person watches their own copy from their own server, in the version closest to the host's. Everyone stays in step, and the party waits while anyone is still loading.\r\n- See who's in the party, what's playing and the chat. Send messages and reactions, and see others' as they happen.\r\n- Playing a title while you're in a party starts it for everyone.\r\n- Leaving the player lets you sit a title out while staying in the party. Back to the party takes you back to it.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.5.1/AIOStreams.ipa",
           "size": 17695086,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.5.0",
@@ -717,7 +725,7 @@
           "localizedDescription": "Both apps\r\n- Arabic and Romanian, now that the official app has them. On Apple TV, the layout flips for Arabic, which reads right to left.\r\n- Update notice: the apps now tell you when a newer version is out, since sideloaded copies don't update themselves. On iPhone and iPad you get a one-time alert for each new version; on Apple TV it shows in Settings → About.\r\n- Based on AIOStreams v2.38.1.\r\n\r\niPhone & iPad\r\n- Stats over the video: turn on stats in the player to see the codec, resolution, format, bitrate, decoders and how much is buffered.\r\n- Swipes on the video: swipe up and down to change the volume and the screen brightness, like the Android app.\r\n\r\nApple TV\r\n\r\nHome\r\n- Top Shelf: with the app in the top row, the Apple TV home screen shows your Continue watching and Next up. Select a title to open it, or press Play to start it straight away.\r\n- Featured on home: the hero banner now follows the web app's Featured on home setting, which you can also change in Settings → Interface.\r\n- Playlists: a new Playlists page, with Play and Shuffle for each playlist. Hold Select on a title and choose Add to playlist. Titles played from a playlist play on through the rest of it.\r\n\r\nPlayer\r\n- Picture in Picture: keep watching in a corner while you browse.\r\n- Stats: a button in the player shows what's playing and how.\r\n- Held speed: hold Select on the video to play faster (1.5×, 2× or 3×), then let go to return to normal.\r\n- Channel surfing: press up or down while watching a channel to change channel.\r\n- Remote control: control the Apple TV from the AIOStreams web app's remote, or any Jellyfin app's. Open or play titles, pause, seek, skip, and change audio or subtitles.\r\n- Find versions when a title opens: an optional setting that starts looking for versions as soon as you open a title, so Play starts sooner.\r\n- Seek bar previews can now be turned off.\r\n\r\nAudio & subtitles\r\n- Audio and subtitles are now chosen the same way as in the web app, including your preferred audio and subtitle types (such as commentary, SDH or forced).\r\n- Remember picks per show: an audio track or subtitle you pick sticks for the rest of the show, and carries over between your devices.\r\n- List only my languages: keeps the subtitle list short, with everything else under More languages.\r\n- New Sound settings: channels (for example, stereo only), dialogue boost, night mode and a default audio delay.\r\n- Subtitle outline and background colours.\r\n\r\nLive TV\r\n- Reminders: select a programme that hasn't started yet in the guide, and the app asks if you want to watch it when it begins.\r\n\r\nSettings\r\n- Navigation: choose a top tab bar instead of the sidebar.\r\n- Ask who's watching: shows the profile picker when the app opens, and after half an hour away. Whoever was watching carries on without signing in again.\r\n- Report a problem: sends the app's log to your server, so whoever runs it can see what went wrong.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.5.0/AIOStreams.ipa",
           "size": 17695085,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.4.1",
@@ -725,7 +733,7 @@
           "localizedDescription": "iPhone Duo\r\n\r\nThe app now fits around the Duo's status bar down the side of the screen, when it's closed or open in landscape:\r\n\r\n- Nothing sits under the clock any more. Pages, the player's controls, the version list and other full-screen sheets now stay clear of the status bar column. Before, buttons such as Home's Activity and Calendar, the version list's Details and close buttons, and the end of each row could end up behind it.\r\n- The bottom bar moves into that column as a vertical bar of icons, like other Duo apps, and the page gets back the space the bar used to take at the bottom.\r\n- The featured banner's artwork still runs to the edge under the column, so there's no dark strip down the side.\r\n\r\nOpen in portrait, with the status bar across the top, the app looks as before, with the bar at the bottom.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.4.1/AIOStreams.ipa",
           "size": 17619503,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.4.0",
@@ -733,7 +741,7 @@
           "localizedDescription": "Translations\r\n\r\nBoth apps now speak the same languages as the official AIOStreams app: German, Greek, Spanish, French, Indonesian, Italian, Malay, Polish, Portuguese (Brazil), Portuguese, Turkish and Simplified Chinese.\r\n\r\niPhone & iPad\r\n- The app follows your device's language automatically. Before, it always showed English unless you picked a language in Settings.\r\n- Picking a language in the app's Settings still works as before.\r\n- The app's own alerts and permission prompts are translated too.\r\n\r\nApple TV\r\n- The whole interface is translated: Home, browsing, title pages, Live TV, the player, sign-in and Settings.\r\n- New Settings → Language section with App language and Time format.\r\n- App language is the same setting as in the web app, so choosing a language on one device changes it on your others. Automatic follows your Apple TV's language, and a change applies straight away.\r\n- Dates, times, and the names of audio and subtitle languages follow your chosen language.\r\n- Most of the text uses the official app's own translations. The rest is new, so if something reads oddly in your language, please open an issue.\r\n\r\nTitles, synopses and version names stay in the language your server sends.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.4.0/AIOStreams.ipa",
           "size": 17619990,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.3.9",
@@ -741,7 +749,7 @@
           "localizedDescription": "Player (iPhone, iPad & Apple TV)\r\n\r\nUpdated AetherEngine to 7.67.1:\r\n- Dolby Vision fix: some Dolby Vision files with an enhancement layer (Profile 7 FEL), such as cut-down copies, could crash the player when starting. They now play normally.\r\n- Audio track fix: picking an audio track while a Dolby Vision or HDR title was still loading could drop it to plain HDR10 with no Dolby Vision. The title now keeps its picture format.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.3.9/AIOStreams.ipa",
           "size": 17605421,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.3.8",
@@ -749,7 +757,7 @@
           "localizedDescription": "Apple TV\r\n\r\nCard previews with trailers\r\n- Rest on a poster in a row for a moment and it opens into a wide card with the title's artwork, logo, year, rating and genres. A moment later the trailer starts playing in it, like on the official TV apps.\r\n- New settings in Settings → Interface: Card previews, Trailers in card previews and Trailer sound. All three are on by default and are saved on each Apple TV separately.\r\n\r\nBackground from artwork\r\n- It now works across the whole app, not just on title pages. The background follows the hero banner on Home, the title page you're on and the version list, and fades from one title's art to the next.\r\n- The sidebar no longer covers the art with a grey band. Like the official app, its icons sit straight on the artwork, and rows fade out just before them as you scroll.\r\n\r\nBackground colours\r\n- Slate and Navy looked the same on a TV. The choices are now Black, Charcoal, Slate (blue-grey), Navy, Plum, Forest and Maroon, and each is clearly different.\r\n\r\nHero banner\r\n- You can now reach More info. Press right from Play to land on More info, and right again to move to the next banner.\r\n- The banner no longer jumps back to the one before after you move to the next.\r\n\r\niPhone & iPad\r\n\r\nShare diagnostics\r\n- New Settings → iOS app tab. Open shares the app's diagnostics from the share sheet, including the device, screen layout, player state and recent log, which makes problem reports much easier.\r\n\r\niPhone Duo\r\n- The app now has a second way to find the Duo's side status bar: from the screen's side margins. The diagnostics now also record how the page was laid out, so if it's still off, a shared report will show why.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.3.8/AIOStreams.ipa",
           "size": 17601959,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.3.7",
@@ -757,7 +765,7 @@
           "localizedDescription": "Apple TV\r\n\r\nNew\r\n- Catch-up TV. The guide reaches two hours back and opens at the current time. Earlier programmes your channel keeps are marked ↺ and play from the start.\r\n- Chapters with pictures. The chapters panel shows a picture for each chapter, and uses your server's chapters when the file has none.\r\n- Sorts and filters. Filter libraries to Unwatched, and on a plain Jellyfin server also by In progress, Watched or Favourites, sorting by name, date added, release date, rating or runtime. Favourites sort by date added, name, release date or rating.\r\n- Background from artwork (Settings → Theme): a title's art, blurred and darkened, behind its page. Synced with the web app.\r\n- Approve Quick Connect codes from Settings → Account, to sign another device in to your account.\r\n- Channels in search. Search finds Live TV channels too, and plays them live.\r\n\r\nImproved\r\n- Every version listed. Version lists show all versions, past the server's limit (needs AIOStreams v2.38).\r\n- Resuming finds your version by its release even when its ID has changed.\r\n- Live TV starts channels with subtitles off, and remembers the audio and subtitle languages you pick on each one.\r\n- Scrub previews fall back to your server's trickplay thumbnails where the stream can't provide frames.\r\n- Progress for titles without a known runtime: playback reports now include the video's length.\r\n\r\nDownloads\r\n- AIOStreams-tvOS.ipa: Apple TV\r\n- AIOStreams.ipa: iPhone and iPad (unchanged)\r\n- altstore.json: the AltStore and SideStore source\r\n\r\nThe IPAs are unsigned; sign them when you install. As with every public release, these builds leave out TrueHD Atmos and DTS:X height channels.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.3.7/AIOStreams.ipa",
           "size": 17601067,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.3.6",
@@ -765,7 +773,7 @@
           "localizedDescription": "iPhone and iPad\r\n\r\nNew\r\n- iPhone Duo and iPad multitasking. The app now resizes and fills the screen: the Duo's outer and inner displays in any orientation, Split View on the Duo, and Split View and Slide Over on iPad. It's built with Xcode 27.2 for the Duo's full inner display.\r\n- iPhone Duo's status column. Where the status bar runs down the side (folded, and unfolded sideways), the app draws under it and docks its navigation there as a vertical bar, the way other Duo apps do. Unfolded upright, it keeps the bar at the bottom.\r\n- Updated to AIOStreams Android v0.15.0's web app. Brings an artwork background, sorts and filters for libraries and favourites, the server's chapters and trickplay thumbnails in the player, Quick Connect approval from Account settings, a single version playing without the list, and a fix for the next-episode prompt.\r\n\r\nImproved\r\n- The player turns to landscape only when the app has the whole screen.\r\n\r\nApple TV\r\n\r\nImproved\r\n- Anime detection also uses an Anime genre or tag, for anime upscaling.\r\n- A title's only version plays straight away, without the version list. \"Choose a version\" still shows it.\r\n- Merged Continue watching sorts by the later of your last watch and the next episode's airing.\r\n\r\nFixed\r\n- Next-episode card: a newly started episode could briefly flash the next-episode card from the one before it. The card now waits until the episode is playing, and plays on only once.\r\n\r\nBoth\r\n\r\nImproved\r\n- AetherEngine 7.67.0:\r\n  - Scrubbing 4K uses far less memory (it could reach about 1.1 GB on Apple TV).\r\n  - Dolby Vision FEL no longer freezes on the A12 Apple TV 4K.\r\n  - A live channel's timestamp glitch no longer mutes it.\r\n  - HDR10 on the software path reaches the TV with its mastering metadata.\r\n\r\nDownloads\r\n- AIOStreams-tvOS.ipa: Apple TV\r\n- AIOStreams.ipa: iPhone and iPad\r\n- altstore.json: the AltStore and SideStore source\r\n\r\nThe IPAs are unsigned; sign them when you install. As with every public release, these builds leave out TrueHD Atmos and DTS:X height channels.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.3.6/AIOStreams.ipa",
           "size": 17601067,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.3.5",
@@ -773,7 +781,7 @@
           "localizedDescription": "Apple TV\r\n\r\nImproved\r\n- Audio button in the player. Audio tracks now have their own button and panel instead of sitting below the subtitles. Each track shows its format and channels (for example \"TrueHD · Atmos · 7.1\" or \"DD+ · 5.1\"), and commentary or audio description tracks are marked.\r\n\r\nDownloads\r\n- AIOStreams-tvOS.ipa: Apple TV\r\n- AIOStreams.ipa: iPhone and iPad (unchanged)\r\n- altstore.json: the AltStore and SideStore source\r\n\r\nThe IPAs are unsigned; sign them when you install. As with every public release, these builds leave out TrueHD Atmos and DTS:X height channels.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.3.5/AIOStreams.ipa",
           "size": 17422726,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.3.4",
@@ -781,7 +789,7 @@
           "localizedDescription": "iPhone and iPad\r\n\r\nNew\r\n- Mini player. Go back from the player and the video keeps playing in a small player over the app while you browse. Tap it to go back to full screen, or drag it to another corner. Picture in Picture still works from it.\r\n\r\nApple TV\r\n\r\nNew settings\r\nThese sync with the web app unless noted.\r\n\r\n- Hero: rotate through featured titles, or follow the selected card, with the hero pinned at the top while rows scroll beneath (also in a compact size).\r\n- Poster size (small, medium, large) and poster text (title, year, both or none).\r\n- Combine movie and show results in search. Off by default, as in the web app: search now shows Movies and Shows separately.\r\n- Blur episodes not started. Hides the picture and name of unwatched episodes until you select them.\r\n- Theme: accent and background colours.\r\n- Skip by the file's chapters. Chapters named Opening, End Credits, Previously on and so on are used for skipping.\r\n- Skip filler and recap episodes when playing on, where your server marks them.\r\n- Wait for episodes to air before playing on to them.\r\n- Player controls (kept on this Apple TV): skip step (5 to 30 seconds), show the time left, show the clock, and show the controls on pause and skip.\r\n\r\nDownloads\r\n- AIOStreams-tvOS.ipa: Apple TV\r\n- AIOStreams.ipa: iPhone and iPad\r\n- altstore.json: the AltStore and SideStore source\r\n\r\nThe IPAs are unsigned; sign them when you install. As with every public release, these builds leave out TrueHD Atmos and DTS:X height channels.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.3.4/AIOStreams.ipa",
           "size": 17422726,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.3.3",
@@ -789,7 +797,7 @@
           "localizedDescription": "New\r\n- AltStore and SideStore source. Add this source to install the iPhone and iPad app and get updates in AltStore or SideStore:\r\n\r\n  https://github.com/wizaarddlabs/aiostreams-ios/releases/latest/download/altstore.json\r\n\r\n  It lists every release from v0.2.10 on. Apple TV isn't included, as neither app installs on tvOS.\r\n\r\nThe apps are otherwise the same as v0.3.2.\r\n\r\nDownloads\r\n- AIOStreams-tvOS.ipa: Apple TV\r\n- AIOStreams.ipa: iPhone and iPad\r\n- altstore.json: the AltStore and SideStore source\r\n\r\nThe IPAs are unsigned; sign them when you install. As with every public release, these builds leave out TrueHD Atmos and DTS:X height channels.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.3.3/AIOStreams.ipa",
           "size": 17415056,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.3.2",
@@ -797,7 +805,7 @@
           "localizedDescription": "iPhone and iPad\r\n\r\nNew\r\n- Downloads. The Download buttons and Downloads page now work. Downloads continue with the app closed, resume where they stopped, bring their subtitles along, and play offline.\r\n- Subtitle sync tools work with the file's own subtitles. The app reads every subtitle line from MKV and MP4 files up front, so the web app's subtitle sync can line up an added subtitle against the whole file.\r\n\r\nApple TV\r\n\r\nNew\r\n- Cast pages. Select anyone in a title's cast to see their photo, birth date, bio, and their movies and shows on your server.\r\n- Episodes panel. A new player button lists the season and switches to another episode without leaving the player.\r\n- Subtitle and audio sync. A new player button shifts subtitles (0.1 s steps) and audio (0.05 s steps) earlier or later, with a reset.\r\n- Pause screen. When paused, the player shows the title's overview.\r\n\r\nBoth\r\n\r\nImproved\r\n- AetherEngine 7.66.1. DTS:X keeps its height channels on 5.1.2, 5.1.4 and 7.1.2 layouts (height-channel builds only).\r\n\r\nThanks\r\nDownloads and the subtitle index are ported from the 9pbpsvr6f9-alt/aiostreams-ios fork.\r\n\r\nDownloads\r\n- AIOStreams-tvOS.ipa: Apple TV\r\n- AIOStreams.ipa: iPhone and iPad\r\n\r\nBoth are unsigned; sign them when you install. As with every public release, these builds leave out TrueHD Atmos and DTS:X height channels.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.3.2/AIOStreams.ipa",
           "size": 17415055,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.3.1",
@@ -805,7 +813,7 @@
           "localizedDescription": "Apple TV\r\n\r\nNew\r\n- Upcoming row on Home. The next episodes of shows you follow that haven't aired yet, with the air day and how long until it. Selecting one opens its show.\r\n- Live TV row on Home. On a server with Live TV: your favourite channels, then ones you've watched lately, with what's on now. Selecting one plays it live, and All channels opens Live TV.\r\n\r\nDownloads\r\n- AIOStreams-tvOS.ipa: Apple TV\r\n- AIOStreams.ipa: iPhone and iPad (unchanged)\r\n\r\nBoth are unsigned; sign them when you install. As with every public release, these builds leave out TrueHD Atmos and DTS:X height channels.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.3.1/AIOStreams.ipa",
           "size": 17302398,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.3.0",
@@ -813,7 +821,7 @@
           "localizedDescription": "iPhone and iPad\r\n\r\nNew\r\n- Trailers. The Trailer button on title pages plays the trailer, looked up from YouTube the same way the Android and desktop apps do, in its original language where your audio language is set to Original.\r\n- Picture in Picture. The player has a Picture in Picture button, and leaving the app while a video plays moves it to a floating window if iOS's Start PiP Automatically is on. Subtitles keep your chosen style in the window, and closing the window with its own button pauses playback.\r\n- Launch logo. The app opens on the AIOStreams logo instead of a blank screen, then fades into the web app.\r\n\r\nApple TV\r\n\r\nNew\r\n- Trailers. Title pages with a trailer get a Trailer button. Watching a trailer doesn't change your progress on the title.\r\n\r\nImproved\r\n- Scrub previews only show a picture where the stream supports it, and otherwise show the time alone.\r\n\r\nBoth\r\n\r\nFixed\r\n- Release builds always carry their release's version, even when two releases share a commit.\r\n\r\nThanks\r\nTrailers, Picture in Picture and the launch logo are ported from the 9pbpsvr6f9-alt/aiostreams-ios fork.\r\n\r\nDownloads\r\n- AIOStreams-tvOS.ipa: Apple TV\r\n- AIOStreams.ipa: iPhone and iPad\r\n\r\nBoth are unsigned; sign them when you install. As with every public release, these builds leave out TrueHD Atmos and DTS:X height channels.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.3.0/AIOStreams.ipa",
           "size": 17302398,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.2.12",
@@ -821,7 +829,7 @@
           "localizedDescription": "iPhone and iPad\r\n\r\nNew\r\n- Trailers. The Trailer button on title pages plays the trailer, looked up from YouTube the same way the Android and desktop apps do, in its original language where your audio language is set to Original.\r\n- Picture in Picture. The player has a Picture in Picture button, and leaving the app while a video plays moves it to a floating window if iOS's Start PiP Automatically is on. Subtitles keep your chosen style in the window, and closing the window with its own button pauses playback.\r\n- Launch logo. The app opens on the AIOStreams logo instead of a blank screen, then fades into the web app.\r\n\r\nApple TV\r\n\r\nNew\r\n- Trailers. Title pages with a trailer get a Trailer button. Watching a trailer doesn't change your progress on the title.\r\n\r\nImproved\r\n- Scrub previews only show a picture where the stream supports it, and otherwise show the time alone.\r\n\r\nThanks\r\nTrailers, Picture in Picture and the launch logo are ported from the 9pbpsvr6f9-alt/aiostreams-ios fork.\r\n\r\nDownloads\r\n- AIOStreams-tvOS.ipa: Apple TV\r\n- AIOStreams.ipa: iPhone and iPad\r\n\r\nBoth are unsigned; sign them when you install. As with every public release, these builds leave out TrueHD Atmos and DTS:X height channels.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.2.12/AIOStreams.ipa",
           "size": 17302404,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.2.11",
@@ -829,7 +837,7 @@
           "localizedDescription": "Apple TV\r\n\r\nNew\r\n- Scrub previews. Holding left or right, or swiping while paused, shows a frame from where you'd land above the progress bar, with the time and speed.\r\n- Merge continue watching and next up. One row for both, one card per show, most recently watched first (Settings → Interface). Synced with the web app.\r\n\r\nFixed\r\n- Subtitle sizes match the other apps. Every size, Small included, was about a fifth larger than in the web and Android apps. This also applies to iPhone and iPad.\r\n- The speed badge no longer pushes the progress bar up when scrubbing.\r\n- The open sidebar is readable. The page's text no longer shows through the sidebar's names.\r\n- Clearer sidebar focus. Where the remote is now shows the purple focus ring, so it's easy to tell apart from the page you're on.\r\n- One highlighted sidebar entry. Choosing You no longer highlights Settings as well.\r\n\r\niPhone and iPad\r\n\r\nFixed\r\n- Subtitle sizes match the other apps. Every size was about a fifth larger than in the web and Android apps.\r\n\r\nDownloads\r\n- AIOStreams-tvOS.ipa: Apple TV\r\n- AIOStreams.ipa: iPhone and iPad\r\n\r\nBoth are unsigned; sign them when you install. As with every public release, these builds leave out TrueHD Atmos and DTS:X height channels.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.2.11/AIOStreams.ipa",
           "size": 17273898,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         },
         {
           "version": "0.2.10",
@@ -837,7 +845,7 @@
           "localizedDescription": "Both apps\r\n\r\nImproved\r\n- AetherEngine 7.66.0 (from 7.64.0):\r\n  - Playback recovers when the HDMI link drops while the TV switches display mode, instead of hanging.\r\n  - HLS links that look like .mp4 files (common for IPTV VOD) play.\r\n  - AAC with unusual channel layouts plays, and more PCM audio formats and MPEG-1 Layer I play with sound.\r\n  - Some M2TS files with HEVC video no longer break mid-playback.\r\n  - Image (PGS) subtitles no longer reappear after seeking back.\r\n\r\nDownloads\r\n- AIOStreams-tvOS.ipa: Apple TV\r\n- AIOStreams.ipa: iPhone and iPad\r\n\r\nBoth are unsigned; sign them when you install. As with every public release, these builds leave out TrueHD Atmos and DTS:X height channels.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v0.2.10/AIOStreams.ipa",
           "size": 17273666,
-          "minOSVersion": "18.0"
+          "minOSVersion": "17.4"
         }
       ],
       "appPermissions": {
