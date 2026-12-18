@@ -18,13 +18,13 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.5.0",
-          "buildVersion": "933",
-          "date": "2026-12-17T05:04:45Z",
-          "localizedDescription": "What's new in v1.5.0\r\n\r\n📱 iPhone and iPad\r\n- Runs on iOS and iPadOS 17.4 and later again. The app needed iOS 18 before, so older iPads on 17.x can install it now.\r\n- Installs on iOS 17.4 to 25 again. Some of the app's playback libraries wrongly said they needed iOS 26, which could stop the app installing on older systems.\r\n- Swipe back works on iPad in any window. Swiping in from the edge of a title's page now goes back to where you were, even when the app isn't full screen (windowed apps, Stage Manager, Split View, Slide Over).\r\n\r\n📺 Apple TV\r\n- Runs on tvOS 17.4 and later again, down from tvOS 18.\r\n\r\n🎬 Both apps\r\n- Player engine update: seeking again while a seek is still loading no longer gets stuck, seek-bar previews appear faster, and fewer hitches when your audio output changes.",
-          "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.5.0/AIOStreams-tvOS.ipa",
-          "size": 25838476,
-          "sha256": "a7c685e331c89210e9f1a70c10bd799512b67d0b3e583d42b16c7b71f5f28675",
+          "version": "1.5.1",
+          "buildVersion": "971",
+          "date": "2026-12-18T00:14:33Z",
+          "localizedDescription": "What's new in v1.5.1\r\n\r\n📱 iPhone and iPad\r\n- Download progress on the Lock Screen and Dynamic Island (iOS 26 and later). iOS shows a progress card while downloads run, with Stop to cancel them. It says Paused or Waiting for Wi-Fi while downloads are held.\r\n- Notifications when downloads finish or fail, grouped when several finish together. Tapping one opens the Downloads page.\r\n- \"Waiting for Wi-Fi\" instead of 0 B when Only on Wi-Fi holds a download on mobile data.\r\n- Downloads pick up where they left off after the app is closed, force quit or reinstalled, and when you turn Only on Wi-Fi off mid-download. They no longer start again from the beginning.\r\n- A download iOS keeps refusing fails with a reason you can retry, instead of retrying endlessly.\r\n- The Picture in Picture button works with Picture in Picture turned off under Leaving the app. The window used to appear only after you swiped home yourself.\r\n- Your avatar shows in the Liquid Glass tab bar even with saved artwork turned off, and your initial no longer flickers to \"Y\" while it loads.\r\n- Long dialogs stay below the status bar and scroll from their top, so nothing is hidden under the clock.\r\n\r\n📺 Apple TV\r\n- Biographies and long overviews scroll. Swipe or click Up and Down in a More popover to read the rest.\r\n- Swiping down during a live channel moves through the controls and hides them only from the bottom row, like swiping up.",
+          "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.5.1/AIOStreams-tvOS.ipa",
+          "size": 25862806,
+          "sha256": "ead38a5fb5e962f285eebd97c599e061d30b6de4e97df17738d62521df538421",
           "minOSVersion": "17.4"
         }
       ],
