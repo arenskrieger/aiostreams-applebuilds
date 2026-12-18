@@ -23,13 +23,21 @@
       ],
       "versions": [
         {
+          "version": "1.5.2",
+          "date": "2026-12-18T13:17:36Z",
+          "localizedDescription": "What's new in v1.5.2\r\n\r\n📺 Apple TV\r\n- Bitstream passthrough (experimental): a new switch in Settings → Audio → Output. Dolby Digital, Dolby Digital Plus (including Atmos) and DTS go to your HDMI receiver or soundbar undecoded, so it decodes them itself and shows the real format.\r\n  - Needs Audio channels on Automatic, and Continuous Audio Connection, Enhance Dialogue and Reduce Loud Sounds turned off in the Apple TV's own audio settings.\r\n  - TrueHD still plays as PCM, and DTS-HD sends its DTS core.\r\n  - It and Object audio can't be on at the same time. Each is greyed out while the other is on, with the reason in its help. Dialogue boost or Night mode also turn passthrough off while they're in use.\r\n  - Trailers aren't passed through.\r\n\r\n🎬 Both apps\r\n- Player engine update (AetherEngine 7.84.0):\r\n  - No more 2–5 second freeze just after a video starts while HDMI or AirPlay audio connects.\r\n  - Seeking in MP3, AAC and TrueHD audio files lands where you asked.\r\n  - Seek-bar previews come up faster.",
+          "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.5.2/AIOStreams.ipa",
+          "size": 24923175,
+          "minOSVersion": "17.4",
+          "sha256": "15c8328a61ab4cdcc9af89580c0fcea9e949ca9d6ac413d12d27136e67647d53"
+        },
+        {
           "version": "1.5.1",
           "date": "2026-12-18T00:14:33Z",
           "localizedDescription": "What's new in v1.5.1\r\n\r\n📱 iPhone and iPad\r\n- Download progress on the Lock Screen and Dynamic Island (iOS 26 and later). iOS shows a progress card while downloads run, with Stop to cancel them. It says Paused or Waiting for Wi-Fi while downloads are held.\r\n- Notifications when downloads finish or fail, grouped when several finish together. Tapping one opens the Downloads page.\r\n- \"Waiting for Wi-Fi\" instead of 0 B when Only on Wi-Fi holds a download on mobile data.\r\n- Downloads pick up where they left off after the app is closed, force quit or reinstalled, and when you turn Only on Wi-Fi off mid-download. They no longer start again from the beginning.\r\n- A download iOS keeps refusing fails with a reason you can retry, instead of retrying endlessly.\r\n- The Picture in Picture button works with Picture in Picture turned off under Leaving the app. The window used to appear only after you swiped home yourself.\r\n- Your avatar shows in the Liquid Glass tab bar even with saved artwork turned off, and your initial no longer flickers to \"Y\" while it loads.\r\n- Long dialogs stay below the status bar and scroll from their top, so nothing is hidden under the clock.\r\n\r\n📺 Apple TV\r\n- Biographies and long overviews scroll. Swipe or click Up and Down in a More popover to read the rest.\r\n- Swiping down during a live channel moves through the controls and hides them only from the bottom row, like swiping up.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.5.1/AIOStreams.ipa",
           "size": 24786619,
-          "minOSVersion": "17.4",
-          "sha256": "f4a701c4790feaa1a3310cd3520fee4762ffa2ee8ebe7e702317588037181594"
+          "minOSVersion": "17.4"
         },
         {
           "version": "1.5.0",
