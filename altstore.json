@@ -23,13 +23,21 @@
       ],
       "versions": [
         {
+          "version": "1.5.5",
+          "date": "2026-12-19T21:04:37Z",
+          "localizedDescription": "AIOStreams 1.5.5\r\n\r\nUpdates the playback engine (AetherEngine) to its latest version, keeping Mickey's streaming and audio improvements.\r\n\r\niPhone, iPad & Apple TV\r\n- Live TV recovers better: after a stall or a dropped stream, playback catches back up to live instead of staying behind. Pausing or rewinding live TV still keeps your place.\r\n- Cleaner audio track list: audio tracks the player can't identify are no longer listed.\r\n- Smoother HDR scrubbing: no more hitch while scrubbing through HDR video.\r\n- Faster deinterlacing for 1080i video, such as live TV channels.",
+          "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.5.5/AIOStreams.ipa",
+          "size": 25079651,
+          "minOSVersion": "17.4",
+          "sha256": "197e376d53bc8b4b0f80ad932e3c6b180a7e2723aeabc00b128ee69040c66ad9"
+        },
+        {
           "version": "1.5.4",
           "date": "2026-12-19T17:12:24Z",
           "localizedDescription": "AIOStreams 1.5.4\r\n\r\nApple TV\r\n- Snappier Siri Remote navigation: clicks on the clickpad's edges move focus sooner, so stepping through posters and rows feels more responsive.\r\n- Quicker swipes: a swipe across moves to the next poster with a shorter swipe, and a swipe up or down moves a row sooner. A long swipe still moves the same number of posters.\r\n- Faster holding: holding an arrow starts scrolling sooner and moves along a little faster.\r\n- Shorter animations: sliding along a row and a poster's focus effect are quicker.\r\n\r\niPhone & iPad\r\n- No changes.",
           "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.5.4/AIOStreams.ipa",
           "size": 24963156,
-          "minOSVersion": "17.4",
-          "sha256": "31c804c70218415a3c0cac263b9510954bd2a00e7efecfee1544cb34cc27acfd"
+          "minOSVersion": "17.4"
         },
         {
           "version": "1.5.3",
