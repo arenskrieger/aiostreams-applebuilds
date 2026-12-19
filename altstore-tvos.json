@@ -18,13 +18,13 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.5.4",
-          "buildVersion": "986",
-          "date": "2026-12-19T17:12:24Z",
-          "localizedDescription": "AIOStreams 1.5.4\r\n\r\nApple TV\r\n- Snappier Siri Remote navigation: clicks on the clickpad's edges move focus sooner, so stepping through posters and rows feels more responsive.\r\n- Quicker swipes: a swipe across moves to the next poster with a shorter swipe, and a swipe up or down moves a row sooner. A long swipe still moves the same number of posters.\r\n- Faster holding: holding an arrow starts scrolling sooner and moves along a little faster.\r\n- Shorter animations: sliding along a row and a poster's focus effect are quicker.\r\n\r\niPhone & iPad\r\n- No changes.",
-          "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.5.4/AIOStreams-tvOS.ipa",
-          "size": 26060629,
-          "sha256": "77137e6f38c98d7b2f681e832e58b7b90f5cf988715c9ab33c1ba6b7de43e158",
+          "version": "1.5.5",
+          "buildVersion": "988",
+          "date": "2026-12-19T21:04:37Z",
+          "localizedDescription": "AIOStreams 1.5.5\r\n\r\nUpdates the playback engine (AetherEngine) to its latest version, keeping Mickey's streaming and audio improvements.\r\n\r\niPhone, iPad & Apple TV\r\n- Live TV recovers better: after a stall or a dropped stream, playback catches back up to live instead of staying behind. Pausing or rewinding live TV still keeps your place.\r\n- Cleaner audio track list: audio tracks the player can't identify are no longer listed.\r\n- Smoother HDR scrubbing: no more hitch while scrubbing through HDR video.\r\n- Faster deinterlacing for 1080i video, such as live TV channels.",
+          "downloadURL": "https://github.com/wizaarddlabs/aiostreams-applebuilds/releases/download/v1.5.5/AIOStreams-tvOS.ipa",
+          "size": 26176890,
+          "sha256": "4d4c3e2fb928956cd9aa7a37782b8acb02e893409d5adf123b7181e58ae507bd",
           "minOSVersion": "17.4"
         }
       ],
