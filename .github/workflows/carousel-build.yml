@@ -7,8 +7,9 @@ name: Carousel build
 
 on:
   schedule:
-    # Daily at 02:23 Berlin (01:23 UTC), before atvloadly's update window from 03:00.
-    - cron: "23 1 * * *"
+    # Every three hours (01:23, 04:23, … Berlin), so a build GitHub found no runner for is tried again soon.
+    # A run with nothing new to build ends after its check, in seconds.
+    - cron: "23 */3 * * *"
   workflow_dispatch:
 
 permissions:
