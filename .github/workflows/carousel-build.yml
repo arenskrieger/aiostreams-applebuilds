@@ -7,9 +7,9 @@ name: Carousel build
 
 on:
   schedule:
-    # Every three hours (01:23, 04:23, … Berlin), so a build GitHub found no runner for is tried again soon.
+    # Every hour (at :23), so a build GitHub found no runner for is tried again soon.
     # A run with nothing new to build ends after its check, in seconds.
-    - cron: "23 */3 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
