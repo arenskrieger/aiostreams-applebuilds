@@ -101,8 +101,10 @@ import PackageDescription
  * is built in too: it compiles Remote IO's undocumented clock property, which
  * `audioBitstreamMediaClock` sets for passthrough. Without the trait TrueHD
  * decodes and DTS-HD goes in stereo. It is not a public API, which is fine for
- * a sideloaded app but not for an App Store build. The other optional
- * components (Dolby Vision dual layer, still reshaping) stay off. XcodeGen can't set a package's traits, which is why this package exists.
+ * a sideloaded app but not for an App Store build. `DolbyVisionStillReshaping`
+ * is built in for the seek bar and chapter pictures of Dolby Vision profile 5,
+ * which has no base layer to read them from: without it such a video gives
+ * none. The other optional component (Dolby Vision dual layer) stays off. XcodeGen can't set a package's traits, which is why this package exists.
  */
 let package = Package(
     name: "AetherHost",
@@ -112,7 +114,8 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/mickey2266/AetherEngine", revision: "38a9534fe1845ed60adbd22b73d9dc5685bea8cc",
-                 traits: ["TrueHDObjectAudio", "DTSXObjectAudio", "DolbyVisionFelCurves", "BitstreamMediaClock"]),
+                 traits: ["TrueHDObjectAudio", "DTSXObjectAudio", "DolbyVisionFelCurves", "BitstreamMediaClock",
+                          "DolbyVisionStillReshaping"]),
     ],
     targets: [
         .target(

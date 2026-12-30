@@ -12,6 +12,10 @@ import PackageDescription
 // - DolbyVisionFelCurves: the curve fold. A Profile 7 FEL source's enhancement layer is folded into the
 //   Profile 8.1 RPU on the native route, leaving every evaluation of the mapping to Apple's licensed
 //   decoder; on whenever built in.
+// - DolbyVisionStillReshaping: seek bar and chapter pictures of Dolby Vision Profile 5 (and AV1 Profile
+//   10.0), which has no base layer to read them from. Without it such a video gives none. The engine
+//   converts the frame itself, for these small stills only: playback stays with Apple's decoder.
+//   Upstream's Apple apps build it in too.
 //
 // DualLayerDolbyVision, the engine's own FEL composer, stays off on purpose: it evaluates the RPU's
 // MMR prediction and the enhancement layer itself, steps covered by live Dolby patents, and the engine
@@ -34,7 +38,7 @@ let package = Package(
             // and audio fixes (its main).
             url: "https://github.com/mickey2266/AetherEngine",
             revision: "38a9534fe1845ed60adbd22b73d9dc5685bea8cc",
-            traits: ["DolbyVisionFelCurves"]
+            traits: ["DolbyVisionFelCurves", "DolbyVisionStillReshaping"]
         ),
         // libass, for ASS and SSA subtitles drawn as styled (MIT; libass ISC, with FreeType,
         // HarfBuzz, FriBidi and fontconfig), prebuilt for iOS and tvOS.
