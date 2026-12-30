@@ -919,7 +919,7 @@ struct TitleLookup {
     /// the last two years; and for a series called what its first film is, which is that.
     private static func betterKnown(_ name: String, of titles: [LibraryTitle]) -> [LibraryTitle]? {
         let isShow = BetterKnown.isShow(name)
-        guard isShow || BetterKnown.isFilm(name), FilmSeries.named(name)?.isNamed(name) != true else { return nil }
+        guard isShow || BetterKnown.isFilm(name), FilmSeries.alone(name)?.isNamed(name) != true else { return nil }
         let better = titles.filter { $0.isShow == isShow }, others = titles.filter { $0.isShow != isShow }
         let new = Calendar(identifier: .gregorian).component(.year, from: Date()) - 2
         return better.isEmpty || others.isEmpty || others.contains { ($0.year ?? 0) >= new } ? nil : better
@@ -1074,7 +1074,7 @@ struct TitleLookup {
             return Array(again.suffix(Self.most))
         }
         var original = films
-        if films.count > 1, let start = FilmSeries.named(asked.title)?.films.first, let one = films.first(where: { start.isYear($0.year) }) {
+        if films.count > 1, let start = FilmSeries.alone(asked.title)?.films.first, let one = start.first(of: films) {
             original = [one]
         } else if films.count > 1, films[0].year == BetterKnown.year(of: asked.title) {
             original = [films[0]]
@@ -1087,10 +1087,13 @@ struct TitleLookup {
 
     /// The film asked for in a series. More than one where it isn't sure, for the person to pick.
     private func films(for asked: SequelRequest, said: String) async throws -> [LibraryTitle] {
-        if let one = await listed(for: asked) { return [one] }
+        // "The Last Starfighter movie" is a film called that, and "the first Purge movie" may be The First Purge.
+        if let one = await listed(for: asked) {
+            guard asked.pick == .number(1), let (rest, _) = Self.splitKind(said) else { return [one] }
+            return [one] + Self.called(rest, in: (try? await search(rest, [.film])) ?? []).filter { $0.id != one.id }
+        }
         let found = try await films(ofSeries: asked.series)
         let one = await sequels(for: asked, in: found)
-        // "The Last Starfighter movie" is a film called that, and "the first Purge movie" may be The First Purge.
         guard let (rest, _) = Self.splitKind(said) else { return one }
         let named = Self.called(rest, in: found.isEmpty ? try await search(rest, [.film]) : found)
         if asked.pick != .number(1), !named.isEmpty { return named }
@@ -1133,7 +1136,7 @@ struct TitleLookup {
         var longer: LibraryTitle?
         for name in film.names {
             let found = ((try? await search(name, [kind])) ?? []).filter { film.isYear($0.year) && Self.isOut($0) && !$0.isExtra }
-            if let one = Self.called(name, in: found).first { return one }
+            if let one = film.first(of: Self.called(name, in: found)) { return one }
             // Not of two words, which others can have: the Star Wars Holiday Special.
             let wanted = Set(Self.words(Self.withoutThe(name)))
             if wanted.count > 2, longer == nil { longer = found.filter { wanted.isSubset(of: Self.words($0.name)) }.min { $0.name.count < $1.name.count } }
@@ -1214,10 +1217,10 @@ struct TitleLookup {
         let alone = Self.bestKnownFirst(exact.filter { !$0.isShow }, of: series)
         let isNew = alone.first.map { ($0.year ?? 0) >= Calendar(identifier: .gregorian).component(.year, from: Date()) - 2 && Self.isOut($0) } ?? false
         // One being watched is `known(named:)`'s.
-        if let listed = FilmSeries.named(series), let start = listed.films.first, !(alone.count > 1 && isNew) {
+        if let listed = FilmSeries.alone(series), let start = listed.films.first, !(alone.count > 1 && isNew) {
             // Rambo is a film of the series itself; the Captain America of 1944 isn't.
             let own = alone.filter { listed.has($0.name, year: $0.year) }
-            if let one = own.first(where: { start.isYear($0.year) }) ?? own.first { return (one, false, listed.isNamed(series)) }
+            if let one = start.first(of: own) ?? own.first { return (one, false, listed.isNamed(series)) }
             if let one = await self.listed(start) { return (one, false, alone.isEmpty || listed.isNamed(series)) }
         }
         let found = try await films(ofSeries: series)
