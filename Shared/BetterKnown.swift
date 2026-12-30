@@ -3,13 +3,15 @@ import Foundation
 
 /// Which of several titles of a name is clearly the best known, by its pages on the Wikipedias, as the servers don't say: of a
 /// film and a show at least 3 times over, so that Siri doesn't ask between Friends and a film of 1912, and of films alone
-/// 1.5 times, for Aladdin of 1992.
+/// 1.5 times, for Aladdin of 1992, and of shows alone 2 times, for The Office of 2005.
 enum BetterKnown {
     static func isShow(_ said: String) -> Bool { shows.contains(FilmSeries.key(said)) }
     static func isFilm(_ said: String) -> Bool { films.contains(FilmSeries.key(said)) }
 
     /// The year of the film.
     static func year(of said: String) -> Int? { years[FilmSeries.key(said)] }
+    /// The year of the show.
+    static func showYear(of said: String) -> Int? { showYears[FilmSeries.key(said)] }
 
     private static func names(_ list: String) -> Set<String> { Set(list.split(separator: "\n").map { FilmSeries.key(String($0)) }) }
 
@@ -268,13 +270,103 @@ enum BetterKnown {
     zootopia
     """)
 
-    private static let years: [String: Int] = {
+    private static func dated(_ list: String) -> [String: Int] {
         var years: [String: Int] = [:]
-        for line in yearList.split(separator: "\n") { years[FilmSeries.key(String(line.dropLast(5)))] = Int(line.suffix(4)) }
+        for line in list.split(separator: "\n") { years[FilmSeries.key(String(line.dropLast(5)))] = Int(line.suffix(4)) }
         return years
-    }()
+    }
 
-    private static let yearList = """
+    private static let showYears = dated("""
+    alfred hitchcock presents 1955
+    animaniacs 1993
+    avatar the last airbender 2005
+    ben 10 2005
+    blacklist 2013
+    charlies angels 1976
+    charmed 1998
+    cowboy bebop 1998
+    criminal minds 2005
+    dallas 1978
+    defenders 2017
+    digimon adventure 1999
+    doctors 2016
+    empire 2015
+    entourage 2004
+    esmeralda 1997
+    eureka 2006
+    flash 2014
+    forever 2014
+    franklin 1997
+    fugitive 1963
+    future is wild 2002
+    genius 2017
+    ghosts 2021
+    good wife 2009
+    gossip girl 2007
+    happy together 2006
+    house of anubis 2011
+    house of cards 2013
+    icarly 2007
+    inspector gadget 1983
+    kung fu 1972
+    la mujer de judas 2002
+    la usurpadora 1998
+    lassie 1954
+    lie to me 2009
+    life on mars 2006
+    little house on the prairie 1974
+    little women 2022
+    marco polo 2014
+    masterchef 1990
+    melrose place 1992
+    merlin 2008
+    messiah 2020
+    mickey mouse clubhouse 2006
+    millennium 1996
+    monster 2022
+    moomin 1990
+    mr and mrs smith 2024
+    muchacha italiana viene a casarse 2014
+    my sassy girl 2001
+    numbers 2005
+    office 2005
+    once upon a time 2011
+    parenthood 2010
+    pokemon 1997
+    powerpuff girls 1998
+    pretty little liars 2010
+    pride and prejudice 1995
+    prisoner 1967
+    quantum leap 1989
+    rebelde 2004
+    robin hood 2006
+    ronja the robbers daughter 2014
+    rubi 2004
+    rugrats 1991
+    scandal 2012
+    second chance 2005
+    shameless 2011
+    sherlock holmes 1984
+    shogun 2024
+    skins 2007
+    spider man 1994
+    spy 2019
+    suits 2011
+    teen wolf 2011
+    thorn birds 1983
+    titans 2018
+    top gear 2002
+    transformers robots in disguise 2015
+    twilight zone 1959
+    twin peaks 1990
+    ultraman 1966
+    untouchables 1959
+    v 2009
+    watcher 2022
+    what if 2021
+    """)
+
+    private static let years = dated("""
     11 11 11 2011
     12 angry men 1957
     13 2010
@@ -1501,5 +1593,5 @@ enum BetterKnown {
     youth 2015
     zapped 2014
     zodiac 2007
-    """
+    """)
 }

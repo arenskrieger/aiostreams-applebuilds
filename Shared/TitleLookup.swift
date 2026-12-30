@@ -657,9 +657,13 @@ struct TitleLookup {
         // A year says which of a name, whichever is being watched: Doctor Who 2005.
         var shows = try await self.shows(dated: asked.show)
         if shows.isEmpty { shows = try await known(named: asked.show, onlyShows: true) }
-        if shows.isEmpty { shows = try await self.shows(named: asked.show, exactly: !asked.sure) }
+        let isLatest = asked.season == nil && asked.pick == .last(1)
+        if shows.isEmpty {
+            shows = try await self.shows(named: asked.show, exactly: !asked.sure)
+            if !isLatest { shows = await bestKnownShow(asked.show, of: shows) }
+        }
         // The last of several shows of a name is the newest's.
-        if asked.season == nil, asked.pick == .last(1), let newest = shows.max(by: { ($0.year ?? 0) < ($1.year ?? 0) }) { shows = [newest] }
+        if isLatest, let newest = shows.max(by: { ($0.year ?? 0) < ($1.year ?? 0) }) { shows = [newest] }
         for show in shows {
             if asked.season == nil, asked.pick == .next {
                 if let next = try await episodeToPlay(ofShow: show.id) {
@@ -863,6 +867,12 @@ struct TitleLookup {
             named = better
             exact = better
         }
+        if exact.contains(where: \.isShow) {
+            exact = await bestKnownShow(name, of: exact)
+            named = exact
+        } else if exact.isEmpty, let (rest, kind) = Self.splitKind(name), kind == .show {
+            named = await bestKnownShow(rest, of: named)
+        }
         // One that plays a title round the clock, as lists have for many, isn't what the title's name asks for, nor one whose name only starts with it.
         if !sure, !exact.isEmpty, let found = channel, Self.isLoop(found) || tuned?.surety == .near { channel = nil }
         if channel == nil || !sure && !Self.isNetwork(name) && (!exact.isEmpty || tuned?.surety == .near) {
@@ -958,6 +968,19 @@ struct TitleLookup {
         guard let known, known.server == account.server, let id = found.first.map({ $0.showId ?? $0.id }) else { return nil }
         return [("what's being watched", known.watching), ("the downloads", known.downloads), ("Upcoming", known.upcoming), ("the favourites", known.favourites)]
             .first { $0.1.contains { $0.id == id } }?.0
+    }
+
+    /// These titles with only the best known of the shows of that name, where one clearly is: The Office of 2005. All where another
+    /// is of the last two years, which the list may not know.
+    private func bestKnownShow(_ name: String, of titles: [LibraryTitle]) async -> [LibraryTitle] {
+        guard let year = BetterKnown.showYear(of: name), let first = titles.firstIndex(where: \.isShow) else { return titles }
+        var shows = titles.filter(\.isShow)
+        // A server can have it under a name of its own: The Office (US).
+        if !shows.contains(where: { $0.year == year }) { shows = (try? await all(called: name, of: [.show])) ?? [] }
+        let new = Calendar(identifier: .gregorian).component(.year, from: Date()) - 2
+        guard let best = shows.first(where: { $0.year == year }) ?? shows.first(where: { abs(($0.year ?? 0) - year) == 1 }),
+              !shows.contains(where: { $0.id != best.id && ($0.year ?? 0) >= new }) else { return titles }
+        return titles[..<first].filter { !$0.isShow } + [best] + titles[first...].filter { !$0.isShow }
     }
 
     /// The shows of a name from the year said with it, else from one beside it; none where there's a show called all that.

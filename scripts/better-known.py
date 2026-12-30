@@ -8,8 +8,9 @@ takes some 10 minutes; with a folder, what's been downloaded is kept there and n
 """
 import pathlib, re, sys, tempfile, time, unicodedata, urllib.parse, urllib.request
 
-# At least this many times as many pages as the next, for a film and a show and for films alone, and this many at all.
-TIMES, FILM_TIMES, LEAST = 3, 1.5, 15
+# At least this many times as many pages as the next, for a film and a show, for films alone and for shows alone, and this
+# many at all.
+TIMES, FILM_TIMES, SHOW_TIMES, LEAST = 3, 1.5, 2, 15
 FILMS = "wd:Q11424 wd:Q202866 wd:Q29168811 wd:Q24862 wd:Q93204 wd:Q506240 wd:Q18011171 wd:Q20650540"
 SHOWS = ["Q5398426", "Q1259759", "Q581714", "Q63952888", "Q117467246", "Q526877", "Q15416", "Q100269041"]
 # Wikidata answers for a minute at most, so films are asked for a few years at a time.
@@ -70,25 +71,30 @@ for kind in SHOWS:
     shows += ask(folder / f"s_{kind}.tsv", f"""SELECT ?f ?fl ?l (MIN(YEAR(?d)) AS ?y) WHERE {{ ?f wdt:P31 wd:{kind};
 wikibase:sitelinks ?l. FILTER(?l>=8) ?f wdt:P580|wdt:P577|wdt:P1191 ?d. {LABEL} }} GROUP BY ?f ?fl ?l""")
 
-# A film is in as many answers as it has years of release; the first of them is its own.
-versions = {}
-for film, name, pages, year in films:
-    same = versions.setdefault(key(name), {})
-    same[film] = (pages, min(year, same.get(film, (0, year))[1]))
-years = []
-for name, same in sorted(versions.items()):
-    first, *rest = sorted(same.values(), reverse=True)
-    if rest and first[0] >= LEAST and first[0] >= FILM_TIMES * rest[0][0]:
-        years.append(f"{name} {first[1]}")
 
+
+def clearest(titles, times):
+    """The year of the best known of each name that several have. A film is in as many answers as it has years of release, and
+    a show in one for each kind it is; the first year is its own."""
+    versions = {}
+    for title, name, pages, year in titles:
+        same = versions.setdefault(key(name), {})
+        same[title] = (pages, min(year, same.get(title, (0, year))[1]))
+    for name, same in sorted(versions.items()):
+        first, *rest = sorted(same.values(), reverse=True)
+        if rest and first[0] >= LEAST and first[0] >= times * rest[0][0]:
+            yield f"{name} {first[1]}"
+
+
+years, show_years = list(clearest(films, FILM_TIMES)), list(clearest(shows, SHOW_TIMES))
 films, shows = best(films), best(shows)
 names = {"films": [], "shows": []}
 for name in sorted(films.keys() & shows.keys()):
     film, show = films[name][1], shows[name][1]
     if max(film, show) >= LEAST and max(film, show) >= TIMES * min(film, show):
         names["films" if film > show else "shows"].append(name)
-if len(names["films"]) < 100 or len(names["shows"]) < 20 or len(years) < 500:
-    sys.exit(f"too few names to be right: {len(names['films'])} films, {len(names['shows'])} shows, {len(years)} years")
+if len(names["films"]) < 100 or len(names["shows"]) < 20 or len(years) < 500 or len(show_years) < 40:
+    sys.exit(f"too few names to be right: {len(names['films'])} films, {len(names['shows'])} shows, {len(years)} and {len(show_years)} years")
 
 swift = pathlib.Path(__file__).resolve().parent.parent / "Shared" / "BetterKnown.swift"
 swift.write_text(f'''// Written by scripts/better-known.py, from Wikidata (CC0). Don't edit it: run that instead.
@@ -96,13 +102,15 @@ import Foundation
 
 /// Which of several titles of a name is clearly the best known, by its pages on the Wikipedias, as the servers don't say: of a
 /// film and a show at least {TIMES} times over, so that Siri doesn't ask between Friends and a film of 1912, and of films alone
-/// {FILM_TIMES} times, for Aladdin of 1992.
+/// {FILM_TIMES} times, for Aladdin of 1992, and of shows alone {SHOW_TIMES} times, for The Office of 2005.
 enum BetterKnown {{
     static func isShow(_ said: String) -> Bool {{ shows.contains(FilmSeries.key(said)) }}
     static func isFilm(_ said: String) -> Bool {{ films.contains(FilmSeries.key(said)) }}
 
     /// The year of the film.
     static func year(of said: String) -> Int? {{ years[FilmSeries.key(said)] }}
+    /// The year of the show.
+    static func showYear(of said: String) -> Int? {{ showYears[FilmSeries.key(said)] }}
 
     private static func names(_ list: String) -> Set<String> {{ Set(list.split(separator: "\\n").map {{ FilmSeries.key(String($0)) }}) }}
 
@@ -114,15 +122,19 @@ enum BetterKnown {{
     {chr(10).join(names["films"]).replace(chr(10), chr(10) + "    ")}
     """)
 
-    private static let years: [String: Int] = {{
+    private static func dated(_ list: String) -> [String: Int] {{
         var years: [String: Int] = [:]
-        for line in yearList.split(separator: "\\n") {{ years[FilmSeries.key(String(line.dropLast(5)))] = Int(line.suffix(4)) }}
+        for line in list.split(separator: "\\n") {{ years[FilmSeries.key(String(line.dropLast(5)))] = Int(line.suffix(4)) }}
         return years
-    }}()
+    }}
 
-    private static let yearList = """
+    private static let showYears = dated("""
+    {chr(10).join(show_years).replace(chr(10), chr(10) + "    ")}
+    """)
+
+    private static let years = dated("""
     {chr(10).join(years).replace(chr(10), chr(10) + "    ")}
-    """
+    """)
 }}
 ''', encoding="utf-8")
-print(f"{len(names['films'])} films, {len(names['shows'])} shows, {len(years)} films' years")
+print(f"{len(names['films'])} films, {len(names['shows'])} shows, {len(years)} films' years, {len(show_years)} shows' years")
