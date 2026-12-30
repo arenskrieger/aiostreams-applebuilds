@@ -1,0 +1,393 @@
+diff --git a/packages/web/src/app/settings/browsing.tsx b/packages/web/src/app/settings/browsing.tsx
+index 9d83d65..1910139 100644
+--- a/packages/web/src/app/settings/browsing.tsx
++++ b/packages/web/src/app/settings/browsing.tsx
+@@ -12,11 +12,13 @@ import {
+   HERO_SECONDS,
+   TRAILER_SPOTS,
+   TOP_SHELF_STYLES,
++  ROW_TITLES,
+   type EpisodeLayout,
+   type HeroMode,
+   type LiveTvPlace,
+   type PosterLine,
+   type PosterSize,
++  type RowTitles,
+   type TopShelfStyle,
+ } from '@/lib/settings';
+ import { appleTv } from '@/lib/hosts/shell/bridge';
+@@ -43,6 +45,7 @@ function HomeCard() {
+     settings.interface.mergeNextUp
+   );
+   const [liveTv, setLiveTv] = useSetting(settings.interface.liveTv);
++  const [rowTitles, setRowTitles] = useSetting(settings.interface.rowTitles);
+   const hasLiveTv = !!useLiveTvView().data;
+ 
+   const featuredOptions = [
+@@ -120,6 +123,21 @@ function HomeCard() {
+         value={mergeNextUp}
+         onValueChange={setMergeNextUp}
+       />
++      {/* For this Apple TV only, in the app's own catalog (AIOStreamsTVOS). */}
++      {appleTv() && (
++        <DeviceOnly>
++          <Select
++            label={tvText('row.titlesLabel')}
++            help={deviceOnly(tvText('row.titlesHelp'))}
++            options={ROW_TITLES.map((n) => ({
++              value: String(n),
++              label: n ? String(n) : tvText('row.titlesAll'),
++            }))}
++            value={String(rowTitles)}
++            onValueChange={(v) => setRowTitles(Number(v) as RowTitles)}
++          />
++        </DeviceOnly>
++      )}
+       {hasLiveTv && (
+         <Select
+           label={t`Live TV`}
+diff --git a/packages/web/src/components/media/items-row.tsx b/packages/web/src/components/media/items-row.tsx
+index e5e9149..dbe1224 100644
+--- a/packages/web/src/components/media/items-row.tsx
++++ b/packages/web/src/components/media/items-row.tsx
+@@ -8,6 +8,7 @@ import { Button } from '@aiostreams/ui/button';
+ import { href, itemPath, navigate } from '@/lib/paths';
+ import { currentHost } from '@/lib/hosts';
+ import { tvText } from '@/lib/hosts/shell/tvos-text';
++import { settings, useSetting } from '@/lib/settings';
+ import { useNear } from '@/hooks/use-in-view';
+ import { Anchor } from '@/components/anchor';
+ import { MediaRow } from './media-row';
+@@ -17,10 +18,9 @@ import { ItemMenu } from './item-menu';
+ export const ROW_PAGE = 20;
+ 
+ /**
+- * A row shows this many of its items and no more, with See all for the rest (AIOStreamsTVOS). It
+- * paged on as focus neared its end before.
++ * A row shows as many of its items as Titles per row says, with See all for the rest, or pages on
++ * as focus nears its end when it says All (`settings.interface.rowTitles`, AIOStreamsTVOS).
+  */
+-const SHOWN = 10;
+ 
+ /** How far below the screen a TV starts a row: a screen's height. */
+ // eslint-disable-next-line lingui/no-unlocalized-strings -- a root margin
+@@ -54,16 +54,21 @@ export function ItemsRow({
+     currentHost().tv ? TV_ROW_AHEAD : '400px',
+     first
+   );
++  // 0 is All: the row pages on as it did before it was capped.
++  const [shown] = useSetting(settings.interface.rowTitles);
+   const pages = useItemPages(parentId, {
+     ...query,
+-    pageSize: SHOWN,
++    pageSize: shown || ROW_PAGE,
+     enabled: near,
+   });
+-  const items = React.useMemo(
+-    () =>
+-      (pages.data?.pages.flatMap((p) => p.Items ?? []) ?? []).slice(0, SHOWN),
++  const loaded = React.useMemo(
++    () => pages.data?.pages.flatMap((p) => p.Items ?? []) ?? [],
+     [pages.data]
+   );
++  const items = React.useMemo(
++    () => (shown ? loaded.slice(0, shown) : loaded),
++    [loaded, shown]
++  );
+   const landscape =
+     items.length > 0 &&
+     items.filter((i) => cardShape(i) === 'landscape').length > items.length / 2;
+@@ -98,6 +103,12 @@ export function ItemsRow({
+     [near, items, landscape, client]
+   );
+   const tv = currentHost().tv;
++  // A first page is at most 20 long, so 30 pages once more to fill the row.
++  const { hasNextPage, isFetchingNextPage, fetchNextPage } = pages;
++  const more = React.useCallback(() => {
++    if (hasNextPage && !isFetchingNextPage && (!shown || loaded.length < shown))
++      void fetchNextPage();
++  }, [hasNextPage, isFetchingNextPage, fetchNextPage, shown, loaded.length]);
+ 
+   // Shown loading until fetched: the row itself must mount to come into view.
+   return (
+@@ -139,6 +150,8 @@ export function ItemsRow({
+       shape={landscape ? 'wide' : 'poster'}
+       loading={!near || (!pages.data && !pages.isError)}
+       waiting={!near}
++      loadingMore={isFetchingNextPage}
++      onEndReached={more}
+     >
+       {cards}
+     </MediaRow>
+diff --git a/packages/web/src/lib/hosts/shell/tvos-text.ts b/packages/web/src/lib/hosts/shell/tvos-text.ts
+index c8515d4..5a06662 100644
+--- a/packages/web/src/lib/hosts/shell/tvos-text.ts
++++ b/packages/web/src/lib/hosts/shell/tvos-text.ts
+@@ -14,6 +14,9 @@ const TEXT = {
+     "app.logHelp": "Shares the app's logs and device details, for a problem report.",
+     "crash.help": "This is what the device recorded about it. Saving the report helps get it fixed.",
+     "row.seeAll": "See all",
++    "row.titlesLabel": "Titles per row",
++    "row.titlesHelp": "How many titles each row on Home shows. All loads more as you move along the row.",
++    "row.titlesAll": "All",
+     "about.tvosApp": "Apple TV app",
+     "about.updateNoticeLabel": "Update notices",
+     "about.updateNoticeHelp": "Tells you when a newer version of the app is out, as it opens.",
+@@ -95,6 +98,9 @@ const TEXT = {
+     "app.logHelp": "يشارك سجلات التطبيق وتفاصيل الجهاز، لتقرير عن مشكلة.",
+     "crash.help": "هذا ما سجّله الجهاز عنه. يساعد حفظ التقرير على إصلاحه.",
+     "row.seeAll": "عرض الكل",
++    "row.titlesLabel": "العناوين في كل صف",
++    "row.titlesHelp": "عدد العناوين التي يعرضها كل صف في الصفحة الرئيسية. مع «الكل» يُحمَّل المزيد أثناء التنقل في الصف.",
++    "row.titlesAll": "الكل",
+     "about.tvosApp": "تطبيق Apple TV",
+     "about.updateNoticeLabel": "إشعارات التحديث",
+     "about.updateNoticeHelp": "يخبرك عند صدور إصدار أحدث من التطبيق، عند فتحه.",
+@@ -176,6 +182,9 @@ const TEXT = {
+     "app.logHelp": "Comparteix els registres de l'app i els detalls del dispositiu, per a un informe de problema.",
+     "crash.help": "Això és el que el dispositiu n'ha registrat. Desar l'informe ajuda a solucionar-ho.",
+     "row.seeAll": "Mostra-ho tot",
++    "row.titlesLabel": "Títols per fila",
++    "row.titlesHelp": "Quants títols mostra cada fila de l'Inici. Amb «Tots» se'n carreguen més a mesura que avances per la fila.",
++    "row.titlesAll": "Tots",
+     "about.tvosApp": "Aplicació d'Apple TV",
+     "about.updateNoticeLabel": "Avisos d'actualització",
+     "about.updateNoticeHelp": "T'avisa quan surt una versió més nova de l'app, en obrir-la.",
+@@ -257,6 +266,9 @@ const TEXT = {
+     "app.logHelp": "Teilt die Protokolle der App und Gerätedetails, für einen Problembericht.",
+     "crash.help": "Das hat das Gerät dazu aufgezeichnet. Speichere den Bericht, um bei der Fehlerbehebung zu helfen.",
+     "row.seeAll": "Alle anzeigen",
++    "row.titlesLabel": "Titel pro Zeile",
++    "row.titlesHelp": "Wie viele Titel jede Zeile auf der Startseite zeigt. Bei „Alle“ werden beim Weiterblättern in der Zeile weitere geladen.",
++    "row.titlesAll": "Alle",
+     "about.tvosApp": "Apple-TV-App",
+     "about.updateNoticeLabel": "Update-Hinweise",
+     "about.updateNoticeHelp": "Zeigt beim Öffnen, wenn eine neuere Version der App erschienen ist.",
+@@ -338,6 +350,9 @@ const TEXT = {
+     "app.logHelp": "Μοιράζεται τα αρχεία καταγραφής της εφαρμογής και τις λεπτομέρειες της συσκευής, για αναφορά προβλήματος.",
+     "crash.help": "Αυτά κατέγραψε η συσκευή για το συμβάν. Η αποθήκευση της αναφοράς βοηθά στην επίλυσή του.",
+     "row.seeAll": "Προβολή όλων",
++    "row.titlesLabel": "Τίτλοι ανά σειρά",
++    "row.titlesHelp": "Πόσους τίτλους δείχνει κάθε σειρά στην Αρχική. Με «Όλοι» φορτώνονται περισσότεροι καθώς προχωράτε στη σειρά.",
++    "row.titlesAll": "Όλοι",
+     "about.tvosApp": "Εφαρμογή Apple TV",
+     "about.updateNoticeLabel": "Ειδοποιήσεις ενημέρωσης",
+     "about.updateNoticeHelp": "Σας ενημερώνει, όταν ανοίγει, ότι κυκλοφόρησε νεότερη έκδοση της εφαρμογής.",
+@@ -419,6 +434,9 @@ const TEXT = {
+     "app.logHelp": "Comparte los registros de la app y los datos del dispositivo, para un informe de problema.",
+     "crash.help": "Esto es lo que el dispositivo registró al respecto. Guardar el informe ayuda a solucionarlo.",
+     "row.seeAll": "Ver todo",
++    "row.titlesLabel": "Títulos por fila",
++    "row.titlesHelp": "Cuántos títulos muestra cada fila de Inicio. Con «Todos» se cargan más a medida que avanzas por la fila.",
++    "row.titlesAll": "Todos",
+     "about.tvosApp": "App de Apple TV",
+     "about.updateNoticeLabel": "Avisos de actualización",
+     "about.updateNoticeHelp": "Te avisa al abrirla cuando hay una versión más reciente de la app.",
+@@ -500,6 +518,9 @@ const TEXT = {
+     "app.logHelp": "Jakaa sovelluksen lokit ja laitteen tiedot ongelmaraporttia varten.",
+     "crash.help": "Tämän laite tallensi tapahtuneesta. Raportin tallentaminen auttaa korjaamaan ongelman.",
+     "row.seeAll": "Näytä kaikki",
++    "row.titlesLabel": "Nimikkeitä riviä kohden",
++    "row.titlesHelp": "Kuinka monta nimikettä kukin aloitussivun rivi näyttää. Kaikki-valinnalla lisää ladataan, kun siirryt rivillä eteenpäin.",
++    "row.titlesAll": "Kaikki",
+     "about.tvosApp": "Apple TV -sovellus",
+     "about.updateNoticeLabel": "Päivitysilmoitukset",
+     "about.updateNoticeHelp": "Kertoo avattaessa, kun sovelluksesta on julkaistu uudempi versio.",
+@@ -581,6 +602,9 @@ const TEXT = {
+     "app.logHelp": "Partage les journaux de l'app et les détails de l'appareil, pour signaler un problème.",
+     "crash.help": "Voici ce que l'appareil a consigné à ce sujet. Enregistrer le rapport aide à corriger le problème.",
+     "row.seeAll": "Tout voir",
++    "row.titlesLabel": "Titres par rangée",
++    "row.titlesHelp": "Nombre de titres affichés par chaque rangée de l'accueil. Avec « Tous », d'autres se chargent à mesure que vous avancez dans la rangée.",
++    "row.titlesAll": "Tous",
+     "about.tvosApp": "App Apple TV",
+     "about.updateNoticeLabel": "Avis de mise à jour",
+     "about.updateNoticeHelp": "Vous prévient à l'ouverture quand une version plus récente de l'app est disponible.",
+@@ -662,6 +686,9 @@ const TEXT = {
+     "app.logHelp": "משתף את יומני האפליקציה ופרטי המכשיר, לדיווח על בעיה.",
+     "crash.help": "זה מה שהמכשיר תיעד על הבעיה. שמירת הדוח תעזור לתקן אותה.",
+     "row.seeAll": "הצג הכול",
++    "row.titlesLabel": "כותרים בכל שורה",
++    "row.titlesHelp": "כמה כותרים מוצגים בכל שורה בדף הבית. עם „הכול” נטענים עוד בזמן המעבר לאורך השורה.",
++    "row.titlesAll": "הכול",
+     "about.tvosApp": "אפליקציית Apple TV",
+     "about.updateNoticeLabel": "הודעות עדכון",
+     "about.updateNoticeHelp": "מודיע לך בפתיחה כשיצאה גרסה חדשה יותר של האפליקציה.",
+@@ -743,6 +770,9 @@ const TEXT = {
+     "app.logHelp": "Membagikan log aplikasi dan detail perangkat, untuk laporan masalah.",
+     "crash.help": "Inilah informasi yang dicatat perangkat tentang masalah tersebut. Menyimpan laporan membantu memperbaikinya.",
+     "row.seeAll": "Lihat semua",
++    "row.titlesLabel": "Judul per baris",
++    "row.titlesHelp": "Berapa judul yang ditampilkan setiap baris di Beranda. Dengan Semua, judul lain dimuat saat Anda bergerak di sepanjang baris.",
++    "row.titlesAll": "Semua",
+     "about.tvosApp": "Aplikasi Apple TV",
+     "about.updateNoticeLabel": "Pemberitahuan pembaruan",
+     "about.updateNoticeHelp": "Memberi tahu saat dibuka jika versi aplikasi yang lebih baru sudah tersedia.",
+@@ -824,6 +854,9 @@ const TEXT = {
+     "app.logHelp": "Condivide i registri dell'app e i dettagli del dispositivo, per segnalare un problema.",
+     "crash.help": "Questo è quanto registrato dal dispositivo. Salvare il report aiuta a risolvere il problema.",
+     "row.seeAll": "Mostra tutto",
++    "row.titlesLabel": "Titoli per riga",
++    "row.titlesHelp": "Quanti titoli mostra ogni riga della Home. Con «Tutti» se ne caricano altri mentre scorri la riga.",
++    "row.titlesAll": "Tutti",
+     "about.tvosApp": "App Apple TV",
+     "about.updateNoticeLabel": "Avvisi di aggiornamento",
+     "about.updateNoticeHelp": "Ti avvisa all'apertura quando è disponibile una versione più recente dell'app.",
+@@ -905,6 +938,9 @@ const TEXT = {
+     "app.logHelp": "Berkongsi log aplikasi dan butiran peranti, untuk laporan masalah.",
+     "crash.help": "Ini adalah rekod peranti mengenainya. Menyimpan laporan membantu menyelesaikan masalah ini.",
+     "row.seeAll": "Lihat semua",
++    "row.titlesLabel": "Tajuk setiap baris",
++    "row.titlesHelp": "Berapa banyak tajuk yang ditunjukkan setiap baris di Laman Utama. Dengan Semua, lebih banyak dimuatkan semasa anda bergerak di sepanjang baris.",
++    "row.titlesAll": "Semua",
+     "about.tvosApp": "Aplikasi Apple TV",
+     "about.updateNoticeLabel": "Notis kemas kini",
+     "about.updateNoticeHelp": "Memberitahu anda semasa dibuka apabila versi apl yang lebih baharu sudah keluar.",
+@@ -986,6 +1022,9 @@ const TEXT = {
+     "app.logHelp": "Deler appens logger og enhetsdetaljer, for en problemrapport.",
+     "crash.help": "Dette er det enheten registrerte om det. Å lagre rapporten hjelper med å få det fikset.",
+     "row.seeAll": "Se alle",
++    "row.titlesLabel": "Titler per rad",
++    "row.titlesHelp": "Hvor mange titler hver rad på Hjem viser. Med Alle lastes flere inn mens du blar bortover raden.",
++    "row.titlesAll": "Alle",
+     "about.tvosApp": "Apple TV-app",
+     "about.updateNoticeLabel": "Oppdateringsvarsler",
+     "about.updateNoticeHelp": "Sier fra når appen åpnes hvis en nyere versjon er ute.",
+@@ -1067,6 +1106,9 @@ const TEXT = {
+     "app.logHelp": "Deelt de logboeken van de app en apparaatgegevens, voor een probleemrapport.",
+     "crash.help": "Dit heeft het apparaat erover vastgelegd. Het rapport opslaan helpt om het op te lossen.",
+     "row.seeAll": "Alles bekijken",
++    "row.titlesLabel": "Titels per rij",
++    "row.titlesHelp": "Hoeveel titels elke rij op Start toont. Met Alle worden er meer geladen terwijl je door de rij gaat.",
++    "row.titlesAll": "Alle",
+     "about.tvosApp": "Apple TV-app",
+     "about.updateNoticeLabel": "Updatemeldingen",
+     "about.updateNoticeHelp": "Laat bij het openen weten wanneer er een nieuwere versie van de app is.",
+@@ -1148,6 +1190,9 @@ const TEXT = {
+     "app.logHelp": "Udostępnia dzienniki aplikacji i dane urządzenia do zgłoszenia problemu.",
+     "crash.help": "Oto dane zarejestrowane przez urządzenie. Zapisanie raportu pomoże w naprawieniu błędu.",
+     "row.seeAll": "Zobacz wszystko",
++    "row.titlesLabel": "Tytuły w wierszu",
++    "row.titlesHelp": "Ile tytułów pokazuje każdy wiersz na stronie głównej. Przy opcji Wszystkie kolejne wczytują się podczas przewijania wiersza.",
++    "row.titlesAll": "Wszystkie",
+     "about.tvosApp": "Aplikacja Apple TV",
+     "about.updateNoticeLabel": "Powiadomienia o aktualizacji",
+     "about.updateNoticeHelp": "Informuje przy otwarciu, gdy dostępna jest nowsza wersja aplikacji.",
+@@ -1229,6 +1274,9 @@ const TEXT = {
+     "app.logHelp": "Partilha os registos da app e os detalhes do dispositivo, para um relatório de problema.",
+     "crash.help": "Isto é o que o dispositivo registou sobre o problema. Guardar o relatório ajuda a corrigi-lo.",
+     "row.seeAll": "Ver tudo",
++    "row.titlesLabel": "Títulos por linha",
++    "row.titlesHelp": "Quantos títulos cada linha do Início mostra. Com Todos, são carregados mais à medida que percorre a linha.",
++    "row.titlesAll": "Todos",
+     "about.tvosApp": "App Apple TV",
+     "about.updateNoticeLabel": "Avisos de atualização",
+     "about.updateNoticeHelp": "Avisa ao abrir quando há uma versão mais recente da app.",
+@@ -1310,6 +1358,9 @@ const TEXT = {
+     "app.logHelp": "Compartilha os registros do app e os detalhes do dispositivo, para um relatório de problema.",
+     "crash.help": "Isto é o que o dispositivo registrou sobre o problema. Salvar o relatório ajuda na correção.",
+     "row.seeAll": "Ver tudo",
++    "row.titlesLabel": "Títulos por linha",
++    "row.titlesHelp": "Quantos títulos cada linha do Início mostra. Com Todos, mais títulos são carregados conforme você percorre a linha.",
++    "row.titlesAll": "Todos",
+     "about.tvosApp": "App Apple TV",
+     "about.updateNoticeLabel": "Avisos de atualização",
+     "about.updateNoticeHelp": "Avisa ao abrir quando há uma versão mais recente do app.",
+@@ -1391,6 +1442,9 @@ const TEXT = {
+     "app.logHelp": "Partajează jurnalele aplicației și detaliile dispozitivului, pentru un raport de problemă.",
+     "crash.help": "Aceasta este ce a înregistrat dispozitivul. Salvarea raportului ajută la remedierea problemei.",
+     "row.seeAll": "Vezi tot",
++    "row.titlesLabel": "Titluri pe rând",
++    "row.titlesHelp": "Câte titluri arată fiecare rând de pe pagina principală. Cu Toate, se încarcă mai multe pe măsură ce parcurgi rândul.",
++    "row.titlesAll": "Toate",
+     "about.tvosApp": "Aplicația Apple TV",
+     "about.updateNoticeLabel": "Notificări de actualizare",
+     "about.updateNoticeHelp": "Te anunță la deschidere când a apărut o versiune mai nouă a aplicației.",
+@@ -1472,6 +1526,9 @@ const TEXT = {
+     "app.logHelp": "Отправляет журналы приложения и сведения об устройстве для отчёта о проблеме.",
+     "crash.help": "Вот что устройство записало об этом. Сохранённый отчёт поможет исправить ошибку.",
+     "row.seeAll": "Показать все",
++    "row.titlesLabel": "Названий в ряду",
++    "row.titlesHelp": "Сколько названий показывает каждый ряд на главной. С вариантом «Все» новые подгружаются при прокрутке ряда.",
++    "row.titlesAll": "Все",
+     "about.tvosApp": "Приложение Apple TV",
+     "about.updateNoticeLabel": "Уведомления об обновлениях",
+     "about.updateNoticeHelp": "При запуске сообщает, что вышла более новая версия приложения.",
+@@ -1553,6 +1610,9 @@ const TEXT = {
+     "app.logHelp": "Deli dnevnike aplikacije in podrobnosti naprave za poročilo o težavi.",
+     "crash.help": "To je naprava zabeležila o tem. Shranjeno poročilo pomaga odpraviti težavo.",
+     "row.seeAll": "Prikaži vse",
++    "row.titlesLabel": "Naslovi na vrstico",
++    "row.titlesHelp": "Koliko naslovov prikaže vsaka vrstica na domači strani. Z možnostjo Vsi se med pomikanjem po vrstici naložijo dodatni.",
++    "row.titlesAll": "Vsi",
+     "about.tvosApp": "Aplikacija Apple TV",
+     "about.updateNoticeLabel": "Obvestila o posodobitvah",
+     "about.updateNoticeHelp": "Ob odprtju vas obvesti, ko je na voljo novejša različica aplikacije.",
+@@ -1634,6 +1694,9 @@ const TEXT = {
+     "app.logHelp": "Delar appens loggar och enhetsuppgifter, för en problemrapport.",
+     "crash.help": "Det här registrerade enheten om problemet. Om du sparar rapporten kan det hjälpa till att lösa det.",
+     "row.seeAll": "Visa alla",
++    "row.titlesLabel": "Titlar per rad",
++    "row.titlesHelp": "Hur många titlar varje rad på Hem visar. Med Alla läses fler in medan du bläddrar längs raden.",
++    "row.titlesAll": "Alla",
+     "about.tvosApp": "Apple TV-app",
+     "about.updateNoticeLabel": "Uppdateringsmeddelanden",
+     "about.updateNoticeHelp": "Talar om när appen öppnas om en nyare version har kommit ut.",
+@@ -1715,6 +1778,9 @@ const TEXT = {
+     "app.logHelp": "Bir sorun bildirimi için uygulamanın günlüklerini ve cihaz ayrıntılarını paylaşır.",
+     "crash.help": "Cihazın sorunla ilgili kaydettiği bilgiler. Raporu kaydetmek sorunun çözülmesine yardımcı olur.",
+     "row.seeAll": "Tümünü gör",
++    "row.titlesLabel": "Satır başına başlık",
++    "row.titlesHelp": "Ana sayfadaki her satırın kaç başlık gösterdiği. Tümü seçiliyken satırda ilerledikçe daha fazlası yüklenir.",
++    "row.titlesAll": "Tümü",
+     "about.tvosApp": "Apple TV uygulaması",
+     "about.updateNoticeLabel": "Güncelleme bildirimleri",
+     "about.updateNoticeHelp": "Açılırken uygulamanın daha yeni bir sürümü çıktığında size haber verir.",
+@@ -1796,6 +1862,9 @@ const TEXT = {
+     "app.logHelp": "Chia sẻ nhật ký của ứng dụng và thông tin thiết bị, để báo cáo sự cố.",
+     "crash.help": "Đây là những gì thiết bị ghi lại về sự cố. Lưu báo cáo giúp khắc phục sự cố.",
+     "row.seeAll": "Xem tất cả",
++    "row.titlesLabel": "Số tựa mỗi hàng",
++    "row.titlesHelp": "Số tựa mà mỗi hàng trên Trang chủ hiển thị. Với Tất cả, thêm tựa được tải khi bạn di chuyển dọc hàng.",
++    "row.titlesAll": "Tất cả",
+     "about.tvosApp": "Ứng dụng Apple TV",
+     "about.updateNoticeLabel": "Thông báo cập nhật",
+     "about.updateNoticeHelp": "Cho bạn biết khi mở ứng dụng nếu đã có phiên bản mới hơn.",
+@@ -1877,6 +1946,9 @@ const TEXT = {
+     "app.logHelp": "分享应用的日志和设备信息，用于问题报告。",
+     "crash.help": "这是设备记录的相关信息。保存报告有助于排查问题。",
+     "row.seeAll": "查看全部",
++    "row.titlesLabel": "每行标题数",
++    "row.titlesHelp": "主页每行显示多少个标题。选择“全部”时，沿行移动会继续加载更多。",
++    "row.titlesAll": "全部",
+     "about.tvosApp": "Apple TV 应用",
+     "about.updateNoticeLabel": "更新提醒",
+     "about.updateNoticeHelp": "打开应用时，如有更新的版本会告诉你。",
+diff --git a/packages/web/src/lib/settings/index.ts b/packages/web/src/lib/settings/index.ts
+index 3cb4545..4e0af2a 100644
+--- a/packages/web/src/lib/settings/index.ts
++++ b/packages/web/src/lib/settings/index.ts
+@@ -287,6 +287,10 @@ export const TOP_SHELF_STYLES = [
+ ] as const;
+ export type TopShelfStyle = (typeof TOP_SHELF_STYLES)[number];
+ 
++/** How many titles a row on Home shows before See all, 0 for all of them (AIOStreamsTVOS). */
++export const ROW_TITLES = [10, 20, 30, 0] as const;
++export type RowTitles = (typeof ROW_TITLES)[number];
++
+ /** What plays versions inside the Android app. */
+ /** `auto` is the browser's own player in a browser. */
+ export const PLAYER_ENGINES = [
+@@ -563,6 +567,12 @@ export const settings = {
+       'thumbnails',
+       TOP_SHELF_STYLES
+     ),
++    /** How many titles a row on Home shows, for this Apple TV (AIOStreamsTVOS). */
++    rowTitles: device<RowTitles>(
++      'aiostreams-web-interface-row-titles',
++      10,
++      ROW_TITLES
++    ),
+     combineSearch: syncedFlag('combineSearch'),
+     blurSpoilers: syncedFlag('blurSpoilers'),
+     heroMode: syncedChoice<HeroMode>('heroMode', HERO_MODES, 'rotate'),
