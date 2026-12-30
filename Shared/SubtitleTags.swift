@@ -4,11 +4,13 @@ import Foundation
 /// `{\an8}` and the like are its instructions, never its words. The blocks are taken out, stray
 /// forms whose brace or backslash went missing too (`\an8}`, `an8}` at a line's start), and `\N`
 /// and `\h` become a line break and a space. The last `\anN` is where the line asks to sit (1
-/// bottom left to 9 top right). A backslash can come as the full-width `＼`.
+/// bottom left to 9 top right). A backslash can come as the full-width `＼`, and an `\anN`'s as
+/// forward slashes (`//an8}`): those count only at a word's start, after a `{` or before a `}`, so an
+/// address (`http://an8.com`) keeps its own.
 enum SubtitleTags {
     private static let tags = try! NSRegularExpression(pattern:
-        #"\{[^{}]*[\\＼][^{}]*\}|\{?[\\＼]+(?:an?\d+|pos\([^)]*\)|move\([^)]*\)|[ibus][01]|fad?e?\([^)]*\))\}?|(?:^|(?<=\s))\{?an\d\}"#)
-    private static let alignment = try! NSRegularExpression(pattern: #"(?:[\\＼]+|\{)an(\d)"#)
+        #"\{[^{}]*[\\＼][^{}]*\}|\{?[\\＼]+(?:an?\d+|pos\([^)]*\)|move\([^)]*\)|[ibus][01]|fad?e?\([^)]*\))\}?|(?:^|(?<=\s))\{?an\d\}|(?:\{/+|(?<!\S)/+|/+(?=an\d\}))an\d\}?"#)
+    private static let alignment = try! NSRegularExpression(pattern: #"(?:[\\＼]+|\{/*|(?<!\S)/+|/+(?=an\d\}))an(\d)"#)
     private static let breaks = try! NSRegularExpression(pattern: #"[\\＼][Nn]"#)
     private static let hardSpace = try! NSRegularExpression(pattern: #"[\\＼]h"#)
 
@@ -30,7 +32,8 @@ enum SubtitleTags {
     /// Takes the tags out of a styled line in place, whichever runs they fall across.
     static func strip(_ line: NSMutableAttributedString) {
         let text = line.string
-        guard text.contains("\\") || text.contains("＼") || text.contains("{") || text.contains("}") else { return }
+        guard text.contains("\\") || text.contains("＼") || text.contains("{") || text.contains("}")
+            || text.contains("/an") else { return }
         for match in tags.matches(in: text, range: NSRange(location: 0, length: line.length)).reversed() {
             line.deleteCharacters(in: match.range)
         }
