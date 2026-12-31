@@ -61,10 +61,10 @@ index 1e3ca7c..fcf0cb5 100644
      frameRate: video.frameRate.read(),
      tunneling: video.tunneling.read(),
 diff --git a/packages/web/src/lib/settings/index.ts b/packages/web/src/lib/settings/index.ts
-index b5208df..86adfa7 100644
+index 66cbef7..3a6ce0a 100644
 --- a/packages/web/src/lib/settings/index.ts
 +++ b/packages/web/src/lib/settings/index.ts
-@@ -255,6 +255,20 @@ export type AudioChannels = (typeof AUDIO_CHANNELS)[number];
+@@ -258,6 +258,20 @@ export type AudioChannels = (typeof AUDIO_CHANNELS)[number];
  export const OBJECT_AUDIO_LAYOUTS = ['7.1.4', '9.1.6'] as const;
  export type ObjectAudioLayout = (typeof OBJECT_AUDIO_LAYOUTS)[number];
  
@@ -85,7 +85,7 @@ index b5208df..86adfa7 100644
  /** What plays versions inside the Android app. */
  /** `auto` is the browser's own player in a browser. */
  export const PLAYER_ENGINES = [
-@@ -832,6 +846,12 @@ export const settings = {
+@@ -836,6 +850,12 @@ export const settings = {
      ),
      /** The Apple TV app folds a Dolby Vision profile 7 FEL video's enhancement layer into its curves (AIOStreamsTVOS). */
      dolbyVisionFel: device<boolean>('aiostreams-web-video-dolby-vision-fel', false),

@@ -116,7 +116,7 @@ index 0000000..bf113aa
 +  return null;
 +}
 diff --git a/packages/web/src/lib/hosts/index.ts b/packages/web/src/lib/hosts/index.ts
-index 9b38ac3..1fadf0d 100644
+index 4afa475..0c0ee65 100644
 --- a/packages/web/src/lib/hosts/index.ts
 +++ b/packages/web/src/lib/hosts/index.ts
 @@ -28,6 +28,23 @@ export interface NowPlaying {
@@ -143,7 +143,7 @@ index 9b38ac3..1fadf0d 100644
  /** A title on the system's own row of what to watch next. */
  export interface WatchNextItem {
    id: string;
-@@ -303,6 +320,8 @@ export interface Host {
+@@ -312,6 +329,8 @@ export interface Host {
      hasRows: boolean;
      show(next: WatchNext): void;
    };

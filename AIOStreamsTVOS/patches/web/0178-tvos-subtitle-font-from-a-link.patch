@@ -95,7 +95,7 @@ index caec221..03efd99 100644
 +  );
 +}
 diff --git a/packages/web/src/bridge/index.ts b/packages/web/src/bridge/index.ts
-index 7a8623a..2ab44db 100644
+index 76fa53f..b5a13e2 100644
 --- a/packages/web/src/bridge/index.ts
 +++ b/packages/web/src/bridge/index.ts
 @@ -41,6 +41,8 @@ export interface AppFacts {
@@ -108,7 +108,7 @@ index 7a8623a..2ab44db 100644
    /** The device's name. */
    device: string;
 diff --git a/packages/web/src/lib/hosts/shell/android.ts b/packages/web/src/lib/hosts/shell/android.ts
-index c3167f8..79624e4 100644
+index ebec436..e3bf366 100644
 --- a/packages/web/src/lib/hosts/shell/android.ts
 +++ b/packages/web/src/lib/hosts/shell/android.ts
 @@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
@@ -119,7 +119,7 @@ index c3167f8..79624e4 100644
  import { tvText } from './tvos-text';
  import { shellCrashReports } from './reports';
  import { shellDownloads } from './downloads';
-@@ -39,6 +40,7 @@ export function setupAndroid(): () => void {
+@@ -40,6 +41,7 @@ export function setupAndroid(): () => void {
      bridge?.send({ type: 'player-engine', name: engine });
    };
    sendEngine();
@@ -213,10 +213,10 @@ index 0000000..663d189
 +  }
 +}
 diff --git a/packages/web/src/lib/hosts/shell/tvos-text.ts b/packages/web/src/lib/hosts/shell/tvos-text.ts
-index 3516352..2de3e7d 100644
+index 8e4a714..35baa59 100644
 --- a/packages/web/src/lib/hosts/shell/tvos-text.ts
 +++ b/packages/web/src/lib/hosts/shell/tvos-text.ts
-@@ -27,6 +27,14 @@ const TEXT = {
+@@ -26,6 +26,14 @@ const TEXT = {
      "credit.anime4k": "Upscales anime in the engine's line-art scaler.",
      "binaural.label": "Binaural for headphones",
      "binaural.help": "Places 5.1, 7.1 and Atmos around you on Bluetooth headphones instead of folding them to stereo. AirPods and Beats keep Apple's Spatial Audio, and the TV, receivers and soundbars aren't affected.",
@@ -231,7 +231,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Object audio for TrueHD Atmos and DTS:X",
      "objectAudio.help": "Keeps their heights and objects, rendered for your speakers, instead of playing their 7.1. Needs tvOS 26 and an Atmos receiver or soundbar on HDMI. It keeps working with dialogue boost and night mode on.",
      "objectAudio.layoutLabel": "Speakers",
-@@ -93,6 +101,14 @@ const TEXT = {
+@@ -91,6 +99,14 @@ const TEXT = {
      "credit.anime4k": "يحسّن دقة الأنمي في أداة تكبير الخطوط الخاصة بالمحرّك.",
      "binaural.label": "صوت ثنائي الأذن لسماعات الرأس",
      "binaural.help": "يوزّع صوت 5.1 و7.1 وAtmos من حولك على سماعات البلوتوث بدلاً من دمجه في صوت ستيريو. تحتفظ AirPods وBeats بالصوت المكاني من Apple، ولا يتأثر التلفاز وأجهزة الاستقبال ومكبرات الصوت العمودية.",
@@ -246,7 +246,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "الصوت القائم على الكائنات لـ TrueHD Atmos وDTS:X",
      "objectAudio.help": "يحتفظ بالارتفاعات والكائنات ويعرضها على مكبرات الصوت لديك بدل تشغيل نسخة 7.1. يتطلب tvOS 26 وجهاز استقبال أو مكبر صوت شريطي (soundbar) يدعم Atmos عبر HDMI. يستمر في العمل مع تعزيز الحوار والوضع الليلي.",
      "objectAudio.layoutLabel": "مكبرات الصوت",
-@@ -159,6 +175,14 @@ const TEXT = {
+@@ -156,6 +172,14 @@ const TEXT = {
      "credit.anime4k": "Escala l'anime amb l'escalador de línies del motor.",
      "binaural.label": "Àudio binaural per a auriculars",
      "binaural.help": "Col·loca el so 5.1, 7.1 i Atmos al teu voltant als auriculars Bluetooth en lloc de reduir-lo a estèreo. Els AirPods i els Beats mantenen l'Àudio espacial d'Apple, i el televisor, els receptors i les barres de so no es veuen afectats.",
@@ -261,7 +261,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Àudio d'objectes per a TrueHD Atmos i DTS:X",
      "objectAudio.help": "Conserva els canals d'alçada i els objectes i els renderitza per als teus altaveus, en lloc de reproduir-ne la mescla 7.1. Necessita tvOS 26 i un receptor o una barra de so Atmos per HDMI. Continua funcionant amb la millora del diàleg i el mode nocturn.",
      "objectAudio.layoutLabel": "Altaveus",
-@@ -225,6 +249,14 @@ const TEXT = {
+@@ -221,6 +245,14 @@ const TEXT = {
      "credit.anime4k": "Skaliert Anime im Linienzeichnungs-Scaler der Engine hoch.",
      "binaural.label": "Binaural für Kopfhörer",
      "binaural.help": "Verteilt 5.1, 7.1 und Atmos auf Bluetooth-Kopfhörern um dich herum, statt sie zu Stereo zusammenzufassen. AirPods und Beats behalten Apples 3D-Audio, und Fernseher, Receiver und Soundbars bleiben unverändert.",
@@ -276,7 +276,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Objektaudio für TrueHD Atmos und DTS:X",
      "objectAudio.help": "Behält Höhenkanäle und Objekte bei und rendert sie für deine Lautsprecher, statt das 7.1 abzuspielen. Erfordert tvOS 26 sowie einen Atmos-Receiver oder eine Soundbar über HDMI. Es funktioniert auch mit Dialogverstärkung und Nachtmodus.",
      "objectAudio.layoutLabel": "Lautsprecher",
-@@ -291,6 +323,14 @@ const TEXT = {
+@@ -286,6 +318,14 @@ const TEXT = {
      "credit.anime4k": "Αναβαθμίζει την εικόνα των anime στον scaler γραμμών της μηχανής.",
      "binaural.label": "Αμφιωτικός ήχος για ακουστικά",
      "binaural.help": "Τοποθετεί τον ήχο 5.1, 7.1 και Atmos γύρω σας σε ακουστικά Bluetooth αντί να τον συμπτύσσει σε στερεοφωνικό. Τα AirPods και τα Beats διατηρούν τον Χωρικό ήχο της Apple, ενώ η τηλεόραση, οι ενισχυτές και τα soundbar δεν επηρεάζονται.",
@@ -291,7 +291,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Ήχος βάσει αντικειμένων για TrueHD Atmos και DTS:X",
      "objectAudio.help": "Διατηρεί τα ύψη και τα αντικείμενα, αποδίδοντάς τα για τα ηχεία σου, αντί να παίζει το 7.1 τους. Απαιτεί tvOS 26 και ενισχυτή ή soundbar Atmos μέσω HDMI. Λειτουργεί και με την ενίσχυση διαλόγων και τη νυχτερινή λειτουργία.",
      "objectAudio.layoutLabel": "Ηχεία",
-@@ -357,6 +397,14 @@ const TEXT = {
+@@ -351,6 +391,14 @@ const TEXT = {
      "credit.anime4k": "Escala el anime con el escalador de dibujo lineal del motor.",
      "binaural.label": "Audio binaural para auriculares",
      "binaural.help": "Coloca el sonido 5.1, 7.1 y Atmos a tu alrededor en auriculares Bluetooth en lugar de reducirlo a estéreo. Los AirPods y los Beats conservan el Audio espacial de Apple, y el televisor, los receptores y las barras de sonido no se ven afectados.",
@@ -306,7 +306,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Audio de objetos para TrueHD Atmos y DTS:X",
      "objectAudio.help": "Conserva sus alturas y objetos, renderizados para tus altavoces, en lugar de reproducir su 7.1. Requiere tvOS 26 y un receptor o una barra de sonido Atmos por HDMI. Sigue funcionando con el realce de diálogos y el modo noche.",
      "objectAudio.layoutLabel": "Altavoces",
-@@ -423,6 +471,14 @@ const TEXT = {
+@@ -416,6 +464,14 @@ const TEXT = {
      "credit.anime4k": "Skaalaa animea moottorin viivaskaalaimessa.",
      "binaural.label": "Binauraalinen ääni kuulokkeille",
      "binaural.help": "Sijoittaa 5.1-, 7.1- ja Atmos-äänen ympärillesi Bluetooth-kuulokkeissa sen sijaan, että se yhdistettäisiin stereoksi. AirPodit ja Beatsit pitävät Applen tilaäänen, eikä se vaikuta televisioon, vahvistimiin tai soundbareihin.",
@@ -321,7 +321,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Objektiääni TrueHD Atmosille ja DTS:X:lle",
      "objectAudio.help": "Säilyttää korkeuskanavat ja objektit ja renderöi ne kaiuttimillesi sen sijaan, että toistaisi 7.1-miksauksen. Vaatii tvOS 26:n sekä Atmos-vastaanottimen tai soundbarin HDMI-liitännässä. Se toimii myös dialogin korostuksen ja yötilan kanssa.",
      "objectAudio.layoutLabel": "Kaiuttimet",
-@@ -489,6 +545,14 @@ const TEXT = {
+@@ -481,6 +537,14 @@ const TEXT = {
      "credit.anime4k": "Agrandit les animes avec le scaler de dessins au trait du moteur.",
      "binaural.label": "Audio binaural pour casque",
      "binaural.help": "Place le son 5.1, 7.1 et Atmos autour de vous sur un casque Bluetooth au lieu de le réduire en stéréo. Les AirPods et les Beats gardent l'audio spatial d'Apple, et le téléviseur, les amplis et les barres de son ne sont pas concernés.",
@@ -336,7 +336,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Audio objet pour TrueHD Atmos et DTS:X",
      "objectAudio.help": "Conserve les canaux de hauteur et les objets, rendus pour vos haut-parleurs, au lieu de lire le 7.1. Nécessite tvOS 26 et un ampli ou une barre de son Atmos sur HDMI. Il fonctionne aussi avec l'amplification des dialogues et le mode nuit.",
      "objectAudio.layoutLabel": "Haut-parleurs",
-@@ -555,6 +619,14 @@ const TEXT = {
+@@ -546,6 +610,14 @@ const TEXT = {
      "credit.anime4k": "משפר את הרזולוציה של אנימה במגדיל הקווים של המנוע.",
      "binaural.label": "שמע בינאורלי לאוזניות",
      "binaural.help": "ממקם צליל 5.1, 7.1 ו־Atmos סביבך באוזניות Bluetooth במקום לקפל אותו לסטריאו. AirPods ו־Beats שומרים על השמע המרחבי של Apple, והטלוויזיה, המגברים ומקרני הקול אינם מושפעים.",
@@ -351,7 +351,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "שמע מבוסס אובייקטים עבור TrueHD Atmos ו־DTS:X",
      "objectAudio.help": "שומר על ערוצי הגובה והאובייקטים ומעבד אותם עבור הרמקולים במקום לנגן את מיקס ה־7.1. נדרשים tvOS 26 ומקלט או מקרן קול (סאונדבר) עם Atmos דרך HDMI. היא ממשיכה לפעול גם עם הגברת הדיאלוג ומצב הלילה.",
      "objectAudio.layoutLabel": "רמקולים",
-@@ -621,6 +693,14 @@ const TEXT = {
+@@ -611,6 +683,14 @@ const TEXT = {
      "credit.anime4k": "Meningkatkan resolusi anime dengan pengskala line-art milik mesin.",
      "binaural.label": "Binaural untuk headphone",
      "binaural.help": "Menempatkan suara 5.1, 7.1, dan Atmos di sekitar Anda pada headphone Bluetooth alih-alih melipatnya menjadi stereo. AirPods dan Beats tetap memakai Audio Spasial Apple, dan TV, receiver, serta soundbar tidak terpengaruh.",
@@ -366,7 +366,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Audio objek untuk TrueHD Atmos dan DTS:X",
      "objectAudio.help": "Mempertahankan tinggi dan objeknya, lalu merendernya untuk speaker Anda, bukan memutar versi 7.1. Memerlukan tvOS 26 dan penerima audio atau soundbar Atmos lewat HDMI. Tetap berfungsi dengan penguatan dialog dan mode malam.",
      "objectAudio.layoutLabel": "Speaker",
-@@ -687,6 +767,14 @@ const TEXT = {
+@@ -676,6 +756,14 @@ const TEXT = {
      "credit.anime4k": "Esegue l'upscaling degli anime con lo scaler per il tratto delle linee del motore.",
      "binaural.label": "Audio binaurale per cuffie",
      "binaural.help": "Colloca il suono 5.1, 7.1 e Atmos intorno a te sulle cuffie Bluetooth invece di ridurlo a stereo. Gli AirPods e le Beats mantengono l'audio spaziale di Apple, e TV, ricevitori e soundbar non ne sono interessati.",
@@ -381,7 +381,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Audio a oggetti per TrueHD Atmos e DTS:X",
      "objectAudio.help": "Mantiene altezze e oggetti, renderizzati per i tuoi altoparlanti, invece di riprodurne il 7.1. Richiede tvOS 26 e un ricevitore o una soundbar Atmos su HDMI. Funziona anche con il potenziamento dei dialoghi e la modalità notte.",
      "objectAudio.layoutLabel": "Altoparlanti",
-@@ -753,6 +841,14 @@ const TEXT = {
+@@ -741,6 +829,14 @@ const TEXT = {
      "credit.anime4k": "Meningkatkan skala anime dalam penskala seni garis enjin.",
      "binaural.label": "Binaural untuk fon kepala",
      "binaural.help": "Meletakkan bunyi 5.1, 7.1 dan Atmos di sekeliling anda pada fon kepala Bluetooth dan bukannya melipatnya kepada stereo. AirPods dan Beats kekal dengan Audio Ruang Apple, dan TV, penerima serta bar bunyi tidak terjejas.",
@@ -396,7 +396,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Audio objek untuk TrueHD Atmos dan DTS:X",
      "objectAudio.help": "Mengekalkan ketinggian dan objeknya, diterjemah untuk pembesar suara anda, dan bukannya memainkan versi 7.1. Memerlukan tvOS 26 dan penerima atau bar bunyi Atmos pada HDMI. Ia tetap berfungsi dengan peningkatan dialog dan mod malam.",
      "objectAudio.layoutLabel": "Pembesar suara",
-@@ -819,6 +915,14 @@ const TEXT = {
+@@ -806,6 +902,14 @@ const TEXT = {
      "credit.anime4k": "Skalerer opp anime i linjeskaleren til motoren.",
      "binaural.label": "Binauralt for hodetelefoner",
      "binaural.help": "Plasserer 5.1, 7.1 og Atmos rundt deg på Bluetooth-hodetelefoner i stedet for å slå dem sammen til stereo. AirPods og Beats beholder Apples romlige lyd, og TV-en, receivere og lydplanker påvirkes ikke.",
@@ -411,7 +411,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Objektlyd for TrueHD Atmos og DTS:X",
      "objectAudio.help": "Beholder høydekanaler og objekter og rendrer dem for høyttalerne dine, i stedet for å spille av 7.1-miksen. Krever tvOS 26 og en Atmos-receiver eller soundbar på HDMI. Det fungerer også med dialogforsterkning og nattmodus.",
      "objectAudio.layoutLabel": "Høyttalere",
-@@ -885,6 +989,14 @@ const TEXT = {
+@@ -871,6 +975,14 @@ const TEXT = {
      "credit.anime4k": "Schaalt anime op in de lijnenschaler van de engine.",
      "binaural.label": "Binauraal voor koptelefoons",
      "binaural.help": "Plaatst 5.1, 7.1 en Atmos om je heen op een Bluetooth-koptelefoon in plaats van ze tot stereo samen te voegen. AirPods en Beats houden Apples ruimtelijke audio, en de tv, receivers en soundbars blijven ongewijzigd.",
@@ -426,7 +426,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Objectaudio voor TrueHD Atmos en DTS:X",
      "objectAudio.help": "Behoudt de hoogtekanalen en objecten en rendert ze voor je luidsprekers, in plaats van de 7.1-mix af te spelen. Vereist tvOS 26 en een Atmos-receiver of soundbar via HDMI. Het werkt ook met dialoogversterking en nachtmodus.",
      "objectAudio.layoutLabel": "Luidsprekers",
-@@ -951,6 +1063,14 @@ const TEXT = {
+@@ -936,6 +1048,14 @@ const TEXT = {
      "credit.anime4k": "Poprawia jakość anime w skalerze linii silnika.",
      "binaural.label": "Dźwięk binauralny na słuchawki",
      "binaural.help": "Rozmieszcza dźwięk 5.1, 7.1 i Atmos wokół ciebie w słuchawkach Bluetooth zamiast łączyć go do stereo. AirPods i Beats zachowują dźwięk przestrzenny Apple, a telewizor, amplitunery i soundbary pozostają bez zmian.",
@@ -441,7 +441,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Dźwięk obiektowy dla TrueHD Atmos i DTS:X",
      "objectAudio.help": "Zachowuje kanały wysokości i obiekty, renderując je pod Twoje głośniki, zamiast odtwarzać ich ścieżkę 7.1. Wymaga tvOS 26 oraz odbiornika lub soundbara z Atmos podłączonego przez HDMI. Działa również ze wzmocnieniem dialogów i trybem nocnym.",
      "objectAudio.layoutLabel": "Głośniki",
-@@ -1017,6 +1137,14 @@ const TEXT = {
+@@ -1001,6 +1121,14 @@ const TEXT = {
      "credit.anime4k": "Amplia anime com o ampliador de traço do motor.",
      "binaural.label": "Binaural para auscultadores",
      "binaural.help": "Coloca o som 5.1, 7.1 e Atmos à sua volta em auscultadores Bluetooth em vez de o reduzir a estéreo. Os AirPods e os Beats mantêm o Áudio espacial da Apple, e a TV, os recetores e as barras de som não são afetados.",
@@ -456,7 +456,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Áudio de objetos para TrueHD Atmos e DTS:X",
      "objectAudio.help": "Mantém as alturas e os objetos, processados para as suas colunas, em vez de reproduzir o 7.1. Requer o tvOS 26 e um recetor ou soundbar Atmos por HDMI. Continua a funcionar com o realce dos diálogos e o modo noturno.",
      "objectAudio.layoutLabel": "Colunas",
-@@ -1083,6 +1211,14 @@ const TEXT = {
+@@ -1066,6 +1194,14 @@ const TEXT = {
      "credit.anime4k": "Melhora a imagem de animes com o escalador de traços do mecanismo.",
      "binaural.label": "Binaural para fones de ouvido",
      "binaural.help": "Coloca o som 5.1, 7.1 e Atmos ao seu redor em fones Bluetooth em vez de reduzi-lo a estéreo. AirPods e Beats mantêm o Áudio Espacial da Apple, e a TV, os receivers e as soundbars não são afetados.",
@@ -471,7 +471,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Áudio de objetos para TrueHD Atmos e DTS:X",
      "objectAudio.help": "Mantém as alturas e os objetos, renderizados para suas caixas de som, em vez de reproduzir o 7.1. Requer tvOS 26 e um receiver ou soundbar Atmos via HDMI. Continua funcionando com o realce de diálogos e o modo noturno.",
      "objectAudio.layoutLabel": "Caixas de som",
-@@ -1149,6 +1285,14 @@ const TEXT = {
+@@ -1131,6 +1267,14 @@ const TEXT = {
      "credit.anime4k": "Mărește rezoluția animeurilor în scalerul de linii al motorului.",
      "binaural.label": "Binaural pentru căști",
      "binaural.help": "Plasează sunetul 5.1, 7.1 și Atmos în jurul tău în căștile Bluetooth în loc să-l reducă la stereo. AirPods și Beats își păstrează Audio spațial de la Apple, iar televizorul, receiverele și soundbarurile nu sunt afectate.",
@@ -486,7 +486,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Sunet pe obiecte pentru TrueHD Atmos și DTS:X",
      "objectAudio.help": "Păstrează canalele de înălțime și obiectele, redate pentru boxele tale, în loc să redea varianta 7.1. Necesită tvOS 26 și un receiver sau o soundbar Atmos conectat prin HDMI. Funcționează și cu amplificarea dialogului și modul de noapte.",
      "objectAudio.layoutLabel": "Boxe",
-@@ -1215,6 +1359,14 @@ const TEXT = {
+@@ -1196,6 +1340,14 @@ const TEXT = {
      "credit.anime4k": "Повышает разрешение аниме в масштабировщике линий движка.",
      "binaural.label": "Бинауральный звук для наушников",
      "binaural.help": "Размещает звук 5.1, 7.1 и Atmos вокруг вас в Bluetooth-наушниках вместо сведения в стерео. AirPods и Beats сохраняют пространственное аудио Apple, а телевизор, ресиверы и саундбары не затрагиваются.",
@@ -501,7 +501,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Объектный звук для TrueHD Atmos и DTS:X",
      "objectAudio.help": "Сохраняет каналы высоты и объекты, отображая их для ваших колонок, вместо воспроизведения 7.1. Требуется tvOS 26 и ресивер или саундбар с Atmos, подключённый по HDMI. Работает и при усилении диалогов и ночном режиме.",
      "objectAudio.layoutLabel": "Колонки",
-@@ -1281,6 +1433,14 @@ const TEXT = {
+@@ -1261,6 +1413,14 @@ const TEXT = {
      "credit.anime4k": "Poveča ločljivost animeja v pretvorniku črtne risbe pogona.",
      "binaural.label": "Binavralno za slušalke",
      "binaural.help": "Razporedi zvok 5.1, 7.1 in Atmos okoli vas v slušalkah Bluetooth, namesto da bi ga združil v stereo. AirPods in Beats ohranijo Applov prostorski zvok, televizor, sprejemniki in zvočniški sistemi pa ostanejo nespremenjeni.",
@@ -516,7 +516,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Objektni zvok za TrueHD Atmos in DTS:X",
      "objectAudio.help": "Ohrani višinske kanale in objekte ter jih izriše za vaše zvočnike, namesto da bi predvajal njihov zvok 7.1. Potrebuje tvOS 26 ter sprejemnik ali zvočno vrstico z Atmosom, priključeno prek HDMI. Deluje tudi z ojačitvijo dialoga in nočnim načinom.",
      "objectAudio.layoutLabel": "Zvočniki",
-@@ -1347,6 +1507,14 @@ const TEXT = {
+@@ -1326,6 +1486,14 @@ const TEXT = {
      "credit.anime4k": "Skalar upp anime i motorns linjeskalare.",
      "binaural.label": "Binauralt för hörlurar",
      "binaural.help": "Placerar 5.1, 7.1 och Atmos runt dig i Bluetooth-hörlurar i stället för att slå ihop dem till stereo. AirPods och Beats behåller Apples rumsliga ljud, och tv:n, receivrar och soundbars påverkas inte.",
@@ -531,7 +531,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Objektljud för TrueHD Atmos och DTS:X",
      "objectAudio.help": "Behåller höjdkanaler och objekt och renderar dem för dina högtalare, i stället för att spela upp 7.1-mixen. Kräver tvOS 26 och en Atmos-receiver eller soundbar via HDMI. Det fungerar även med dialogförstärkning och nattläge.",
      "objectAudio.layoutLabel": "Högtalare",
-@@ -1413,6 +1581,14 @@ const TEXT = {
+@@ -1391,6 +1559,14 @@ const TEXT = {
      "credit.anime4k": "Motorun çizgi sanatı ölçekleyicisinde animeyi yüksek çözünürlüğe yükseltir.",
      "binaural.label": "Kulaklık için binaural",
      "binaural.help": "5.1, 7.1 ve Atmos sesi stereoya indirmek yerine Bluetooth kulaklıkta çevrenize yerleştirir. AirPods ve Beats, Apple'ın Uzamsal Ses özelliğini korur; TV, alıcılar ve soundbar'lar etkilenmez.",
@@ -546,7 +546,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "TrueHD Atmos ve DTS:X için nesne tabanlı ses",
      "objectAudio.help": "7.1 sürümünü oynatmak yerine yükseklikleri ve nesneleri korur ve hoparlörlerinize göre işler. tvOS 26 ve HDMI üzerinden bir Atmos alıcı veya soundbar gerekir. Diyalogları güçlendir ve gece modu açıkken de çalışır.",
      "objectAudio.layoutLabel": "Hoparlörler",
-@@ -1479,6 +1655,14 @@ const TEXT = {
+@@ -1456,6 +1632,14 @@ const TEXT = {
      "credit.anime4k": "Phóng to anime trong bộ phóng to nét vẽ của engine.",
      "binaural.label": "Âm thanh hai tai cho tai nghe",
      "binaural.help": "Đặt âm thanh 5.1, 7.1 và Atmos xung quanh bạn trên tai nghe Bluetooth thay vì gộp thành stereo. AirPods và Beats giữ Âm thanh không gian của Apple, còn TV, bộ thu và loa thanh không bị ảnh hưởng.",
@@ -561,7 +561,7 @@ index 3516352..2de3e7d 100644
      "objectAudio.label": "Âm thanh đối tượng cho TrueHD Atmos và DTS:X",
      "objectAudio.help": "Giữ lại kênh độ cao và các đối tượng âm thanh, được kết xuất cho loa của bạn, thay vì phát bản 7.1. Cần tvOS 26 và một bộ thu hoặc loa thanh hỗ trợ Atmos qua HDMI. Tính năng này vẫn hoạt động khi bật tăng cường hội thoại và chế độ ban đêm.",
      "objectAudio.layoutLabel": "Loa",
-@@ -1545,6 +1729,14 @@ const TEXT = {
+@@ -1521,6 +1705,14 @@ const TEXT = {
      "credit.anime4k": "在引擎的线条艺术缩放器中放大动漫画面。",
      "binaural.label": "耳机双耳音效",
      "binaural.help": "在蓝牙耳机上将 5.1、7.1 和 Atmos 声音环绕在你周围，而不是合并为立体声。AirPods 和 Beats 保留 Apple 的空间音频，电视、功放和回音壁不受影响。",

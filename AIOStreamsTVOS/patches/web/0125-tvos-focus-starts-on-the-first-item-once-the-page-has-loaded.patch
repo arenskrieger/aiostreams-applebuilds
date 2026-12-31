@@ -74,10 +74,10 @@ index 6fd6409..e431db3 100644
            { id: 'account', name: t`Account`, isCurrent: inMenu },
            <YouIcon large />,
 diff --git a/packages/web/src/lib/input/focus.ts b/packages/web/src/lib/input/focus.ts
-index a38f20f..79bab69 100644
+index 05dec23..e4d70ec 100644
 --- a/packages/web/src/lib/input/focus.ts
 +++ b/packages/web/src/lib/input/focus.ts
-@@ -775,6 +775,9 @@ export function firstIn(box: Element): HTMLElement | null {
+@@ -762,6 +762,9 @@ export function firstIn(box: Element): HTMLElement | null {
    return all.find((el) => canFocus(el)) ?? null;
  }
  
@@ -88,7 +88,7 @@ index a38f20f..79bab69 100644
    const named = box.querySelectorAll<HTMLElement>(
      box.dataset.navEnter || FOCUSABLE
 diff --git a/packages/web/src/lib/input/return.ts b/packages/web/src/lib/input/return.ts
-index d23b4b2..8af99e6 100644
+index 8ee0dd3..67a592b 100644
 --- a/packages/web/src/lib/input/return.ts
 +++ b/packages/web/src/lib/input/return.ts
 @@ -1,6 +1,7 @@
@@ -100,7 +100,7 @@ index d23b4b2..8af99e6 100644
  
  interface Spot {
    row: string | null;
-@@ -11,6 +12,48 @@ interface Spot {
+@@ -13,6 +14,48 @@ interface Spot {
  
  const RETRY_MS = 5000;
  const GONE_MS = 1000;
@@ -149,12 +149,34 @@ index d23b4b2..8af99e6 100644
  
  const keyOf = (location: ParsedLocation) =>
    location.state.__TSR_key ?? location.href;
-@@ -123,21 +166,53 @@ export function returnFocus(router: AnyRouter): () => void {
+@@ -86,7 +129,12 @@ export function returnFocus(router: AnyRouter): () => void {
+       onPage = e.target;
+   };
+   document.addEventListener('focusin', track);
++  // Which history entries a link in a page opened, rather than a navigation: an entry is opened once,
++  // and a redirect as it opens keeps what opened it (AIOStreamsTVOS).
++  const linked = new Map<string, boolean>();
++  let byLink = false;
+   const leave = router.subscribe('onBeforeNavigate', ({ fromLocation }) => {
++    byLink = !!onPage?.isConnected && !onPage.closest('[data-nav-back]');
+     if (!fromLocation) return;
+     if (!usingKeys()) spots.delete(keyOf(fromLocation));
+     // A redirect as the next page opens leaves again, after the page is gone.
+@@ -96,6 +144,8 @@ export function returnFocus(router: AnyRouter): () => void {
+   const arrive = router.subscribe(
+     'onRendered',
+     ({ fromLocation, toLocation }) => {
++      const entry = keyOf(toLocation);
++      if (!linked.has(entry)) linked.set(entry, byLink);
+       cancelAnimationFrame(frame);
+       const spot = spots.get(keyOf(toLocation));
+       if (!spot && !usingKeys()) return;
+@@ -110,21 +160,53 @@ export function returnFocus(router: AnyRouter): () => void {
          pageOf(fromLocation) === pageOf(toLocation)
            ? spotOf(onPage)
            : undefined;
 +      // Opened from the navigation, or the first page the app shows, rather than from a link.
-+      const byNav = !shownByLink;
++      const byNav = !linked.get(entry);
        const opened = performance.now();
 +      const until = opened + (spot ? RETRY_MS : START_WAIT_MS);
 +      let quiet: number | null = null;

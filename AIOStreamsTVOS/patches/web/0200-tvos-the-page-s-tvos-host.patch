@@ -1,5 +1,5 @@
 diff --git a/packages/web/src/bridge/index.ts b/packages/web/src/bridge/index.ts
-index 923f84dfb..35e372867 100644
+index b5a13e2..7af8d7c 100644
 --- a/packages/web/src/bridge/index.ts
 +++ b/packages/web/src/bridge/index.ts
 @@ -36,9 +36,8 @@ export interface AppFacts {
@@ -15,7 +15,7 @@ index 923f84dfb..35e372867 100644
    appleTv?: boolean;
    /** Whether the Apple TV app still has the subtitle font it was given (AIOStreamsTVOS). */
 diff --git a/packages/web/src/lib/community/index.ts b/packages/web/src/lib/community/index.ts
-index 663d85682..cee0f005d 100644
+index 663d856..cee0f00 100644
 --- a/packages/web/src/lib/community/index.ts
 +++ b/packages/web/src/lib/community/index.ts
 @@ -30,9 +30,9 @@ export interface CheckResult {
@@ -32,7 +32,7 @@ index 663d85682..cee0f005d 100644
    return app && version ? `${app.release}-v${version}` : serverTag;
  }
 diff --git a/packages/web/src/lib/hosts/shell/android.ts b/packages/web/src/lib/hosts/shell/android.ts
-index 803c9d167..914c7632f 100644
+index 051c6ad..8924526 100644
 --- a/packages/web/src/lib/hosts/shell/android.ts
 +++ b/packages/web/src/lib/hosts/shell/android.ts
 @@ -1,9 +1,7 @@
@@ -52,9 +52,9 @@ index 803c9d167..914c7632f 100644
  import { shellStreams, ifEngine } from './streams';
 -import { withPageAss } from './page-ass';
  import { appEngine, keepSubtitleFont, setEngine } from './player';
+ import { readRange } from './range';
  import { shellUpdates } from './updates';
- import { resolveYouTube } from './youtube';
-@@ -41,7 +38,6 @@ export function setupAndroid(): () => void {
+@@ -42,7 +39,6 @@ export function setupAndroid(): () => void {
      bridge?.send({ type: 'player-engine', name: engine });
    };
    sendEngine();
@@ -62,7 +62,7 @@ index 803c9d167..914c7632f 100644
    const unsubscribeSettings = onSettingsChange(sendEngine);
    // Android 14 on reports a remote's Back key as a swipe starting.
    const unfollow = followPhoneApp(!bridge?.tv);
-@@ -94,8 +90,6 @@ export const removeMpvShader = (name: string) =>
+@@ -95,8 +91,6 @@ export const removeMpvShader = (name: string) =>
  export const saveMpvConfig = (text: string) =>
    mpvConfig({ type: 'mpv-config-save', text });
  
@@ -71,7 +71,7 @@ index 803c9d167..914c7632f 100644
  export const androidHost = appHost({
    name: 'android-app',
    get app() {
-@@ -104,18 +98,10 @@ export const androidHost = appHost({
+@@ -105,18 +99,10 @@ export const androidHost = appHost({
      return {
        id: tv ? 'android-tv' : 'android',
        get label() {
@@ -93,7 +93,7 @@ index 803c9d167..914c7632f 100644
        version: bridge?.version,
        release: 'android',
        system: 'android',
-@@ -128,16 +114,9 @@ export const androidHost = appHost({
+@@ -130,16 +116,9 @@ export const androidHost = appHost({
    get tv() {
      return appBridge()?.tv === true;
    },
@@ -112,7 +112,7 @@ index 803c9d167..914c7632f 100644
    crashReports: shellCrashReports,
    nowPlaying: appNowPlaying,
    returnLinks: true,
-@@ -148,18 +127,6 @@ export const androidHost = appHost({
+@@ -150,18 +129,6 @@ export const androidHost = appHost({
    get keyboardPans() {
      return !appRenderer().active;
    },
@@ -132,7 +132,7 @@ index 803c9d167..914c7632f 100644
    get downloads() {
      return appBridge()?.tv ? undefined : androidDownloads;
 diff --git a/packages/web/src/lib/hosts/shell/index.ts b/packages/web/src/lib/hosts/shell/index.ts
-index 8ec8e3c3a..c8783e50a 100644
+index 8ec8e3c..c8783e5 100644
 --- a/packages/web/src/lib/hosts/shell/index.ts
 +++ b/packages/web/src/lib/hosts/shell/index.ts
 @@ -13,7 +13,7 @@ import {
@@ -156,7 +156,7 @@ index 8ec8e3c3a..c8783e50a 100644
      return () => {
        unsubscribeSettings();
 diff --git a/packages/web/src/lib/hosts/shell/tvos.ts b/packages/web/src/lib/hosts/shell/tvos.ts
-index 4696f1bae..2c6062e52 100644
+index 4696f1b..2c6062e 100644
 --- a/packages/web/src/lib/hosts/shell/tvos.ts
 +++ b/packages/web/src/lib/hosts/shell/tvos.ts
 @@ -1,12 +1,25 @@
@@ -232,7 +232,7 @@ index 4696f1bae..2c6062e52 100644
    back: leaveOnSecondBack,
    exit: () => appBridge()?.send({ type: 'exit' }),
 diff --git a/packages/web/src/lib/playback/player-choice.ts b/packages/web/src/lib/playback/player-choice.ts
-index 785a7343e..b2c65554c 100644
+index 785a734..b2c6555 100644
 --- a/packages/web/src/lib/playback/player-choice.ts
 +++ b/packages/web/src/lib/playback/player-choice.ts
 @@ -149,8 +149,7 @@ migrate();

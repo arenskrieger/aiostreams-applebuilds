@@ -58,10 +58,10 @@ index 0952c59..1e3ca7c 100644
      frameRate: video.frameRate.read(),
      tunneling: video.tunneling.read(),
 diff --git a/packages/web/src/lib/settings/index.ts b/packages/web/src/lib/settings/index.ts
-index 4b376a3..b5208df 100644
+index 19e64dd..66cbef7 100644
 --- a/packages/web/src/lib/settings/index.ts
 +++ b/packages/web/src/lib/settings/index.ts
-@@ -830,6 +830,8 @@ export const settings = {
+@@ -834,6 +834,8 @@ export const settings = {
        'aiostreams-web-video-super-resolution',
        false
      ),

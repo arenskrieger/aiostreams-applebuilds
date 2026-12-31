@@ -44,10 +44,10 @@ index e5bb345..8aa44cc 100644
                      <GlideLayers name="page">
                        <PageStack className={page} covered={playing} />
 diff --git a/packages/web/src/lib/hosts/index.ts b/packages/web/src/lib/hosts/index.ts
-index 33cc8f7..22c9736 100644
+index d1e12ee..4afa475 100644
 --- a/packages/web/src/lib/hosts/index.ts
 +++ b/packages/web/src/lib/hosts/index.ts
-@@ -296,6 +296,13 @@ export interface Host {
+@@ -312,6 +312,13 @@ export interface Host {
      hasRows: boolean;
      show(next: WatchNext): void;
    };

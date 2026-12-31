@@ -1,10 +1,10 @@
 diff --git a/packages/web/src/app/settings/browsing.tsx b/packages/web/src/app/settings/browsing.tsx
-index 8f7481d..9d83d65 100644
+index 4e232ad..2b61cce 100644
 --- a/packages/web/src/app/settings/browsing.tsx
 +++ b/packages/web/src/app/settings/browsing.tsx
-@@ -11,12 +11,16 @@ import {
-   MAX_FEATURED,
+@@ -12,12 +12,16 @@ import {
    HERO_SECONDS,
+   ROW_LENGTHS,
    TRAILER_SPOTS,
 +  TOP_SHELF_STYLES,
    type EpisodeLayout,
@@ -19,7 +19,7 @@ index 8f7481d..9d83d65 100644
  import { SettingsCard } from './_components/settings-card';
  import { seconds, deviceOnly, DeviceOnly } from './_components/common';
  
-@@ -133,6 +137,38 @@ function HomeCard() {
+@@ -149,6 +153,38 @@ function HomeCard() {
    );
  }
  
@@ -58,7 +58,7 @@ index 8f7481d..9d83d65 100644
  export function BrowsingSection() {
    const [combineSearch, setCombineSearch] = useSetting(
      settings.interface.combineSearch
-@@ -160,6 +196,7 @@ export function BrowsingSection() {
+@@ -176,6 +212,7 @@ export function BrowsingSection() {
    return (
      <>
        <HomeCard />
@@ -326,7 +326,7 @@ index 1f45bf9..d508846 100644
    client: JellyfinClient,
    item: BaseItemDto,
 diff --git a/packages/web/src/lib/hosts/index.ts b/packages/web/src/lib/hosts/index.ts
-index f6fbb4a..33cc8f7 100644
+index 5d7bce8..d1e12ee 100644
 --- a/packages/web/src/lib/hosts/index.ts
 +++ b/packages/web/src/lib/hosts/index.ts
 @@ -13,6 +13,7 @@ import { jellyfinDesktopHost } from './jellyfin-desktop';
@@ -367,7 +367,7 @@ index f6fbb4a..33cc8f7 100644
  
  /** A sound level from 0 to 1, and the words so far. */
 diff --git a/packages/web/src/lib/hosts/shell/tvos-text.ts b/packages/web/src/lib/hosts/shell/tvos-text.ts
-index a6198b3..9b11992 100644
+index 35baa59..957d640 100644
 --- a/packages/web/src/lib/hosts/shell/tvos-text.ts
 +++ b/packages/web/src/lib/hosts/shell/tvos-text.ts
 @@ -67,6 +67,12 @@ const TEXT = {
@@ -683,10 +683,10 @@ index a6198b3..9b11992 100644
      "upscaling.fullHdHelp": "使用 Lanczos 将 1080p 电影和剧集提升到 4K 电视的分辨率，比 Apple TV 自带的缩放更清晰。HDR 和 Dolby Vision 视频、直播频道和预告片保持原样。提升后的 1080p 视频不支持画中画，Dolby Digital Plus Atmos 播放时没有高度声道。在播放中切换会从当前位置重新打开视频。",
      "upscaling.liveLabel": "提升直播频道分辨率",
 diff --git a/packages/web/src/lib/settings/index.ts b/packages/web/src/lib/settings/index.ts
-index f59e96e..3cb4545 100644
+index c003a2d..bcbf612 100644
 --- a/packages/web/src/lib/settings/index.ts
 +++ b/packages/web/src/lib/settings/index.ts
-@@ -274,6 +274,19 @@ export type HdrToneMap = (typeof HDR_TONE_MAPS)[number];
+@@ -277,6 +277,19 @@ export type HdrToneMap = (typeof HDR_TONE_MAPS)[number];
  export const LIVE_REWIND_MINUTES = [0, 15, 30, 60, 120] as const;
  export type LiveRewindMinutes = (typeof LIVE_REWIND_MINUTES)[number];
  
@@ -706,7 +706,7 @@ index f59e96e..3cb4545 100644
  /** What plays versions inside the Android app. */
  /** `auto` is the browser's own player in a browser. */
  export const PLAYER_ENGINES = [
-@@ -544,6 +557,12 @@ export const settings = {
+@@ -547,6 +560,12 @@ export const settings = {
        }
      ),
      mergeNextUp: syncedFlag('mergeNextUp', true),

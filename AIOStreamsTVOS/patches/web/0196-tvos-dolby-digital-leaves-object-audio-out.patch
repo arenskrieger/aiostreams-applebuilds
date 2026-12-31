@@ -44,7 +44,7 @@ index 6a9105d..246f573 100644
              value: l,
              label: objectText.layouts[l],
 diff --git a/packages/web/src/lib/hosts/shell/tvos-text.ts b/packages/web/src/lib/hosts/shell/tvos-text.ts
-index 9b11992..9279be9 100644
+index 957d640..d3a03dd 100644
 --- a/packages/web/src/lib/hosts/shell/tvos-text.ts
 +++ b/packages/web/src/lib/hosts/shell/tvos-text.ts
 @@ -56,6 +56,7 @@ const TEXT = {

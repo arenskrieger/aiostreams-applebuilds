@@ -965,24 +965,19 @@ draws (`withPageAss`), the Top Shelf's feed as it was, and the **Apple TV app** 
   AIOStreams does this itself since 2.39.3.
 - The home page's library rows start loading a screen before they come into view
   (`patches/web/0016-tvos-home-rows-start-a-screen-ahead.patch`).
-- A library row on Home, and each part of a collection, shows its first 10 titles and a **See all**
-  button at the right of its header, which opens the whole list where its name leads: the catalog in
-  Discover, or the collection's part. The button has the look of the rows' own actions (Upcoming's
-  Calendar, Live TV's All channels), and its text is in the app's own catalog. The row's name is
-  skipped by the remote, as upstream has it, and shows no chevron on a TV
-  (`patches/web/0116-tvos-home-rows-show-ten-and-see-all.patch`).
+- A library row on Home shows its first 10 titles until another number is chosen, where upstream's
+  shows all of them (Settings → Browsing → **Titles in each library row**, which follows the user to
+  their other devices). A row with more ends with upstream's **See all** card, which opens the library
+  in Discover (`patches/web/0214-tvos-library-rows-show-ten-until-chosen.patch`). A collection's rows
+  show everything, as upstream has them.
 - Moving between Home's rows keeps focus at the same place across the screen: Up or Down lands on the
   poster in the next row that lies in line with the one left, rather than on the row's first poster
-  or the one that last had focus there. Down from a row skips the next row's **See all**, which is
-  reached by Up from that row's posters. Up straight after a Down that passed rows still loading
+  or the one that last had focus there. Up straight after a Down that passed rows still loading
   stops at them once they have drawn, rather than going back to where it came from, as it did for
   Continue watching, Next up and Upcoming
-  (`patches/web/0116-tvos-home-rows-show-ten-and-see-all.patch`).
-- Back from a page a link opened, such as a row's See all, goes to the page it was opened from, with
-  its scroll and focus as they were. Scrolled down a page with an entry in the navigation, such as
-  Discover, it goes to the page's header first. On a page opened from the navigation, Back
-  goes to the page's header first, where it has one, and then into the navigation, as upstream has it
-  (`patches/web/0117-tvos-back-from-a-page-a-link-opened-skips-the-navigation.patch`).
+  (`patches/web/0116-tvos-moves-between-homes-rows-stay-in-line.patch`).
+- Back from a page another page opened goes straight back to it, with its scroll and focus as they
+  were (upstream's own since `4d404180`, `lib/input/origin.ts`).
 - A grid of cards that changed while focus was elsewhere, as after picking another catalog, genre,
   filter or sort, is entered at its first card: Discover, Favourites, Search, people and collections.
   Once focus has been in it, a move there goes as upstream has it, and so does one from another grid

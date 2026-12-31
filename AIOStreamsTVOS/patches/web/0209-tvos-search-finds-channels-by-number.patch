@@ -37,7 +37,7 @@ index 9d21472..18a8fa1 100644
    const movieItems = movies.isPlaceholderData ? [] : (movies.data?.Items ?? []);
    const showItems = shows.isPlaceholderData ? [] : (shows.data?.Items ?? []);
 diff --git a/packages/web/src/lib/jellyfin/queries.ts b/packages/web/src/lib/jellyfin/queries.ts
-index d8f1faa..24e5795 100644
+index 07e986e..d82fc70 100644
 --- a/packages/web/src/lib/jellyfin/queries.ts
 +++ b/packages/web/src/lib/jellyfin/queries.ts
 @@ -375,7 +375,10 @@ export function useSearch(

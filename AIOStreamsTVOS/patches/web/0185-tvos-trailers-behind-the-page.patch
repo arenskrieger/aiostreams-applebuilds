@@ -176,10 +176,10 @@ index 0000000..7bc342b
 +  );
 +}
 diff --git a/packages/web/src/features/trailers/preview.tsx b/packages/web/src/features/trailers/preview.tsx
-index 25e6f7d..5fe810e 100644
+index 0aa7011..349c4cf 100644
 --- a/packages/web/src/features/trailers/preview.tsx
 +++ b/packages/web/src/features/trailers/preview.tsx
-@@ -30,6 +30,7 @@ import {
+@@ -31,6 +31,7 @@ import {
  import type { EngineFactory, VideoFrame } from '@/lib/playback/engine';
  import type { BaseItemDto } from '@/lib/jellyfin/types';
  import { useLatest } from '@/hooks/use-latest';
@@ -187,7 +187,7 @@ index 25e6f7d..5fe810e 100644
  import { fadeMask, useVideoHole, type Box } from '@/lib/playback/video-hole';
  import { useWashShown } from '@/lib/artwork/background';
  import { PlayerControls } from '@/features/player/controls';
-@@ -402,6 +403,7 @@ export function TrailerPreview(props: TrailerPreviewProps) {
+@@ -403,6 +404,7 @@ export function TrailerPreview(props: TrailerPreviewProps) {
      radius: props.radius ?? 0,
      over: !!props.over,
      soft,
@@ -195,7 +195,7 @@ index 25e6f7d..5fe810e 100644
      muted,
      onShown: (shown: boolean) => {
        if (shown) trailerLog(`${label}: ${which}: playing`);
-@@ -441,6 +443,8 @@ interface PreviewProps {
+@@ -442,6 +444,8 @@ interface PreviewProps {
    over: boolean;
    muted: boolean;
    soft: boolean;
@@ -204,7 +204,7 @@ index 25e6f7d..5fe810e 100644
    onShown?: (shown: boolean) => void;
    onFailed(): void;
    onEnded(): void;
-@@ -469,6 +473,7 @@ function PlayedPreview({
+@@ -470,6 +474,7 @@ function PlayedPreview({
    over,
    muted,
    soft,
@@ -212,7 +212,7 @@ index 25e6f7d..5fe810e 100644
    full,
    several,
    onShown,
-@@ -559,25 +564,38 @@ function PlayedPreview({
+@@ -560,25 +565,38 @@ function PlayedPreview({
    }, [error, failed, name]);
  
    // Drawn a pixel past the hole, so rounding never leaves a seam.
@@ -270,7 +270,7 @@ index 25e6f7d..5fe810e 100644
    const setFrame = useLatest(player.setFrame);
    React.useEffect(() => {
      if (host) setFrame.current?.(placed);
-@@ -591,7 +609,8 @@ function PlayedPreview({
+@@ -592,7 +610,8 @@ function PlayedPreview({
    useVideoHole(
      host && shown && !full && !over ? hole : null,
      radius,

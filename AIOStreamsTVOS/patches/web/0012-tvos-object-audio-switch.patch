@@ -113,10 +113,10 @@ index 0bdb08c..514e8e1 100644
      tunneling: video.tunneling.read(),
      gpuSubtitles: video.gpuSubtitles.read(),
 diff --git a/packages/web/src/lib/settings/index.ts b/packages/web/src/lib/settings/index.ts
-index 0fe303b..4b376a3 100644
+index 1e64cd7..19e64dd 100644
 --- a/packages/web/src/lib/settings/index.ts
 +++ b/packages/web/src/lib/settings/index.ts
-@@ -251,6 +251,10 @@ const isPercent = (value: number) => value >= 0 && value <= 100;
+@@ -254,6 +254,10 @@ const isPercent = (value: number) => value >= 0 && value <= 100;
  export const AUDIO_CHANNELS = ['auto', 'stereo', '5.1', '7.1'] as const;
  export type AudioChannels = (typeof AUDIO_CHANNELS)[number];
  
@@ -127,7 +127,7 @@ index 0fe303b..4b376a3 100644
  /** What plays versions inside the Android app. */
  /** `auto` is the browser's own player in a browser. */
  export const PLAYER_ENGINES = [
-@@ -884,7 +888,14 @@ export const settings = {
+@@ -888,7 +892,14 @@ export const settings = {
        undefined,
        ['aiostreams-app-ac3-encode']
      ),

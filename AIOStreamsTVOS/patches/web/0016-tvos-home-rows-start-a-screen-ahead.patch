@@ -1,16 +1,16 @@
 diff --git a/packages/web/src/components/media/items-row.tsx b/packages/web/src/components/media/items-row.tsx
-index f123bf9..c70ccec 100644
+index e2921df..1c87dd9 100644
 --- a/packages/web/src/components/media/items-row.tsx
 +++ b/packages/web/src/components/media/items-row.tsx
-@@ -5,6 +5,7 @@ import { useItemPages, type ItemPagesOptions } from '@/lib/jellyfin/queries';
- import { cardImages, cardShape, animatedPosterOf } from '@/lib/artwork/urls';
- import { itemSubtitle, progressOf } from '@/lib/format';
+@@ -7,6 +7,7 @@ import { itemSubtitle, progressOf } from '@/lib/format';
  import { href, itemPath } from '@/lib/paths';
+ import type { BaseItemDto } from '@/lib/jellyfin/types';
+ import { tvLayout } from '@/lib/device';
 +import { currentHost } from '@/lib/hosts';
  import { useNear } from '@/hooks/use-in-view';
  import { Anchor } from '@/components/anchor';
  import { MediaRow } from './media-row';
-@@ -13,6 +14,10 @@ import { ItemMenu } from './item-menu';
+@@ -15,6 +16,10 @@ import { ItemMenu } from './item-menu';
  
  export const ROW_PAGE = 20;
  
@@ -21,8 +21,8 @@ index f123bf9..c70ccec 100644
  /**
   * A row of a parent's items, fetched and drawn once near the screen and paged
   * as it scrolls. Its cards wait too when already fetched, as most rows are out
-@@ -36,7 +41,11 @@ export function ItemsRow({
-   first: boolean;
+@@ -41,7 +46,11 @@ export function ItemsRow({
+   limit?: number;
  }) {
    const { client } = useSession();
 -  const [ref, near] = useNear<HTMLElement>('400px', first);

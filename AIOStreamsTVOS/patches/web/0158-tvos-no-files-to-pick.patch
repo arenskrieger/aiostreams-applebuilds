@@ -1,8 +1,8 @@
 diff --git a/packages/web/src/lib/hosts/shell/android.ts b/packages/web/src/lib/hosts/shell/android.ts
-index 288f3a4..e8cf77b 100644
+index 343e26d..4f070fb 100644
 --- a/packages/web/src/lib/hosts/shell/android.ts
 +++ b/packages/web/src/lib/hosts/shell/android.ts
-@@ -125,6 +125,10 @@ export const androidHost = appHost({
+@@ -127,6 +127,10 @@ export const androidHost = appHost({
    get tv() {
      return appBridge()?.tv === true;
    },

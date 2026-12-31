@@ -1,5 +1,5 @@
 diff --git a/packages/web/src/lib/hosts/shell/android.ts b/packages/web/src/lib/hosts/shell/android.ts
-index 79624e4..803c9d1 100644
+index e3bf366..051c6ad 100644
 --- a/packages/web/src/lib/hosts/shell/android.ts
 +++ b/packages/web/src/lib/hosts/shell/android.ts
 @@ -15,6 +15,7 @@ import {
@@ -8,9 +8,9 @@ index 79624e4..803c9d1 100644
  import { shellStreams, ifEngine } from './streams';
 +import { withPageAss } from './page-ass';
  import { appEngine, keepSubtitleFont, setEngine } from './player';
+ import { readRange } from './range';
  import { shellUpdates } from './updates';
- import { resolveYouTube } from './youtube';
-@@ -132,7 +133,7 @@ export const androidHost = appHost({
+@@ -134,7 +135,7 @@ export const androidHost = appHost({
      return appleTv();
    },
    device: () => ({ id: appBridge()?.deviceId, name: appBridge()?.device }),
@@ -20,10 +20,10 @@ index 79624e4..803c9d1 100644
    get updates() {
      return appleTv() ? undefined : androidUpdates;
 diff --git a/packages/web/src/lib/hosts/shell/bridge.ts b/packages/web/src/lib/hosts/shell/bridge.ts
-index 1d0cdaa..9601354 100644
+index 9f85b9a..2b22a76 100644
 --- a/packages/web/src/lib/hosts/shell/bridge.ts
 +++ b/packages/web/src/lib/hosts/shell/bridge.ts
-@@ -6,6 +6,7 @@ import type { PlayerFeature } from '@/lib/playback/controller';
+@@ -7,6 +7,7 @@ import type { PlayerFeature } from '@/lib/playback/controller';
  import type { TimeRange } from '@/lib/playback/playhead';
  import type { Span } from '@/lib/subtitles/align';
  import type { SubtitlePicture } from '@/lib/subtitles/picture-layer';
@@ -31,7 +31,7 @@ index 1d0cdaa..9601354 100644
  import type {
    FileChoice,
    Network,
-@@ -32,6 +33,17 @@ export interface AppTrack {
+@@ -33,6 +34,17 @@ export interface AppTrack {
  /** What draws the video in the Mac app. */
  export type VideoOutput = 'mpv' | 'system' | 'compatibility';
  
@@ -49,7 +49,7 @@ index 1d0cdaa..9601354 100644
  /** `external` marks what the player in its own window sends. */
  export type ShellMessage =
    | {
-@@ -66,6 +78,19 @@ export type ShellMessage =
+@@ -73,6 +85,19 @@ export type ShellMessage =
        frameRate?: number;
      }
    | { type: 'player-tracks'; tracks: AppTrack[]; external?: boolean }

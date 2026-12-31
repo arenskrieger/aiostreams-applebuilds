@@ -1,0 +1,41 @@
+diff --git a/packages/web/src/lib/input/focus.ts b/packages/web/src/lib/input/focus.ts
+index cfa9a6e..05dec23 100644
+--- a/packages/web/src/lib/input/focus.ts
++++ b/packages/web/src/lib/input/focus.ts
+@@ -617,6 +617,13 @@ function entry(to: HTMLElement, from: HTMLElement): HTMLElement {
+   if (named) return named;
+   const group = to.closest(GROUP);
+   if (!group || group.contains(from)) return to;
++  // Home's rows on a TV are entered where focus lies across the way from them, from a row, the
++  // hero or the pills alike, not at the row's start or where it last was (AIOStreamsTVOS).
++  if (
++    document.documentElement.hasAttribute('data-tv') &&
++    to.closest('[data-page=home]')
++  )
++    return to;
+   // From another group, as from one row to the next, the one beside it.
+   if (from.closest(GROUP) && !to.closest('[data-nav-resume]')) return to;
+   const last = lastIn.get(group);
+@@ -1024,6 +1031,22 @@ export function move(dir: Direction): boolean {
+     const inside = nearest(within, from, dir);
+     if (inside && entered.contains(inside)) near = inside;
+   }
++  // Up or down back to where it came from goes no further than a row between that was still
++  // loading as focus passed it, with nothing to stop on, and has drawn since (AIOStreamsTVOS).
++  if (back && near === back && (dir === 'up' || dir === 'down')) {
++    const between = nearest(within, from, dir);
++    if (
++      between &&
++      between !== back &&
++      !back.closest(GROUP)?.contains(between) &&
++      !from.closest(GROUP)?.contains(between)
++    ) {
++      const at = rectOf(from);
++      const short = distance(at, rectOf(between), dir);
++      const long = distance(at, rectOf(back), dir);
++      if (short && long && short.gap < long.gap) near = between;
++    }
++  }
+   near ??= nearest(within, from, dir);
+   const wait = waitsFor(within, rectOf(from), near, dir);
+   bars = null;

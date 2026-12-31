@@ -112,7 +112,7 @@ index fdcce14..7525bb3 100644
      frameRate: video.frameRate.read(),
      tunneling: video.tunneling.read(),
 diff --git a/packages/web/src/lib/hosts/shell/tvos-text.ts b/packages/web/src/lib/hosts/shell/tvos-text.ts
-index 49b0fbb..7a32bf1 100644
+index 893ddb3..dd53bdf 100644
 --- a/packages/web/src/lib/hosts/shell/tvos-text.ts
 +++ b/packages/web/src/lib/hosts/shell/tvos-text.ts
 @@ -32,6 +32,10 @@ const TEXT = {
@@ -415,10 +415,10 @@ index 8ae6a20..e12c99f 100644
  export function pickUpscaling(on: boolean): void {
    picked = on;
 diff --git a/packages/web/src/lib/settings/index.ts b/packages/web/src/lib/settings/index.ts
-index 86adfa7..cd5206a 100644
+index 3a6ce0a..1ce37d9 100644
 --- a/packages/web/src/lib/settings/index.ts
 +++ b/packages/web/src/lib/settings/index.ts
-@@ -840,6 +840,12 @@ export const settings = {
+@@ -844,6 +844,12 @@ export const settings = {
      ),
      gpuSubtitles: device<boolean>('aiostreams-web-video-gpu-subtitles', true),
      upscaling: device<boolean>('aiostreams-web-video-upscaling', false),

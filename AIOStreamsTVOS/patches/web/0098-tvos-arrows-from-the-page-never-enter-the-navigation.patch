@@ -1,8 +1,8 @@
 diff --git a/packages/web/src/lib/input/focus.ts b/packages/web/src/lib/input/focus.ts
-index ca01c40..de4bf31 100644
+index 509ea69..cfa9a6e 100644
 --- a/packages/web/src/lib/input/focus.ts
 +++ b/packages/web/src/lib/input/focus.ts
-@@ -445,6 +445,16 @@ function pick(
+@@ -446,6 +446,16 @@ function pick(
        if (sideways) beside ||= way.off <= rect.height;
        else if (!other) return inNearestRow(scored, way, home);
      } else if (inView(way.el)) {
@@ -19,7 +19,7 @@ index ca01c40..de4bf31 100644
        // The nearest bar that way, as a page's own sticky column before the sidebar past it.
        const box = bar ?? way.el;
        if (!gaps.has(box)) gaps.set(box, barGap(home ?? from, box, dir));
-@@ -459,6 +469,20 @@ function pick(
+@@ -460,6 +470,20 @@ function pick(
    return beside ? null : other;
  }
  

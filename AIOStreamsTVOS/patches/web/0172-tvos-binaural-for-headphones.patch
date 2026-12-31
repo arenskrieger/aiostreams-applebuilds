@@ -40,7 +40,7 @@ index 98060fc..6142109 100644
        bitstreamPassthrough: audio.bitstreamPassthrough.read(),
        // The formats it sends whole, as mpv names them, and DTS-HD over eight channels.
 diff --git a/packages/web/src/lib/hosts/shell/tvos-text.ts b/packages/web/src/lib/hosts/shell/tvos-text.ts
-index f1444bb..8e5354e 100644
+index d20e3ef..8e4a714 100644
 --- a/packages/web/src/lib/hosts/shell/tvos-text.ts
 +++ b/packages/web/src/lib/hosts/shell/tvos-text.ts
 @@ -24,6 +24,8 @@ const TEXT = {
@@ -260,10 +260,10 @@ index f1444bb..8e5354e 100644
      "objectAudio.help": "保留其高度声道和声音对象，并针对你的扬声器进行渲染，而不是播放 7.1 版本。需要 tvOS 26，以及通过 HDMI 连接的支持 Atmos 的接收器或条形音箱。开启对白增强和夜间模式时也能使用。",
      "objectAudio.layoutLabel": "扬声器",
 diff --git a/packages/web/src/lib/settings/index.ts b/packages/web/src/lib/settings/index.ts
-index c4e9ea8..f59e96e 100644
+index 749f7b4..c003a2d 100644
 --- a/packages/web/src/lib/settings/index.ts
 +++ b/packages/web/src/lib/settings/index.ts
-@@ -976,6 +976,8 @@ export const settings = {
+@@ -980,6 +980,8 @@ export const settings = {
        undefined,
        ['aiostreams-app-night-mode']
      ),

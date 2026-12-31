@@ -365,10 +365,10 @@ index d2c708f..d4e1bd1 100644
  export function useGuideRange() {
    const { client } = useSession();
 diff --git a/packages/web/src/lib/hosts/shell/tvos-text.ts b/packages/web/src/lib/hosts/shell/tvos-text.ts
-index 72a2bf8..0a01399 100644
+index b270605..844932e 100644
 --- a/packages/web/src/lib/hosts/shell/tvos-text.ts
 +++ b/packages/web/src/lib/hosts/shell/tvos-text.ts
-@@ -43,6 +43,8 @@ const TEXT = {
+@@ -42,6 +42,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minutes",
      "liveRewind.hour": "1 hour",
      "liveRewind.twoHours": "2 hours",
@@ -376,8 +376,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Play from the start",
    },
    "ar": {
-     "row.seeAll": "عرض الكل",
-@@ -79,6 +81,8 @@ const TEXT = {
+     "about.tvosApp": "تطبيق Apple TV",
+@@ -77,6 +79,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} دقيقة",
      "liveRewind.hour": "ساعة واحدة",
      "liveRewind.twoHours": "ساعتان",
@@ -385,8 +385,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "تشغيل من البداية",
    },
    "ca": {
-     "row.seeAll": "Mostra-ho tot",
-@@ -115,6 +119,8 @@ const TEXT = {
+     "about.tvosApp": "Aplicació d'Apple TV",
+@@ -112,6 +116,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minuts",
      "liveRewind.hour": "1 hora",
      "liveRewind.twoHours": "2 hores",
@@ -394,8 +394,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Reprodueix des del principi",
    },
    "de": {
-     "row.seeAll": "Alle anzeigen",
-@@ -151,6 +157,8 @@ const TEXT = {
+     "about.tvosApp": "Apple-TV-App",
+@@ -147,6 +153,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} Minuten",
      "liveRewind.hour": "1 Stunde",
      "liveRewind.twoHours": "2 Stunden",
@@ -403,8 +403,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Von Anfang an abspielen",
    },
    "el": {
-     "row.seeAll": "Προβολή όλων",
-@@ -187,6 +195,8 @@ const TEXT = {
+     "about.tvosApp": "Εφαρμογή Apple TV",
+@@ -182,6 +190,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} λεπτά",
      "liveRewind.hour": "1 ώρα",
      "liveRewind.twoHours": "2 ώρες",
@@ -412,8 +412,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Αναπαραγωγή από την αρχή",
    },
    "es": {
-     "row.seeAll": "Ver todo",
-@@ -223,6 +233,8 @@ const TEXT = {
+     "about.tvosApp": "App de Apple TV",
+@@ -217,6 +227,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minutos",
      "liveRewind.hour": "1 hora",
      "liveRewind.twoHours": "2 horas",
@@ -421,8 +421,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Reproducir desde el principio",
    },
    "fi": {
-     "row.seeAll": "Näytä kaikki",
-@@ -259,6 +271,8 @@ const TEXT = {
+     "about.tvosApp": "Apple TV -sovellus",
+@@ -252,6 +264,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minuuttia",
      "liveRewind.hour": "1 tunti",
      "liveRewind.twoHours": "2 tuntia",
@@ -430,8 +430,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Toista alusta",
    },
    "fr": {
-     "row.seeAll": "Tout voir",
-@@ -295,6 +309,8 @@ const TEXT = {
+     "about.tvosApp": "App Apple TV",
+@@ -287,6 +301,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minutes",
      "liveRewind.hour": "1 heure",
      "liveRewind.twoHours": "2 heures",
@@ -439,8 +439,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Lire depuis le début",
    },
    "he": {
-     "row.seeAll": "הצג הכול",
-@@ -331,6 +347,8 @@ const TEXT = {
+     "about.tvosApp": "אפליקציית Apple TV",
+@@ -322,6 +338,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} דקות",
      "liveRewind.hour": "שעה אחת",
      "liveRewind.twoHours": "שעתיים",
@@ -448,8 +448,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "הפעלה מההתחלה",
    },
    "id": {
-     "row.seeAll": "Lihat semua",
-@@ -367,6 +385,8 @@ const TEXT = {
+     "about.tvosApp": "Aplikasi Apple TV",
+@@ -357,6 +375,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} menit",
      "liveRewind.hour": "1 jam",
      "liveRewind.twoHours": "2 jam",
@@ -457,8 +457,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Putar dari awal",
    },
    "it": {
-     "row.seeAll": "Mostra tutto",
-@@ -403,6 +423,8 @@ const TEXT = {
+     "about.tvosApp": "App Apple TV",
+@@ -392,6 +412,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minuti",
      "liveRewind.hour": "1 ora",
      "liveRewind.twoHours": "2 ore",
@@ -466,8 +466,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Riproduci dall'inizio",
    },
    "ms": {
-     "row.seeAll": "Lihat semua",
-@@ -439,6 +461,8 @@ const TEXT = {
+     "about.tvosApp": "Aplikasi Apple TV",
+@@ -427,6 +449,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minit",
      "liveRewind.hour": "1 jam",
      "liveRewind.twoHours": "2 jam",
@@ -475,8 +475,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Main dari permulaan",
    },
    "nb": {
-     "row.seeAll": "Se alle",
-@@ -475,6 +499,8 @@ const TEXT = {
+     "about.tvosApp": "Apple TV-app",
+@@ -462,6 +486,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minutter",
      "liveRewind.hour": "1 time",
      "liveRewind.twoHours": "2 timer",
@@ -484,8 +484,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Spill av fra starten",
    },
    "nl": {
-     "row.seeAll": "Alles bekijken",
-@@ -511,6 +537,8 @@ const TEXT = {
+     "about.tvosApp": "Apple TV-app",
+@@ -497,6 +523,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minuten",
      "liveRewind.hour": "1 uur",
      "liveRewind.twoHours": "2 uur",
@@ -493,8 +493,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Afspelen vanaf het begin",
    },
    "pl": {
-     "row.seeAll": "Zobacz wszystko",
-@@ -547,6 +575,8 @@ const TEXT = {
+     "about.tvosApp": "Aplikacja Apple TV",
+@@ -532,6 +560,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minut",
      "liveRewind.hour": "1 godzina",
      "liveRewind.twoHours": "2 godziny",
@@ -502,8 +502,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Odtwórz od początku",
    },
    "pt": {
-     "row.seeAll": "Ver tudo",
-@@ -583,6 +613,8 @@ const TEXT = {
+     "about.tvosApp": "App Apple TV",
+@@ -567,6 +597,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minutos",
      "liveRewind.hour": "1 hora",
      "liveRewind.twoHours": "2 horas",
@@ -511,8 +511,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Reproduzir desde o início",
    },
    "pt-BR": {
-     "row.seeAll": "Ver tudo",
-@@ -619,6 +651,8 @@ const TEXT = {
+     "about.tvosApp": "App Apple TV",
+@@ -602,6 +634,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minutos",
      "liveRewind.hour": "1 hora",
      "liveRewind.twoHours": "2 horas",
@@ -520,8 +520,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Reproduzir desde o início",
    },
    "ro": {
-     "row.seeAll": "Vezi tot",
-@@ -655,6 +689,8 @@ const TEXT = {
+     "about.tvosApp": "Aplicația Apple TV",
+@@ -637,6 +671,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minute",
      "liveRewind.hour": "1 oră",
      "liveRewind.twoHours": "2 ore",
@@ -529,8 +529,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Redă de la început",
    },
    "ru": {
-     "row.seeAll": "Показать все",
-@@ -691,6 +727,8 @@ const TEXT = {
+     "about.tvosApp": "Приложение Apple TV",
+@@ -672,6 +708,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} минут",
      "liveRewind.hour": "1 час",
      "liveRewind.twoHours": "2 часа",
@@ -538,8 +538,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Воспроизвести с начала",
    },
    "sl": {
-     "row.seeAll": "Prikaži vse",
-@@ -727,6 +765,8 @@ const TEXT = {
+     "about.tvosApp": "Aplikacija Apple TV",
+@@ -707,6 +745,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minut",
      "liveRewind.hour": "1 ura",
      "liveRewind.twoHours": "2 uri",
@@ -547,8 +547,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Predvajaj od začetka",
    },
    "sv": {
-     "row.seeAll": "Visa alla",
-@@ -763,6 +803,8 @@ const TEXT = {
+     "about.tvosApp": "Apple TV-app",
+@@ -742,6 +782,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} minuter",
      "liveRewind.hour": "1 timme",
      "liveRewind.twoHours": "2 timmar",
@@ -556,8 +556,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Spela upp från början",
    },
    "tr": {
-     "row.seeAll": "Tümünü gör",
-@@ -799,6 +841,8 @@ const TEXT = {
+     "about.tvosApp": "Apple TV uygulaması",
+@@ -777,6 +819,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} dakika",
      "liveRewind.hour": "1 saat",
      "liveRewind.twoHours": "2 saat",
@@ -565,8 +565,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Baştan oynat",
    },
    "vi": {
-     "row.seeAll": "Xem tất cả",
-@@ -835,6 +879,8 @@ const TEXT = {
+     "about.tvosApp": "Ứng dụng Apple TV",
+@@ -812,6 +856,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} phút",
      "liveRewind.hour": "1 giờ",
      "liveRewind.twoHours": "2 giờ",
@@ -574,8 +574,8 @@ index 72a2bf8..0a01399 100644
 +    "liveTv.playFromStart": "Phát từ đầu",
    },
    "zh-Hans": {
-     "row.seeAll": "查看全部",
-@@ -871,6 +917,8 @@ const TEXT = {
+     "about.tvosApp": "Apple TV 应用",
+@@ -847,6 +893,8 @@ const TEXT = {
      "liveRewind.minutes": "{n} 分钟",
      "liveRewind.hour": "1 小时",
      "liveRewind.twoHours": "2 小时",

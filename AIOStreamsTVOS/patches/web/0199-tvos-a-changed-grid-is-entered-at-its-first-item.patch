@@ -59,7 +59,7 @@ index 505cd66..701d99d 100644
          'grid gap-4',
          shape === 'wide' ? GRID_COLUMNS[size].wide : GRID_COLUMNS[size].poster
 diff --git a/packages/web/src/lib/input/focus.ts b/packages/web/src/lib/input/focus.ts
-index 28e856e..04292bf 100644
+index 6df9c30..5ea3884 100644
 --- a/packages/web/src/lib/input/focus.ts
 +++ b/packages/web/src/lib/input/focus.ts
 @@ -635,6 +635,9 @@ function waitsFor(
@@ -95,15 +95,17 @@ index 28e856e..04292bf 100644
    // Home's rows on a TV are entered where focus lies across the way from them, from a row, the
    // hero or the pills alike, not at the row's start or where it last was (AIOStreamsTVOS).
    if (
-@@ -1069,6 +1079,7 @@ export function move(dir: Direction): boolean {
+@@ -1057,7 +1067,8 @@ export function move(dir: Direction): boolean {
+   const back =
      lastMove?.to === from &&
      lastMove.dir === OPPOSITE[dir] &&
-     root.contains(lastMove.from) &&
-+    !lastMove.from.closest(FRESH) &&
-     !skippedDown(lastMove.from, from, dir)
+-    root.contains(lastMove.from)
++    root.contains(lastMove.from) &&
++    !lastMove.from.closest(FRESH)
        ? lastMove.from
        : null;
-@@ -1137,7 +1148,7 @@ export function move(dir: Direction): boolean {
+   bars = new Map();
+@@ -1114,7 +1125,7 @@ export function move(dir: Direction): boolean {
      moveTo(start, dir);
      return true;
    }

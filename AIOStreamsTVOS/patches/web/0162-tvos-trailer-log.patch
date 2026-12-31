@@ -42,10 +42,10 @@ index ee6fc3f..313c1db 100644
              setShown(on);
              setName(trailer.name);
 diff --git a/packages/web/src/components/media/card-preview.tsx b/packages/web/src/components/media/card-preview.tsx
-index 7cb275f..cbc471b 100644
+index 572c575..c345984 100644
 --- a/packages/web/src/components/media/card-preview.tsx
 +++ b/packages/web/src/components/media/card-preview.tsx
-@@ -30,7 +30,11 @@ import {
+@@ -31,7 +31,11 @@ import {
  import { Artwork, ProgressBar } from './cards';
  import { CachedImage } from '@/components/cached-image';
  import { Scores, scoresOf } from './scores';
@@ -58,7 +58,7 @@ index 7cb275f..cbc471b 100644
  import { useLatest } from '@/hooks/use-latest';
  import type { BaseItemDto } from '@/lib/jellyfin/types';
  
-@@ -491,15 +495,23 @@ function pushAside(
+@@ -492,15 +496,23 @@ function pushAside(
    };
  }
  
@@ -85,7 +85,7 @@ index 7cb275f..cbc471b 100644
    return {
      started: started && on && allowed,
      playing,
-@@ -555,7 +567,10 @@ function Preview({
+@@ -556,7 +568,10 @@ function Preview({
        fill: 'forwards',
      });
    }, [at, opened]);
@@ -97,7 +97,7 @@ index 7cb275f..cbc471b 100644
    const open = () => {
      target.card.querySelector<HTMLElement>('a[href], button')?.click();
      onClose();
-@@ -648,6 +663,7 @@ function Preview({
+@@ -649,6 +664,7 @@ function Preview({
            spot={spot}
            radius={PREVIEW_RADIUS}
            over
@@ -105,7 +105,7 @@ index 7cb275f..cbc471b 100644
            onShown={trailer.setPlaying}
            onEnded={trailer.stop}
          />
-@@ -679,7 +695,7 @@ function OpenCard({
+@@ -680,7 +696,7 @@ function OpenCard({
      radius: parseFloat(getComputedStyle(frame).borderTopLeftRadius) || 0,
    }));
    const [spot, setSpot] = React.useState<HTMLDivElement | null>(null);
@@ -114,7 +114,7 @@ index 7cb275f..cbc471b 100644
    React.useEffect(() => {
      slideOf(target.card)?.toggleAttribute('data-trailer', trailer.playing);
    }, [target.card, trailer.playing]);
-@@ -719,6 +735,7 @@ function OpenCard({
+@@ -720,6 +736,7 @@ function OpenCard({
            item={item}
            spot={spot}
            radius={size.radius}
@@ -123,7 +123,7 @@ index 7cb275f..cbc471b 100644
            onEnded={trailer.stop}
          />
 diff --git a/packages/web/src/components/media/hero.tsx b/packages/web/src/components/media/hero.tsx
-index 7a139ed..1db6bab 100644
+index e4944ca..a02c011 100644
 --- a/packages/web/src/components/media/hero.tsx
 +++ b/packages/web/src/components/media/hero.tsx
 @@ -35,6 +35,7 @@ import { GlideLayers } from '@/components/shell/glide-layers';
@@ -232,18 +232,18 @@ index 7a139ed..1db6bab 100644
    return (
      <FollowContext.Provider value={follow}>
 diff --git a/packages/web/src/features/trailers/preview.tsx b/packages/web/src/features/trailers/preview.tsx
-index 4d788a6..25e6f7d 100644
+index b6556e4..0aa7011 100644
 --- a/packages/web/src/features/trailers/preview.tsx
 +++ b/packages/web/src/features/trailers/preview.tsx
-@@ -10,6 +10,7 @@ import {
-   type PlaybackPrefs,
+@@ -11,6 +11,7 @@ import {
  } from '@/lib/jellyfin/user-config';
  import { currentHost } from '@/lib/hosts';
+ import { phone } from '@/lib/device';
 +import { appleTv, appLog } from '@/lib/hosts/shell/bridge';
  import { settings, useSetting, type TrailerSpot } from '@/lib/settings';
  import { usePageShown } from '@/lib/page-shown';
  import { usePlayback } from '@/lib/playback/session';
-@@ -23,6 +24,7 @@ import {
+@@ -24,6 +25,7 @@ import {
    trailerSource,
    trailersOf,
    useTrailerPlayback,
@@ -251,7 +251,7 @@ index 4d788a6..25e6f7d 100644
    type Trailer,
  } from '@/lib/playback/trailers';
  import type { EngineFactory, VideoFrame } from '@/lib/playback/engine';
-@@ -107,6 +109,54 @@ function probe(): Probe {
+@@ -108,6 +110,54 @@ function probe(): Probe {
    });
  }
  
@@ -306,7 +306,7 @@ index 4d788a6..25e6f7d 100644
  /** Whether trailers may start by themselves in `spot` at all, whatever is happening now. */
  export function useTrailersAllowed(spot: TrailerSpot): boolean {
    const [on] = useSetting(settings.interface.trailer[spot]);
-@@ -124,6 +174,32 @@ export function useTrailersOn(spot: TrailerSpot): boolean {
+@@ -125,6 +175,32 @@ export function useTrailersOn(spot: TrailerSpot): boolean {
      visibility.subscribe,
      visibility.get
    );
@@ -339,7 +339,7 @@ index 4d788a6..25e6f7d 100644
    return allowed && shown && visible && !playback && !party;
  }
  
-@@ -214,6 +290,8 @@ export interface TrailerPreviewProps {
+@@ -215,6 +291,8 @@ export interface TrailerPreviewProps {
    soft?: boolean;
    /** Whether the picture shows, so what covers it can fade. */
    onShown?: (shown: boolean, trailer: Trailer) => void;
@@ -348,7 +348,7 @@ index 4d788a6..25e6f7d 100644
    onEnded(end: TrailerEnd): void;
    onExitFull?: () => void;
  }
-@@ -238,9 +316,20 @@ export function TrailerPreview(props: TrailerPreviewProps) {
+@@ -239,9 +317,20 @@ export function TrailerPreview(props: TrailerPreviewProps) {
    const prefs = usePlaybackPrefs();
    const [sound] = useSetting(settings.interface.trailerSound);
    const muted = !full && !sound;
@@ -372,7 +372,7 @@ index 4d788a6..25e6f7d 100644
    const [clip] = React.useState(() =>
      props.within ? boxOf(props.within) : null
    );
-@@ -256,8 +345,42 @@ export function TrailerPreview(props: TrailerPreviewProps) {
+@@ -257,8 +346,42 @@ export function TrailerPreview(props: TrailerPreviewProps) {
    const none =
      details.isError || (!!known && !trailer) || (muted && probe().ownVolume);
    const unplayable = playback.isError || playback.data?.kind === 'external';
@@ -416,7 +416,7 @@ index 4d788a6..25e6f7d 100644
    }, [none, ended]);
    React.useEffect(() => {
      if (unplayable) next();
-@@ -280,9 +403,12 @@ export function TrailerPreview(props: TrailerPreviewProps) {
+@@ -281,9 +404,12 @@ export function TrailerPreview(props: TrailerPreviewProps) {
      over: !!props.over,
      soft,
      muted,
@@ -431,7 +431,7 @@ index 4d788a6..25e6f7d 100644
    };
    if (found.kind === 'embed')
      return <EmbeddedPreview key={trailer.url} id={found.id} {...common} />;
-@@ -291,6 +417,7 @@ export function TrailerPreview(props: TrailerPreviewProps) {
+@@ -292,6 +418,7 @@ export function TrailerPreview(props: TrailerPreviewProps) {
      <PlayedPreview
        key={trailer.url}
        {...common}
@@ -439,7 +439,7 @@ index 4d788a6..25e6f7d 100644
        item={item}
        trailer={trailer}
        url={found.url}
-@@ -350,7 +477,10 @@ function PlayedPreview({
+@@ -351,7 +478,10 @@ function PlayedPreview({
    onExitFull,
    onPrevious,
    onNext,
@@ -450,7 +450,7 @@ index 4d788a6..25e6f7d 100644
    item: BaseItemDto;
    trailer: Trailer;
    url: string;
-@@ -366,9 +496,11 @@ function PlayedPreview({
+@@ -367,9 +497,11 @@ function PlayedPreview({
    const { client } = useSession();
    const video = React.useRef<HTMLVideoElement>(null);
    const [engines] = React.useState(() => [host ?? videoEngine(video)]);
@@ -464,7 +464,7 @@ index 4d788a6..25e6f7d 100644
    );
    const [fit] = useSetting(settings.video.fit);
    // Without it, the app's player keeps the last style it was sent.
-@@ -394,10 +526,37 @@ function PlayedPreview({
+@@ -395,10 +527,37 @@ function PlayedPreview({
    );
    const shown = started && flowing && !error;
    useShown(shown, onShown);
@@ -504,7 +504,7 @@ index 4d788a6..25e6f7d 100644
  
    // Drawn a pixel past the hole, so rounding never leaves a seam.
    const placed = React.useMemo<VideoFrame | null>(
-@@ -554,11 +713,15 @@ function EmbeddedPreview({
+@@ -555,11 +714,15 @@ function EmbeddedPreview({
              : undefined;
        if (state === PLAYING) setPlaying(true);
        else if (state === ENDED) latest.current.onEnded();

@@ -1,8 +1,8 @@
 diff --git a/packages/web/src/lib/input/focus.ts b/packages/web/src/lib/input/focus.ts
-index 79bab69..28e856e 100644
+index e4d70ec..6df9c30 100644
 --- a/packages/web/src/lib/input/focus.ts
 +++ b/packages/web/src/lib/input/focus.ts
-@@ -252,6 +252,33 @@ type Candidate = Way & { el: HTMLElement; rect: DOMRect };
+@@ -253,6 +253,33 @@ type Candidate = Way & { el: HTMLElement; rect: DOMRect };
  /** Neighbours in focus's own group that a sideways move may reach out of sight. */
  const NEIGHBOURS = 3;
  
@@ -36,7 +36,7 @@ index 79bab69..28e856e 100644
  /** Each group's nearest box that clips it top and bottom, found once. */
  const clippers = new WeakMap<Element, Element | null>();
  
-@@ -300,6 +327,16 @@ function candidates(
+@@ -301,6 +328,16 @@ function candidates(
    if (sideways && group && at >= 0)
      for (let i = at - NEIGHBOURS; i <= at + NEIGHBOURS; i++)
        if (all[i] && group.contains(all[i])) near.add(all[i]);
@@ -53,7 +53,7 @@ index 79bab69..28e856e 100644
    const far = new Map<Element, boolean>();
    return all.filter((el) => {
      if (ruledOut(el)) return false;
-@@ -1079,6 +1116,13 @@ export function move(dir: Direction): boolean {
+@@ -1056,6 +1093,13 @@ export function move(dir: Direction): boolean {
    drifts = [];
    if (wait) return true;
    const grid = from.closest('[data-nav-wrap]');

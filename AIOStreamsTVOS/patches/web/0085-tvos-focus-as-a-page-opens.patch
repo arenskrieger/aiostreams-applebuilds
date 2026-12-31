@@ -1,10 +1,10 @@
 diff --git a/packages/web/src/lib/input/return.ts b/packages/web/src/lib/input/return.ts
-index 4445346..953cb79 100644
+index 683d725..8ee0dd3 100644
 --- a/packages/web/src/lib/input/return.ts
 +++ b/packages/web/src/lib/input/return.ts
-@@ -33,6 +33,19 @@ function spotOf(el: HTMLElement): Spot {
-   };
- }
+@@ -26,6 +26,19 @@ const labelOf = (el: Element) =>
+ const addressOf = (el: Element) =>
+   el.getAttribute('href') ?? el.getAttribute('data-href');
  
 +/**
 + * A tab that isn't picked gives way to its row's picked one: a tab picks as it's focused, and focus
@@ -22,7 +22,7 @@ index 4445346..953cb79 100644
  // Pages kept hidden behind this one can have the same rows and items.
  const shown = (el: Element) => !el.closest('[inert]');
  
-@@ -83,9 +96,13 @@ export function returnFocus(router: AnyRouter): () => void {
+@@ -87,9 +100,13 @@ export function returnFocus(router: AnyRouter): () => void {
        const spot = spots.get(keyOf(toLocation));
        if (!spot && !usingKeys()) return;
        // A new entry of the same kind of page keeps the keys on the same control, where it has one.
@@ -36,7 +36,7 @@ index 4445346..953cb79 100644
          pageOf(fromLocation) === pageOf(toLocation)
            ? spotOf(onPage)
            : undefined;
-@@ -97,9 +114,11 @@ export function returnFocus(router: AnyRouter): () => void {
+@@ -101,9 +118,11 @@ export function returnFocus(router: AnyRouter): () => void {
          if (active && active !== document.body && !active.closest('[inert]'))
            return;
          const waited = performance.now() - opened;

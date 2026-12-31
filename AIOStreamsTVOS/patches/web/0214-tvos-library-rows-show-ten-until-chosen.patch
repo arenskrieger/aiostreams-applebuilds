@@ -1,0 +1,21 @@
+diff --git a/packages/web/src/lib/settings/index.ts b/packages/web/src/lib/settings/index.ts
+index bcbf612..dfab3ac 100644
+--- a/packages/web/src/lib/settings/index.ts
++++ b/packages/web/src/lib/settings/index.ts
+@@ -571,7 +571,15 @@ export const settings = {
+     heroMode: syncedChoice<HeroMode>('heroMode', HERO_MODES, 'rotate'),
+     heroSeconds: syncedChoice<number>('heroSeconds', HERO_SECONDS, 9),
+     liveTv: syncedChoice<LiveTvPlace>('liveTv', LIVE_TV_PLACES, 'home'),
+-    rowLength: syncedChoice<RowLength>('rowLength', ROW_LENGTHS, 'all'),
++    // Ten on the Apple TV until chosen, where upstream's is all of them; a choice made there is
++    // saved whichever it is, as All is otherwise saved as nothing (AIOStreamsTVOS).
++    rowLength: synced<RowLength>(
++      'rowLength',
++      (raw) =>
++        ROW_LENGTHS.find((length) => String(length) === raw) ??
++        (appleTv() ? 10 : 'all'),
++      (length) => (length === 'all' && !appleTv() ? undefined : String(length))
++    ),
+     episodeLayout: device<EpisodeLayout>(
+       'aiostreams-web-interface-episode-layout',
+       'auto',

@@ -99,7 +99,7 @@ index dbf77ce..5b65255 100644
 +];
 +/* eslint-enable lingui/no-unlocalized-strings */
 diff --git a/packages/web/src/bridge/index.ts b/packages/web/src/bridge/index.ts
-index d029346..7a8623a 100644
+index 52a3537..76fa53f 100644
 --- a/packages/web/src/bridge/index.ts
 +++ b/packages/web/src/bridge/index.ts
 @@ -35,6 +35,12 @@ export interface AppFacts {
@@ -139,7 +139,7 @@ index 32cd2ba..663d856 100644
  
  /** The server's community site, if it has one, and this app's release on it. */
 diff --git a/packages/web/src/lib/hosts/shell/android.ts b/packages/web/src/lib/hosts/shell/android.ts
-index 914c763..288f3a4 100644
+index 8924526..343e26d 100644
 --- a/packages/web/src/lib/hosts/shell/android.ts
 +++ b/packages/web/src/lib/hosts/shell/android.ts
 @@ -1,7 +1,8 @@
@@ -152,7 +152,7 @@ index 914c763..288f3a4 100644
  import { shellCrashReports } from './reports';
  import { shellDownloads } from './downloads';
  import { leaveOnSecondBack } from './leave';
-@@ -90,6 +91,8 @@ export const removeMpvShader = (name: string) =>
+@@ -91,6 +92,8 @@ export const removeMpvShader = (name: string) =>
  export const saveMpvConfig = (text: string) =>
    mpvConfig({ type: 'mpv-config-save', text });
  
@@ -161,7 +161,7 @@ index 914c763..288f3a4 100644
  export const androidHost = appHost({
    name: 'android-app',
    get app() {
-@@ -98,10 +101,18 @@ export const androidHost = appHost({
+@@ -99,10 +102,18 @@ export const androidHost = appHost({
      return {
        id: tv ? 'android-tv' : 'android',
        get label() {
@@ -183,7 +183,7 @@ index 914c763..288f3a4 100644
        version: bridge?.version,
        release: 'android',
        system: 'android',
-@@ -116,7 +127,10 @@ export const androidHost = appHost({
+@@ -118,7 +129,10 @@ export const androidHost = appHost({
    },
    device: () => ({ id: appBridge()?.deviceId, name: appBridge()?.device }),
    player: appEngine,
@@ -196,10 +196,10 @@ index 914c763..288f3a4 100644
    nowPlaying: appNowPlaying,
    returnLinks: true,
 diff --git a/packages/web/src/lib/hosts/shell/bridge.ts b/packages/web/src/lib/hosts/shell/bridge.ts
-index f0a1377..cabe7fd 100644
+index b30194f..8a5aa37 100644
 --- a/packages/web/src/lib/hosts/shell/bridge.ts
 +++ b/packages/web/src/lib/hosts/shell/bridge.ts
-@@ -338,6 +338,9 @@ function olderPlayer({
+@@ -344,6 +344,9 @@ function olderPlayer({
    }
  }
  

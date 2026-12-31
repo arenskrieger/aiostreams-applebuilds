@@ -98,10 +98,10 @@ index c076478..5101480 100644
        return { kind: 'route', path: to.search(param(query, 'q') ?? undefined) };
      // The Apple TV app's test video, a bare link played in the player.
 diff --git a/packages/web/src/lib/playlists.ts b/packages/web/src/lib/playlists.ts
-index 9006596..9e12ca4 100644
+index be0e96a..f21c01c 100644
 --- a/packages/web/src/lib/playlists.ts
 +++ b/packages/web/src/lib/playlists.ts
-@@ -251,6 +251,31 @@ export function usePlaylistEdits() {
+@@ -241,6 +241,31 @@ export function usePlaylistEdits() {
    }, [client, user.Id, queryClient, all, entries]);
  }
  
