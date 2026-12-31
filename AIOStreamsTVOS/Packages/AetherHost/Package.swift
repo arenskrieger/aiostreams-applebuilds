@@ -9,7 +9,18 @@ import PackageDescription
  * The commit is pins.env's, in the repository's root, which both apps share: change it there and run
  * scripts/pins.py, which writes it here, in the iOS packages and in both apps' licence links.
  *
- * The commit is the app's fork's `main` (mickey2266/AetherEngine, 38a9534f). In it, ASS subtitles in the software
+ * The commit is the app's fork's `main` (mickey2266/AetherEngine, 675d1105): the fork's seven commits on top of
+ * upstream's main after 8.0.0 (af4b610b, unreleased). The history before that, which the hashes below are from, is the
+ * fork's `archive/main-before-cleanup`. After 8.0.0, passthrough goes silent rather than noisy when the output is on
+ * the wrong clock, a title after decoded Atmos waits up to 3.5 s for tvOS to let go of Dolby MAT (AE#1302), HDR10+ is
+ * found behind early TrueHD (#1537), and a slow dead live channel is given up on (#1520). In 8.0.0, playback goes on
+ * when the Apple TV gets its HDMI output back, a seek on the software player
+ * no longer stalls the interface, 23.976 and 24 fps MKVs run evenly there, a long source outage no longer freezes the
+ * video minutes later, Atmos stays when a title starts on centre dialogue, and live channels keep sound and picture
+ * together over clock restarts. FFmpeg comes from FFmpegBuild-SPM (4.5.0, with H.266), a smaller download, and
+ * `AetherEngine()` no longer throws. Its new `LoadOptions` (HDR10+ as Dolby Vision, `audioBitstreamIgnoresDialnorm`,
+ * `resumeSnapBackSeconds`, `liveStartAudioLeadSeconds`) are off and the app doesn't use them.
+ * Before it, the fork's `main` (38a9534f): ASS subtitles in the software
  * player's Picture in Picture window, which iPhone and iPad have, are plain text, where they were the raw event line.
  * Before it, the fork's `main` (96973c6d) was upstream's release 7.87.0 merged into
  * the fork's commits, which keep its 32 MB forward-seek read. Since the last pin, 7.86.0 and 7.87.0 add prewarming at
@@ -113,7 +124,7 @@ let package = Package(
         .library(name: "AetherHost", targets: ["AetherHost"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/mickey2266/AetherEngine", revision: "38a9534fe1845ed60adbd22b73d9dc5685bea8cc",
+        .package(url: "https://github.com/mickey2266/AetherEngine", revision: "675d1105feebd65cdf76755420516835089d58b4",
                  traits: ["TrueHDObjectAudio", "DTSXObjectAudio", "DolbyVisionFelCurves", "BitstreamMediaClock",
                           "DolbyVisionStillReshaping"]),
     ],
