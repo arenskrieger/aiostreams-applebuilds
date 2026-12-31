@@ -47,7 +47,7 @@ index 9d83d65..1910139 100644
          <Select
            label={t`Live TV`}
 diff --git a/packages/web/src/components/media/items-row.tsx b/packages/web/src/components/media/items-row.tsx
-index e5e9149..9df1299 100644
+index e5e9149..75fa7bf 100644
 --- a/packages/web/src/components/media/items-row.tsx
 +++ b/packages/web/src/components/media/items-row.tsx
 @@ -8,6 +8,7 @@ import { Button } from '@aiostreams/ui/button';
@@ -122,7 +122,43 @@ index e5e9149..9df1299 100644
  
    // Shown loading until fetched: the row itself must mount to come into view.
    return (
-@@ -139,6 +146,8 @@ export function ItemsRow({
+@@ -120,25 +127,30 @@ export function ItemsRow({
+         </Anchor>
+       }
+       // The whole list, as the title opens it, in the look of the rows' own actions (Upcoming's
+-      // Calendar, Live TV's All channels) with a season's All episodes chevron (AIOStreamsTVOS).
++      // Calendar, Live TV's All channels) with a season's All episodes chevron (AIOStreamsTVOS). A
++      // row that shows all of its items has no need of it.
+       action={
+-        <Button
+-          data-ui="media-row-see-all"
+-          // Reached from its row's cards or from below, never by Down from the row above.
+-          data-nav-up-only
+-          size="sm"
+-          intent="gray-subtle"
+-          className="rounded-full"
+-          rightIcon={<BiChevronRight className="rtl:-scale-x-100" />}
+-          iconSpacing="0.25rem"
+-          onClick={() => navigate(link)}
+-        >
+-          {tvText('row.seeAll')}
+-        </Button>
++        shown ? (
++          <Button
++            data-ui="media-row-see-all"
++            // Reached from its row's cards or from below, never by Down from the row above.
++            data-nav-up-only
++            size="sm"
++            intent="gray-subtle"
++            className="rounded-full"
++            rightIcon={<BiChevronRight className="rtl:-scale-x-100" />}
++            iconSpacing="0.25rem"
++            onClick={() => navigate(link)}
++          >
++            {tvText('row.seeAll')}
++          </Button>
++        ) : undefined
+       }
        shape={landscape ? 'wide' : 'poster'}
        loading={!near || (!pages.data && !pages.isError)}
        waiting={!near}

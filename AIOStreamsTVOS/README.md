@@ -374,8 +374,8 @@ What changed from the WebKit builds, on this branch:
   navigation (`patches/web/0194-tvos-back-in-live-tv-goes-to-the-first-channel.patch`); upstream's goes from any
   channel to the header. The guide keeps the time it's at. A Live TV a link opened is left at once, as before.
 - **Titles per row** (Settings > Browsing > Home, `patches/web/0212-tvos-titles-per-row-setting.patch`) has Home's
-  rows show 10 titles, as before, 20, 30 or All, which loads more as focus nears a row's end. **See all** stays.
-  It holds for this Apple TV only.
+  rows show 10 titles, as before, 20, 30 or All, which loads more as focus nears a row's end. With All a row has no
+  **See all**, as it goes on to its own end. It holds for this Apple TV only.
 - **Up a long grid** stops at every card (`patches/web/0190-tvos-a-long-grid-stops-at-every-card.patch`). The web
   app marks a grid's cards off the screen for the arrows to skip, and once more titles had loaded, the older cards
   kept the mark for good: on the way back up focus slipped sideways, then jumped to the page's top.
