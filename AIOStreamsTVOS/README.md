@@ -316,6 +316,12 @@ closes first, Back stops the test video, and the menu reports on it as on any vi
   route, so Atmos objects keep playing. The fold holds a group of pictures back, so a start or a
   seek is 0.5 to 4 s slower on an Apple TV 4K (AE#1018), and the engine pauses it by itself on a
   TV without Dolby Vision; profile 7 MEL and other profiles play as before.
+- **HDR10+** goes to the TV as HDR10+, or as Dolby Vision profile 8.1 with **Convert HDR10+ to Dolby Vision** (Settings ›
+  Player › Video, off by default, shown only while Dolby Vision is on, from the next video;
+  `patches/web/0213-tvos-hdr10plus-to-dolby-vision-switch.patch`). It is for an Apple TV with Match Dynamic Range off,
+  which sends everything as Dolby Vision. Each scene's brightness is carried over, as `dovi_tool` does it, not the HDR10+
+  tone curves (AetherEngine's `convertsHDR10PlusToDolbyVision`). The statistics' **Plays as** line then starts with
+  "HDR10+ → Dolby Vision 8.1". It has no effect with bitstream passthrough, which plays on the software player.
 - **HDR10 tone mapping** (Settings › Player › Video, Off by default, or 200, 300, 400, 600, 800,
   1000, 1500 or 2000 nits, from the next video; `patches/web/0072-tvos-hdr10-tone-map-picker.patch`): an
   HDR10 video whose declared peak is above the chosen one plays on the engine's software player,
@@ -882,7 +888,7 @@ draws (`withPageAss`), the Top Shelf's feed as it was, and the **Apple TV app** 
   (`patches/web/0007-tvos-says-it-is-the-apple-tv-app.patch`).
 - The settings the app adds or words its own way (the About lines above, Object audio and its
   Speakers, (Experimental) Bitstream passthrough and its notes, Apply to styled subtitles too's help,
-  Anime upscaling's help, Upscale other video, Upscale 1080p video, Upscale live channels, Dolby Vision profile 7 FEL, HDR10
+  Anime upscaling's help, Upscale other video, Upscale 1080p video, Upscale live channels, Dolby Vision profile 7 FEL, Convert HDR10+ to Dolby Vision, HDR10
   tone mapping) are in the languages the web
   app has catalogs for, from the app's own catalog (`src/lib/hosts/shell/tvos-text.ts`,
   `patches/web/0002-tvos-own-settings-text.patch`, and each later patch adds its own lines) rather than Weblate's, so upstream's

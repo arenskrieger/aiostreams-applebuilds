@@ -814,6 +814,13 @@ final class AetherPlayer {
         // and the engine pauses it by itself where the TV can't use it (a display without Dolby Vision).
         // The audio stays AVPlayer's, so Atmos objects keep playing.
         options.foldsDolbyVisionFEL = settings.dolbyVision && settings.dolbyVisionFel
+        // The page's Convert HDR10+ to Dolby Vision switch (patches/web/0213), off by default and only with
+        // Dolby Vision on. An HDR10+ video without Dolby Vision of its own then plays as profile 8.1: the
+        // picture as it is, with an RPU per picture made from its HDR10+ as dovi_tool makes it. It is for an
+        // Apple TV that sends everything as Dolby Vision (Match Dynamic Range off). Off, the engine's master
+        // playlist names the HDR10+ (`cdm4`), so the TV can get it as HDR10+. Only the native route writes the
+        // RPUs: with the audio sent as a bitstream, which takes the software player, the video stays HDR10+.
+        options.convertsHDR10PlusToDolbyVision = settings.dolbyVision && settings.hdr10PlusToDolbyVision
         // The page's HDR10 tone mapping (patches/web/0072), off by default: an HDR10 video whose declared
         // peak is above the chosen one plays on the engine's software player, each frame tone mapped
         // (BT.2390) to that peak, and the TV is told it, so it doesn't tone map again (#957, engine 7.68).
@@ -2863,6 +2870,7 @@ final class AetherPlayer {
             var route = "\(Self.routeName(engine.videoRoute)), \(Self.formatName(engine.videoFormat))"
             if let container = engine.sourceContainerFormat { route += ", from \(container)" }
             if let profile = engine.sourceDVProfile { route = "Dolby Vision profile \(profile) as " + route }
+            if let conversion = hdr10PlusConversion { route = "\(conversion), \(route)" }
             stats["dolbyVisionRoute"] = route
         }
         // The page's Upscaling line, as the Android app sends it.
@@ -2994,6 +3002,11 @@ final class AetherPlayer {
         return videoReport
     }
 
+    /// The engine is turning the video's HDR10+ into Dolby Vision (`options`), as the statistics and the report say it.
+    private var hdr10PlusConversion: String? {
+        engine.dolbyVisionConversion == .hdr10PlusToProfile81 ? "HDR10+ → Dolby Vision 8.1" : nil
+    }
+
     /// The video's own lines, while it's loaded.
     private var videoReport: [String] {
         var lines = [
@@ -3005,6 +3018,7 @@ final class AetherPlayer {
                 + " → shown as \(Self.formatName(engine.videoFormat))",
             "Video decoder: \(engine.activeVideoDecoder ?? "none")",
         ]
+        if let conversion = hdr10PlusConversion { lines.append("Conversion: \(conversion)") }
         if let upscaling = upscalingSummary { lines.append("Upscaling: \(upscaling)") }
         if let audio = activeAudio {
             lines.append("Audio track: \(audio.codec) \(audio.channels) ch"
