@@ -1,6 +1,6 @@
 # AIOStreams for iOS/iPadOS and Apple TV
 
-An unofficial iPhone, iPad and Apple TV port of the [AIOStreams](https://github.com/Viren070/AIOStreams) app, playing through [AetherEngine](https://github.com/superuser404notfound/AetherEngine) ([mickey2266's fork](https://github.com/mickey2266/AetherEngine)). The Apple TV app is [mickey2266's AIOStreamsTVOS](https://github.com/mickey2266/AIOStreamsTVOS), in `AIOStreamsTVOS/`.
+An unofficial iPhone, iPad and Apple TV port of the [AIOStreams](https://github.com/Viren070/AIOStreams) app, playing through [AetherEngine](https://github.com/superuser404notfound/AetherEngine) ([mickey2266's fork](https://github.com/mickey2266/AetherEngine), with [HDR10+ additions](https://github.com/arenskrieger/AetherEngine)). The Apple TV app is [mickey2266's AIOStreamsTVOS](https://github.com/mickey2266/AIOStreamsTVOS), in `AIOStreamsTVOS/`.
 
 Questions, help and release announcements: **[join the Discord](https://discord.gg/4VCWA3GnE)**.
 

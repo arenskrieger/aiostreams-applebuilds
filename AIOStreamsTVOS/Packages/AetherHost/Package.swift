@@ -9,7 +9,11 @@ import PackageDescription
  * The commit is pins.env's, in the repository's root, which both apps share: change it there and run
  * scripts/pins.py, which writes it here, in the iOS packages and in both apps' licence links.
  *
- * The commit is the app's fork's `main` (mickey2266/AetherEngine, 38a9534f). In it, ASS subtitles in the software
+ * The commit is the `main` of arenskrieger/AetherEngine: mickey2266/AetherEngine's `main` (38a9534f) with
+ * three commits on top. Two are upstream's, unreleased: `convertsHDR10PlusToDolbyVision` plays HDR10+ as
+ * Dolby Vision profile 8.1, for the page's switch (patches/web/0213). The third has the master playlist name HDR10+
+ * (`cdm4`) where that is off, so AVPlayer can tell it from HDR10. Back to mickey2266's once it has them.
+ * Before it, the commit was mickey2266's `main` (38a9534f). In it, ASS subtitles in the software
  * player's Picture in Picture window, which iPhone and iPad have, are plain text, where they were the raw event line.
  * Before it, the fork's `main` (96973c6d) was upstream's release 7.87.0 merged into
  * the fork's commits, which keep its 32 MB forward-seek read. Since the last pin, 7.86.0 and 7.87.0 add prewarming at
@@ -113,7 +117,7 @@ let package = Package(
         .library(name: "AetherHost", targets: ["AetherHost"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/mickey2266/AetherEngine", revision: "38a9534fe1845ed60adbd22b73d9dc5685bea8cc",
+        .package(url: "https://github.com/arenskrieger/AetherEngine", revision: "d9dc66680efebf1f13610e531afdab656f8fc43a",
                  traits: ["TrueHDObjectAudio", "DTSXObjectAudio", "DolbyVisionFelCurves", "BitstreamMediaClock",
                           "DolbyVisionStillReshaping"]),
     ],

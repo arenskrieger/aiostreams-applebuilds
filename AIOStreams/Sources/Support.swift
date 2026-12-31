@@ -191,7 +191,7 @@ enum AppInfo {
         var libraries: [[String: Any]] = [
             // The fork the app is built with, at its pin.
             ["name": "AetherEngine", "version": AetherEngine.version, "licence": "LGPL-3.0",
-             "url": "https://github.com/mickey2266/AetherEngine", "texts": [0]],
+             "url": "https://github.com/arenskrieger/AetherEngine", "texts": [0]],
             // Its yenc and gf16 crates are MIT; the crates.io crates it builds in follow, each its own (`engineCrates`).
             engine.merging(EngineHost.version.map { ["version": $0] } ?? [:]) { $1 },
             ["name": "FFmpeg (FFmpegBuild)", "licence": "LGPL-2.1-or-later", "url": "https://github.com/superuser404notfound/FFmpegBuild", "texts": [1]],
@@ -223,7 +223,7 @@ enum AppInfo {
         return [
             "type": "licenses",
             "texts": [
-                "GNU Lesser General Public License, version 3, with AetherEngine's Apple Store exception: https://github.com/mickey2266/AetherEngine/blob/38a9534fe1845ed60adbd22b73d9dc5685bea8cc/LICENSE",
+                "GNU Lesser General Public License, version 3, with AetherEngine's Apple Store exception: https://github.com/arenskrieger/AetherEngine/blob/d9dc66680efebf1f13610e531afdab656f8fc43a/LICENSE",
                 "GNU Lesser General Public License, version 2.1: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
                 "MIT License: https://opensource.org/license/mit",
                 "BSD 2-Clause License: https://opensource.org/license/bsd-2-clause",

@@ -1130,7 +1130,10 @@ open AIOStreamsTV.xcodeproj     # Xcode fetches AetherEngine and its FFmpeg buil
 
 The engine is pinned to one commit in `Packages/AetherHost/Package.swift`: upstream AetherEngine 7.84.0
 plus the app's fork's own commits ([mickey2266/AetherEngine](https://github.com/mickey2266/AetherEngine),
-its `main`, each described there):
+its `main`, each described there), and HDR10+ on top of those
+([arenskrieger/AetherEngine](https://github.com/arenskrieger/AetherEngine), which the pin names):
+- the master playlist names an HDR10+ video's HDR10+ (`SUPPLEMENTAL-CODECS` with `cdm4`), where it read as plain
+  HDR10, and `convertsHDR10PlusToDolbyVision` plays it as Dolby Vision profile 8.1 instead (upstream's, unreleased);
 - the engine's software player, which plays interlaced H.264 among others, labels its 7.1 as
   CoreAudio's WAVE_7_1, so the side and rear surrounds play from their own speakers instead of each
   other's;

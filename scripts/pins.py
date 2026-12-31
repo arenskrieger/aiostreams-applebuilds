@@ -21,8 +21,8 @@ FORMS = {
     "RENDERER_RELEASE": r"\S+",
     "RENDERER_SHA256": r"[0-9a-f]{64}",
 }
-PACKAGE = (rf'(url: "https://github\.com/mickey2266/AetherEngine",\s*revision: ")[^"]*(")', "AETHER_COMMIT")
-LICENCE = (r"(github\.com/mickey2266/AetherEngine/blob/)[^/]+(/LICENSE)", "AETHER_COMMIT")
+PACKAGE = (rf'(url: "https://github\.com/arenskrieger/AetherEngine",\s*revision: ")[^"]*(")', "AETHER_COMMIT")
+LICENCE = (r"(github\.com/arenskrieger/AetherEngine/blob/)[^/]+(/LICENSE)", "AETHER_COMMIT")
 COPIES = {
     "Packages/AetherEngineFeatures/Package.swift": PACKAGE,
     "Packages/AetherEngineHeights/Package.swift": PACKAGE,
