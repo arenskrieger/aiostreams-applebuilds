@@ -487,8 +487,8 @@ What changed from the WebKit builds, on this branch:
     its address. While the keys have the remote the bridge undoes that.
 - **Where it comes from:** `scripts/fetch-renderer.sh` downloads `renderer-apple.zip` from the release `pins.env` names, of
   [mickey2266/renderer](https://github.com/mickey2266/renderer): a fork of
-  [AIOStreams/renderer](https://github.com/AIOStreams/renderer) with fixes to dialogs that flash, sticky boxes,
-  pages with many clips and the time subtitles show at (its `apple-0.10.0`). It checks it against the hash pinned with it, and puts
+  [AIOStreams/renderer](https://github.com/AIOStreams/renderer) with fixes to sticky boxes, subtitles that
+  fall behind on large screens and the time subtitles show at (its `apple-0.10.1`). It checks it against the hash pinned with it, and puts
   `Renderer.xcframework` and its `renderer-licenses.json` in `build/`, which `project.yml` embeds; CI runs it before generating the
   project. The renderer's own build takes a Mac with Xcode and Rust nightly. It's AGPL-3.0-only, like the
   torrent and usenet engine.
