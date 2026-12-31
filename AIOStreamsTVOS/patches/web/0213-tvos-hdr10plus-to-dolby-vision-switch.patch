@@ -1,0 +1,287 @@
+diff --git a/packages/web/src/app/settings/player.tsx b/packages/web/src/app/settings/player.tsx
+index b0bf8b18..025ae5bd 100644
+--- a/packages/web/src/app/settings/player.tsx
++++ b/packages/web/src/app/settings/player.tsx
+@@ -502,6 +502,7 @@ function VideoCard() {
+           onValueChange={setDolbyVision}
+         />
+       )}
++      {shell && appleTv() && dolbyVision && <Hdr10PlusToDolbyVisionSwitch />}
+       {shell && appleTv() && dolbyVision && <DolbyVisionFelSwitch />}
+       {shell && appleTv() && <HdrToneMapSelect />}
+       {(shell ? canUpscale() : webGpu) && (
+@@ -674,6 +675,25 @@ function LiveRewindCard() {
+   );
+ }
+ 
++/**
++ * The Apple TV app's HDR10+ to Dolby Vision switch (`settings.video.hdr10PlusToDolbyVision`, AIOStreamsTVOS).
++ * Shown only under the Dolby Vision switch, which it depends on. In the app's own catalog (`tvText`).
++ */
++function Hdr10PlusToDolbyVisionSwitch() {
++  const [convert, setConvert] = useSetting(
++    settings.video.hdr10PlusToDolbyVision
++  );
++  return (
++    <Switch
++      side="right"
++      label={tvText('dolbyVision.hdr10PlusLabel')}
++      help={tvText('dolbyVision.hdr10PlusHelp')}
++      value={convert}
++      onValueChange={setConvert}
++    />
++  );
++}
++
+ /**
+  * The Apple TV app's Dolby Vision Profile 7 FEL switch (`settings.video.dolbyVisionFel`, AIOStreamsTVOS).
+  * Shown only under the Dolby Vision switch, which it depends on. In the app's own catalog (`tvText`).
+diff --git a/packages/web/src/lib/hosts/shell/player.ts b/packages/web/src/lib/hosts/shell/player.ts
+index 61421097..1499a5f5 100644
+--- a/packages/web/src/lib/hosts/shell/player.ts
++++ b/packages/web/src/lib/hosts/shell/player.ts
+@@ -616,6 +616,8 @@ export function playerSettings() {
+       upscalingAnime: upscalingAnime(),
+       // Only with Dolby Vision on: the switch is hidden without it, and a stored choice is ignored.
+       dolbyVisionFel: video.dolbyVision.read() && video.dolbyVisionFel.read(),
++      hdr10PlusToDolbyVision:
++        video.dolbyVision.read() && video.hdr10PlusToDolbyVision.read(),
+       // The display peak HDR10 videos are tone mapped to, in nits, 0 for off.
+       hdrToneMapNits: Number(video.hdrToneMap.read()) || 0,
+       // SDR 1080p upscaled to a 4K display with Lanczos-3.
+diff --git a/packages/web/src/lib/hosts/shell/tvos-text.ts b/packages/web/src/lib/hosts/shell/tvos-text.ts
+index 5a066625..895cbc3b 100644
+--- a/packages/web/src/lib/hosts/shell/tvos-text.ts
++++ b/packages/web/src/lib/hosts/shell/tvos-text.ts
+@@ -69,6 +69,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Upscales films and shows that aren't anime, below 1080p, from tvOS 26: SD video, such as DVDs, with the Apple TV's super resolution, which cleans up compression but can soften faces and fine detail, and 720p with Lanczos, which keeps it sharp. HDR and Dolby Vision videos, videos about as large as the screen, live channels and trailers stay as they are. Switching it during a video reopens the video where it is.",
+     "dolbyVision.felLabel": "Dolby Vision profile 7 FEL",
+     "dolbyVision.felHelp": "Plays profile 7 videos with a full enhancement layer (some UHD Blu-ray remuxes) with that layer folded into the picture's brightness curves, so a Dolby Vision TV shows more of the disc's detail. Starts and seeks take a little longer.",
++    "dolbyVision.hdr10PlusLabel": "Convert HDR10+ to Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Plays HDR10+ videos as Dolby Vision 8.1, using the brightness of each scene from the HDR10+ metadata. Needs a Dolby Vision TV. Off, HDR10+ stays as it is. Has no effect with bitstream passthrough.",
+     "toneMap.label": "HDR10 tone mapping",
+     "toneMap.help": "Maps HDR10 videos mastered brighter than your TV down to its peak brightness, so highlights keep their detail instead of clipping. Choose the peak your TV reaches. Dolby Vision, HDR10+ and HLG videos, and videos already within the peak, stay as they are. A tone-mapped video has no picture-in-picture and plays Dolby Digital Plus Atmos without its heights.",
+     "toneMap.nits": "{n} nits",
+@@ -153,6 +155,8 @@ const TEXT = {
+     "upscaling.otherHelp": "يحسّن دقة الأفلام والمسلسلات غير الأنمي، لما دون 1080p، بدءًا من tvOS 26: الفيديو بدقة SD، مثل أقراص DVD، بخاصية الدقة الفائقة في Apple TV، التي تنظّف آثار الضغط لكنها قد تنعّم الوجوه والتفاصيل الدقيقة، ودقة 720p بطريقة Lanczos، التي تحافظ على الحدة. تبقى فيديوهات HDR وDolby Vision، والفيديوهات التي بحجم الشاشة تقريبًا، والقنوات المباشرة، والإعلانات التشويقية كما هي. يؤدي تغييره أثناء الفيديو إلى إعادة فتحه من الموضع نفسه.",
+     "dolbyVision.felLabel": "Dolby Vision بروفايل 7 FEL",
+     "dolbyVision.felHelp": "يشغّل فيديوهات بروفايل 7 ذات طبقة التحسين الكاملة (بعض ملفات UHD Blu-ray remux) مع دمج تلك الطبقة في منحنيات سطوع الصورة، فيعرض تلفزيون Dolby Vision مزيدًا من تفاصيل القرص. يستغرق البدء والتنقل وقتًا أطول قليلًا.",
++    "dolbyVision.hdr10PlusLabel": "تحويل HDR10+ إلى Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "يشغّل فيديوهات HDR10+ بصيغة Dolby Vision 8.1، مع أخذ سطوع كل مشهد من بيانات HDR10+ الوصفية. يتطلب تلفزيونًا يدعم Dolby Vision. عند إيقافه، يبقى HDR10+ كما هو. لا يعمل مع تمرير Bitstream.",
+     "toneMap.label": "رسم نغمات HDR10",
+     "toneMap.help": "يخفض سطوع فيديوهات HDR10 المُعدّة بسطوع أعلى من تلفزيونك إلى ذروة سطوعه، فتحتفظ المناطق الساطعة بتفاصيلها بدل أن تُقتطع. اختر الذروة التي يبلغها تلفزيونك. تبقى فيديوهات Dolby Vision وHDR10+ وHLG، والفيديوهات التي ضمن الذروة أصلًا، كما هي. لا تتوفر صورة داخل صورة مع الفيديو المعالَج، ويُشغَّل Dolby Digital Plus Atmos بدون الارتفاعات.",
+     "toneMap.nits": "{n} nits",
+@@ -237,6 +241,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Escala les pel·lícules i les sèries que no són anime, per sota de 1080p, a partir de tvOS 26: el vídeo SD, com els DVD, amb la superresolució de l'Apple TV, que neteja la compressió però pot suavitzar les cares i els detalls fins, i el 720p amb Lanczos, que el manté nítid. Els vídeos en HDR i Dolby Vision, els vídeos de la mida de la pantalla aproximadament, els canals en directe i els tràilers es queden tal com són. Si ho canvies durant un vídeo, el vídeo es torna a obrir pel mateix punt.",
+     "dolbyVision.felLabel": "Perfil 7 FEL de Dolby Vision",
+     "dolbyVision.felHelp": "Reprodueix els vídeos de perfil 7 amb una capa de millora completa (alguns remuxos d'UHD Blu-ray) amb aquesta capa integrada a les corbes de brillantor de la imatge, de manera que un televisor Dolby Vision mostra més detalls del disc. L'inici i els salts triguen una mica més.",
++    "dolbyVision.hdr10PlusLabel": "Converteix HDR10+ a Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Reprodueix els vídeos HDR10+ com a Dolby Vision 8.1, amb la brillantor de cada escena extreta de les metadades HDR10+. Cal un televisor Dolby Vision. Desactivat, l'HDR10+ es manté tal com és. No té efecte amb el pas directe del bitstream.",
+     "toneMap.label": "Mapatge de tons HDR10",
+     "toneMap.help": "Adapta els vídeos HDR10 masteritzats amb més brillantor que el teu televisor a la brillantor màxima del televisor, perquè les llums altes conservin els detalls en lloc de retallar-se. Tria el màxim que assoleix el teu televisor. Els vídeos Dolby Vision, HDR10+ i HLG, i els que ja són dins del màxim, es queden tal com són. Un vídeo amb mapatge de tons no té imatge dins d'imatge i reprodueix Dolby Digital Plus Atmos sense els canals d'alçada.",
+     "toneMap.nits": "{n} nits",
+@@ -321,6 +327,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Skaliert Filme und Serien, die kein Anime sind, unterhalb von 1080p und ab tvOS 26 hoch: SD-Videos wie DVDs mit der Super Resolution des Apple TV, die Kompressionsspuren glättet, Gesichter und feine Details aber weicher machen kann, und 720p mit Lanczos, das scharf bleibt. HDR- und Dolby-Vision-Videos, Videos in etwa Bildschirmgröße, Live-Sender und Trailer bleiben unverändert. Wird die Einstellung während eines Videos geändert, öffnet sich das Video an derselben Stelle neu.",
+     "dolbyVision.felLabel": "Dolby Vision Profil 7 FEL",
+     "dolbyVision.felHelp": "Spielt Profil-7-Videos mit voller Enhancement Layer (einige UHD-Blu-ray-Remuxes) ab, wobei diese Ebene in die Helligkeitskurven des Bildes eingerechnet wird, sodass ein Dolby-Vision-Fernseher mehr Details der Disc zeigt. Start und Spulen dauern etwas länger.",
++    "dolbyVision.hdr10PlusLabel": "HDR10+ in Dolby Vision umwandeln",
++    "dolbyVision.hdr10PlusHelp": "Spielt Videos in HDR10+ als Dolby Vision 8.1 ab und übernimmt dabei die Helligkeit jeder Szene aus ihren Metadaten. Braucht einen Fernseher mit Dolby Vision. Ausgeschaltet bleibt HDR10+ unverändert. Wirkt nicht mit Bitstream-Passthrough.",
+     "toneMap.label": "HDR10-Tone-Mapping",
+     "toneMap.help": "Passt HDR10-Videos, die heller gemastert wurden als dein Fernseher darstellen kann, an dessen Spitzenhelligkeit an, damit Lichter ihre Details behalten, statt abgeschnitten zu werden. Wähle die Spitzenhelligkeit, die dein Fernseher erreicht. Dolby-Vision-, HDR10+- und HLG-Videos sowie Videos, die bereits innerhalb der Spitzenhelligkeit liegen, bleiben unverändert. Ein Video mit Tone-Mapping hat kein Bild-in-Bild und spielt Dolby Digital Plus Atmos ohne Höhenkanäle ab.",
+     "toneMap.nits": "{n} nits",
+@@ -405,6 +413,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Αναβαθμίζει ταινίες και σειρές που δεν είναι anime, κάτω από 1080p, από το tvOS 26: το βίντεο SD, όπως τα DVD, με την υπερ-ανάλυση του Apple TV, που καθαρίζει τα σφάλματα συμπίεσης αλλά μπορεί να εξομαλύνει πρόσωπα και λεπτομέρειες, και το 720p με Lanczos, που το κρατά καθαρό. Τα βίντεο HDR και Dolby Vision, τα βίντεο περίπου στο μέγεθος της οθόνης, τα ζωντανά κανάλια και τα τρέιλερ μένουν όπως είναι. Η αλλαγή κατά τη διάρκεια βίντεο το ανοίγει ξανά από το ίδιο σημείο.",
+     "dolbyVision.felLabel": "Dolby Vision προφίλ 7 FEL",
+     "dolbyVision.felHelp": "Αναπαράγει βίντεο προφίλ 7 με πλήρες επίπεδο βελτίωσης (ορισμένα remux UHD Blu-ray), ενσωματώνοντας το επίπεδο αυτό στις καμπύλες φωτεινότητας της εικόνας, ώστε μια τηλεόραση Dolby Vision να δείχνει περισσότερες λεπτομέρειες του δίσκου. Η έναρξη και η μετακίνηση παίρνουν λίγο περισσότερο χρόνο.",
++    "dolbyVision.hdr10PlusLabel": "Μετατροπή HDR10+ σε Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Αναπαράγει βίντεο HDR10+ ως Dolby Vision 8.1, με τη φωτεινότητα κάθε σκηνής από τα μεταδεδομένα HDR10+. Απαιτεί τηλεόραση Dolby Vision. Όταν είναι ανενεργό, το HDR10+ μένει όπως είναι. Δεν έχει αποτέλεσμα με τη διέλευση bitstream.",
+     "toneMap.label": "Αντιστοίχιση τόνων HDR10",
+     "toneMap.help": "Μειώνει τα βίντεο HDR10 που έχουν μαστερινγκ σε μεγαλύτερη φωτεινότητα από την τηλεόρασή σου στη μέγιστη φωτεινότητά της, ώστε τα φωτεινά σημεία να κρατούν τις λεπτομέρειές τους αντί να κόβονται. Επίλεξε τη μέγιστη φωτεινότητα της τηλεόρασής σου. Τα βίντεο Dolby Vision, HDR10+ και HLG, καθώς και τα βίντεο που είναι ήδη εντός αυτής, μένουν όπως είναι. Ένα βίντεο με αντιστοίχιση τόνων δεν έχει εικόνα μέσα σε εικόνα και παίζει το Dolby Digital Plus Atmos χωρίς τα ύψη.",
+     "toneMap.nits": "{n} νιτ",
+@@ -489,6 +499,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Escala las películas y series que no son anime, por debajo de 1080p, desde tvOS 26: el video SD, como los DVD, con la superresolución del Apple TV, que limpia la compresión pero puede suavizar los rostros y los detalles finos, y el 720p con Lanczos, que lo mantiene nítido. Los videos HDR y Dolby Vision, los videos de un tamaño parecido al de la pantalla, los canales en vivo y los traílers se quedan como están. Cambiarlo durante un video lo vuelve a abrir en el mismo punto.",
+     "dolbyVision.felLabel": "Dolby Vision perfil 7 FEL",
+     "dolbyVision.felHelp": "Reproduce videos de perfil 7 con una capa de mejora completa (algunos remuxes de UHD Blu-ray) integrando esa capa en las curvas de brillo de la imagen, para que un televisor Dolby Vision muestre más detalle del disco. El inicio y los saltos tardan un poco más.",
++    "dolbyVision.hdr10PlusLabel": "Convertir HDR10+ a Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Reproduce los videos HDR10+ como Dolby Vision 8.1, con el brillo de cada escena tomado de los metadatos HDR10+. Requiere un televisor Dolby Vision. Desactivado, el HDR10+ se queda como está. No tiene efecto con el passthrough de bitstream.",
+     "toneMap.label": "Mapeo de tonos HDR10",
+     "toneMap.help": "Ajusta los videos HDR10 masterizados con más brillo que tu televisor al brillo máximo de este, para que las luces altas conserven su detalle en lugar de recortarse. Elige el brillo máximo que alcanza tu televisor. Los videos Dolby Vision, HDR10+ y HLG, y los que ya están dentro del brillo máximo, se quedan como están. Un video con mapeo de tonos no tiene imagen en imagen y reproduce Dolby Digital Plus Atmos sin sus alturas.",
+     "toneMap.nits": "{n} nits",
+@@ -573,6 +585,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Skaalaa elokuvat ja sarjat, jotka eivät ole animea, 1080p:n alapuolella tvOS 26:sta alkaen: SD-videon, kuten DVD:t, Apple TV:n superresoluutiolla, joka siistii pakkausjälkiä mutta voi pehmentää kasvoja ja hienoja yksityiskohtia, ja 720p:n Lanczosilla, joka pitää kuvan terävänä. HDR- ja Dolby Vision -videot, näytön kokoiset videot, live-kanavat ja trailerit pysyvät ennallaan. Jos vaihdat asetusta videon aikana, video avataan uudelleen samasta kohdasta.",
+     "dolbyVision.felLabel": "Dolby Vision -profiili 7 FEL",
+     "dolbyVision.felHelp": "Toistaa profiilin 7 videot, joissa on täysi parannuskerros (jotkin UHD Blu-ray -remuxit), niin että kerros on yhdistetty kuvan kirkkauskäyriin. Dolby Vision -televisio näyttää silloin enemmän levyn yksityiskohtia. Käynnistys ja haku kestävät hieman pidempään.",
++    "dolbyVision.hdr10PlusLabel": "Muunna HDR10+ Dolby Visioniksi",
++    "dolbyVision.hdr10PlusHelp": "Toistaa HDR10+ -videot Dolby Vision 8.1 -muodossa ja ottaa kunkin kohtauksen kirkkauden niiden metatiedoista. Vaatii Dolby Vision -television. Kun asetus on pois päältä, HDR10+ säilyy ennallaan. Ei vaikuta bitstream-läpiviennin kanssa.",
+     "toneMap.label": "HDR10-sävykartoitus",
+     "toneMap.help": "Sovittaa HDR10-videot, jotka on masteroitu televisiotasi kirkkaammiksi, television huippukirkkauteen, jotta kirkkaat kohdat säilyttävät yksityiskohtansa eivätkä leikkaudu. Valitse huippu, jonka televisiosi saavuttaa. Dolby Vision-, HDR10+- ja HLG-videot sekä videot, jotka ovat jo huipun rajoissa, pysyvät ennallaan. Sävykartoitetulla videolla ei ole kuva kuvassa -toimintoa, ja se toistaa Dolby Digital Plus Atmosin ilman korkeuskanavia.",
+     "toneMap.nits": "{n} nitiä",
+@@ -657,6 +671,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Agrandit les films et séries qui ne sont pas des animes, en dessous de 1080p, à partir de tvOS 26 : la vidéo SD, comme les DVD, avec la super-résolution de l'Apple TV, qui nettoie la compression mais peut lisser les visages et les détails fins, et le 720p avec Lanczos, qui reste net. Les vidéos HDR et Dolby Vision, les vidéos à peu près de la taille de l'écran, les chaînes en direct et les bandes-annonces restent inchangées. Modifier ce réglage pendant une vidéo la rouvre au même endroit.",
+     "dolbyVision.felLabel": "Dolby Vision profil 7 FEL",
+     "dolbyVision.felHelp": "Lit les vidéos de profil 7 avec une couche d'amélioration complète (certains remuxes UHD Blu-ray) en intégrant cette couche aux courbes de luminosité de l'image, afin qu'un téléviseur Dolby Vision affiche davantage de détails du disque. Le démarrage et les déplacements prennent un peu plus de temps.",
++    "dolbyVision.hdr10PlusLabel": "Convertir le HDR10+ en Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Lit les vidéos HDR10+ en Dolby Vision 8.1, avec la luminosité de chaque scène issue des métadonnées HDR10+. Nécessite un téléviseur Dolby Vision. Désactivé, le HDR10+ reste tel quel. Sans effet avec le passthrough bitstream.",
+     "toneMap.label": "Tone mapping HDR10",
+     "toneMap.help": "Ramène les vidéos HDR10 masterisées plus lumineuses que votre téléviseur à sa luminosité maximale, afin que les hautes lumières gardent leurs détails au lieu d'être écrêtées. Choisissez la luminosité maximale que atteint votre téléviseur. Les vidéos Dolby Vision, HDR10+ et HLG, ainsi que celles déjà dans la limite de la luminosité maximale, restent inchangées. Une vidéo avec tone mapping n'a pas d'image dans l'image et lit le Dolby Digital Plus Atmos sans ses canaux de hauteur.",
+     "toneMap.nits": "{n} nits",
+@@ -741,6 +757,8 @@ const TEXT = {
+     "upscaling.otherHelp": "משפר את הרזולוציה של סרטים וסדרות שאינם אנימה, מתחת ל־1080p, החל מ־tvOS 26: וידאו SD, כמו תקליטורי DVD, בעזרת רזולוציית העל של Apple TV, שמנקה את עקבות הדחיסה אבל עלולה להחליק פנים ופרטים עדינים, ו־720p בעזרת Lanczos, ששומר על החדות. סרטוני HDR ו־Dolby Vision, סרטונים בערך בגודל המסך, ערוצים חיים וטריילרים נשארים כפי שהם. שינוי ההגדרה במהלך סרטון פותח אותו מחדש באותה נקודה.",
+     "dolbyVision.felLabel": "Dolby Vision פרופיל 7 FEL",
+     "dolbyVision.felHelp": "מנגן סרטוני פרופיל 7 עם שכבת שיפור מלאה (חלק מקובצי ה־remux של UHD Blu-ray) כשהשכבה משולבת בעקומות הבהירות של התמונה, כך שטלוויזיית Dolby Vision מציגה יותר מהפרטים שבדיסק. ההפעלה והדילוגים אורכים מעט יותר זמן.",
++    "dolbyVision.hdr10PlusLabel": "המרת HDR10+ ל־Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "מנגן סרטוני HDR10+ כ־Dolby Vision 8.1, עם הבהירות של כל סצנה מתוך המטא־נתונים של HDR10+. דורש טלוויזיית Dolby Vision. כשהאפשרות כבויה, HDR10+ נשאר כפי שהוא. לא פועל עם העברת Bitstream ישירה.",
+     "toneMap.label": "מיפוי גוונים ל־HDR10",
+     "toneMap.help": "מתאים סרטוני HDR10 שמוסטרו בהירים יותר מהטלוויזיה לבהירות השיא שלה, כך שהאזורים הבהירים שומרים על הפרטים במקום להישרף. יש לבחור את השיא שהטלוויזיה מגיעה אליו. סרטוני Dolby Vision,‏ HDR10+ ו־HLG, וסרטונים שכבר נמצאים בתוך השיא, נשארים כפי שהם. בסרטון עם מיפוי גוונים אין תמונה בתוך תמונה, ו־Dolby Digital Plus Atmos מתנגן בלי ערוצי הגובה.",
+     "toneMap.nits": "{n} ניט",
+@@ -825,6 +843,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Meningkatkan resolusi film dan acara non-anime, di bawah 1080p, mulai tvOS 26: video SD, seperti DVD, dengan super resolution Apple TV, yang membersihkan artefak kompresi tetapi bisa menghaluskan wajah dan detail halus, dan 720p dengan Lanczos, yang tetap tajam. Video HDR dan Dolby Vision, video yang ukurannya hampir sama dengan layar, saluran TV langsung, dan cuplikan tidak diubah. Mengubahnya saat video berjalan akan membuka ulang video di posisi yang sama.",
+     "dolbyVision.felLabel": "Dolby Vision profil 7 FEL",
+     "dolbyVision.felHelp": "Memutar video profil 7 dengan lapisan penyempurnaan penuh (beberapa remux UHD Blu-ray) dengan lapisan itu digabungkan ke kurva kecerahan gambar, sehingga TV Dolby Vision menampilkan lebih banyak detail dari disk. Pemulaian dan pencarian posisi sedikit lebih lama.",
++    "dolbyVision.hdr10PlusLabel": "Ubah HDR10+ menjadi Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Memutar video HDR10+ sebagai Dolby Vision 8.1, dengan kecerahan tiap adegan diambil dari metadata HDR10+. Memerlukan TV Dolby Vision. Jika mati, HDR10+ tetap apa adanya. Tidak berpengaruh dengan passthrough bitstream.",
+     "toneMap.label": "Tone mapping HDR10",
+     "toneMap.help": "Menurunkan video HDR10 yang dimaster lebih terang dari TV Anda ke kecerahan puncak TV, sehingga bagian terang tetap detail dan tidak terpotong. Pilih kecerahan puncak yang dicapai TV Anda. Video Dolby Vision, HDR10+, dan HLG, serta video yang sudah dalam batas puncak, tidak diubah. Video yang di-tone-map tidak mendukung picture-in-picture dan memutar Dolby Digital Plus Atmos tanpa kanal tinggi.",
+     "toneMap.nits": "{n} nit",
+@@ -909,6 +929,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Esegue l'upscaling di film e serie che non sono anime, sotto 1080p, da tvOS 26: i video SD, come i DVD, con la super risoluzione dell'Apple TV, che ripulisce la compressione ma può attenuare volti e dettagli fini, e il 720p con Lanczos, che resta nitido. I video HDR e Dolby Vision, i video grandi più o meno quanto lo schermo, i canali in diretta e i trailer restano invariati. Cambiarlo durante un video riapre il video dallo stesso punto.",
+     "dolbyVision.felLabel": "Dolby Vision profilo 7 FEL",
+     "dolbyVision.felHelp": "Riproduce i video di profilo 7 con un livello di miglioramento completo (alcuni remux UHD Blu-ray) integrando quel livello nelle curve di luminosità dell'immagine, così un TV Dolby Vision mostra più dettagli del disco. Avvio e ricerca richiedono un po' più di tempo.",
++    "dolbyVision.hdr10PlusLabel": "Converti HDR10+ in Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Riproduce i video HDR10+ come Dolby Vision 8.1, con la luminosità di ogni scena presa dai metadati HDR10+. Richiede un TV Dolby Vision. Se disattivato, l'HDR10+ resta com'è. Non ha effetto con il passthrough bitstream.",
+     "toneMap.label": "Tone mapping HDR10",
+     "toneMap.help": "Adatta i video HDR10 masterizzati con una luminosità superiore a quella del tuo TV al picco di luminosità del TV, così le alte luci mantengono i dettagli invece di venire tagliate. Scegli il picco che raggiunge il tuo TV. I video Dolby Vision, HDR10+ e HLG, e quelli già entro il picco, restano invariati. Un video con tone mapping non ha picture-in-picture e riproduce Dolby Digital Plus Atmos senza i canali d'altezza.",
+     "toneMap.nits": "{n} nit",
+@@ -993,6 +1015,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Meningkatkan skala filem dan rancangan bukan anime, di bawah 1080p, dari tvOS 26: video SD, seperti DVD, dengan resolusi super Apple TV, yang membersihkan kesan mampatan tetapi mungkin melicinkan wajah dan butiran halus, dan 720p dengan Lanczos, yang kekal tajam. Video HDR dan Dolby Vision, video yang hampir sebesar skrin, saluran langsung dan treler kekal seperti asal. Menukarnya semasa video dimainkan akan membuka semula video di kedudukan yang sama.",
+     "dolbyVision.felLabel": "Dolby Vision profil 7 FEL",
+     "dolbyVision.felHelp": "Memainkan video profil 7 dengan lapisan peningkatan penuh (sesetengah remux UHD Blu-ray) dengan lapisan itu digabungkan ke dalam lengkung kecerahan gambar, supaya TV Dolby Vision memaparkan lebih banyak butiran cakera. Permulaan dan pencarian mengambil masa sedikit lebih lama.",
++    "dolbyVision.hdr10PlusLabel": "Tukar HDR10+ kepada Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Memainkan video HDR10+ sebagai Dolby Vision 8.1, dengan kecerahan setiap babak diambil daripada metadata HDR10+. Memerlukan TV Dolby Vision. Apabila dimatikan, HDR10+ kekal seperti asal. Tiada kesan dengan passthrough bitstream.",
+     "toneMap.label": "Pemetaan ton HDR10",
+     "toneMap.help": "Memetakan video HDR10 yang dimaster lebih cerah daripada TV anda kepada kecerahan puncaknya, supaya kawasan terang kekal berbutiran dan tidak terpotong. Pilih puncak yang dicapai TV anda. Video Dolby Vision, HDR10+ dan HLG, serta video yang sudah dalam had puncak, kekal seperti asal. Video yang dipetakan ton tiada Gambar dalam Gambar (PiP) dan memainkan Dolby Digital Plus Atmos tanpa ketinggiannya.",
+     "toneMap.nits": "{n} nit",
+@@ -1077,6 +1101,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Skalerer opp filmer og serier som ikke er anime, under 1080p, fra tvOS 26: SD-video, som DVD-er, med superoppløsningen til Apple TV, som rydder opp i komprimering, men kan glatte ut ansikter og fine detaljer, og 720p med Lanczos, som holder seg skarp. Videoer i HDR og Dolby Vision, videoer som er omtrent like store som skjermen, live-kanaler og trailere forblir uendret. Hvis du endrer det under en video, åpnes videoen på nytt på samme sted.",
+     "dolbyVision.felLabel": "Dolby Vision-profil 7 FEL",
+     "dolbyVision.felHelp": "Spiller av videoer med profil 7 og et fullt forbedringslag (noen UHD Blu-ray-remuxer) med laget innarbeidet i lysstyrkekurvene til bildet, slik at en Dolby Vision-TV viser mer av detaljene på platen. Start og spoling tar litt lengre tid.",
++    "dolbyVision.hdr10PlusLabel": "Konverter HDR10+ til Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Spiller av videoer i HDR10+ som Dolby Vision 8.1 og henter lysstyrken i hver scene fra metadataene deres. Krever en TV med Dolby Vision. Når det er av, forblir HDR10+ som det er. Har ingen virkning med bitstream-gjennomføring.",
+     "toneMap.label": "HDR10-tonekartlegging",
+     "toneMap.help": "Tilpasser HDR10-videoer som er mastret lysere enn TV-en din til toppstyrken på TV-en, slik at høylys beholder detaljene i stedet for å klippes. Velg toppstyrken TV-en din klarer. Videoer i Dolby Vision, HDR10+ og HLG, og videoer som allerede ligger innenfor toppstyrken, forblir uendret. En tonekartlagt video har ikke bilde-i-bilde og spiller av Dolby Digital Plus Atmos uten høydekanalene.",
+     "toneMap.nits": "{n} nits",
+@@ -1161,6 +1187,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Schaalt films en series die geen anime zijn op, onder 1080p, vanaf tvOS 26: SD-video, zoals dvd's, met de superresolutie van de Apple TV, die compressie opruimt maar gezichten en fijne details kan verzachten, en 720p met Lanczos, dat scherp blijft. HDR- en Dolby Vision-video's, video's die ongeveer zo groot zijn als het scherm, live-kanalen en trailers blijven ongewijzigd. Als je dit tijdens een video wijzigt, wordt de video op dezelfde plek opnieuw geopend.",
+     "dolbyVision.felLabel": "Dolby Vision-profiel 7 FEL",
+     "dolbyVision.felHelp": "Speelt video's met profiel 7 en een volledige enhancement layer (sommige UHD Blu-ray-remuxes) af met die laag verwerkt in de helderheidscurves van het beeld, zodat een Dolby Vision-tv meer details van de disc toont. Starten en spoelen duren iets langer.",
++    "dolbyVision.hdr10PlusLabel": "HDR10+ omzetten naar Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Speelt video's in HDR10+ af als Dolby Vision 8.1 en neemt de helderheid van elke scène over uit hun metadata. Vereist een tv met Dolby Vision. Uitgeschakeld blijft HDR10+ zoals het is. Heeft geen effect met bitstream-passthrough.",
+     "toneMap.label": "HDR10-tone mapping",
+     "toneMap.help": "Past HDR10-video's die helderder zijn gemasterd dan je tv aankan aan op de piekhelderheid van de tv, zodat hooglichten hun details behouden in plaats van weg te vallen. Kies de piek die je tv haalt. Dolby Vision-, HDR10+- en HLG-video's, en video's die al binnen de piek vallen, blijven ongewijzigd. Een video met tone mapping heeft geen beeld-in-beeld en speelt Dolby Digital Plus Atmos af zonder de hoogtekanalen.",
+     "toneMap.nits": "{n} nits",
+@@ -1245,6 +1273,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Poprawia jakość filmów i seriali, które nie są anime, poniżej 1080p, od tvOS 26: wideo SD, np. z płyt DVD, za pomocą superrozdzielczości Apple TV, która usuwa ślady kompresji, ale może wygładzać twarze i drobne szczegóły, a 720p za pomocą Lanczos, który zachowuje ostrość. Wideo HDR i Dolby Vision, wideo mniej więcej wielkości ekranu, kanały na żywo i zwiastuny pozostają bez zmian. Zmiana w trakcie odtwarzania ponownie otwiera wideo w tym samym miejscu.",
+     "dolbyVision.felLabel": "Dolby Vision profil 7 FEL",
+     "dolbyVision.felHelp": "Odtwarza wideo profilu 7 z pełną warstwą rozszerzenia (np. niektóre remuxy UHD Blu-ray), włączając tę warstwę w krzywe jasności obrazu, dzięki czemu telewizor z Dolby Vision pokazuje więcej szczegółów z płyty. Uruchamianie i przewijanie trwa nieco dłużej.",
++    "dolbyVision.hdr10PlusLabel": "Konwertuj HDR10+ na Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Odtwarza wideo HDR10+ jako Dolby Vision 8.1, z jasnością każdej sceny pobraną z metadanych HDR10+. Wymaga telewizora z Dolby Vision. Po wyłączeniu HDR10+ pozostaje bez zmian. Nie działa z przekazywaniem bitstreamu.",
+     "toneMap.label": "Mapowanie tonów HDR10",
+     "toneMap.help": "Mapuje wideo HDR10 przygotowane jaśniej, niż potrafi Twój telewizor, do jego jasności szczytowej, dzięki czemu światła zachowują szczegóły zamiast być ucinane. Wybierz jasność szczytową swojego telewizora. Wideo Dolby Vision, HDR10+ i HLG oraz wideo mieszczące się już w tej jasności pozostają bez zmian. Wideo z mapowaniem tonów nie ma obrazu w obrazie i odtwarza Dolby Digital Plus Atmos bez kanałów wysokości.",
+     "toneMap.nits": "{n} nitów",
+@@ -1329,6 +1359,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Amplia filmes e séries que não são anime, abaixo de 1080p, a partir do tvOS 26: o vídeo SD, como os DVD, com a super-resolução da Apple TV, que limpa a compressão mas pode suavizar rostos e detalhes finos, e o 720p com Lanczos, que se mantém nítido. Os vídeos HDR e Dolby Vision, os vídeos com aproximadamente o tamanho do ecrã, os canais em direto e os trailers ficam como estão. Alterá-lo durante um vídeo reabre o vídeo no mesmo ponto.",
+     "dolbyVision.felLabel": "Dolby Vision perfil 7 FEL",
+     "dolbyVision.felHelp": "Reproduz vídeos de perfil 7 com uma camada de melhoria completa (alguns remuxes de UHD Blu-ray) integrando essa camada nas curvas de brilho da imagem, para que uma TV Dolby Vision mostre mais detalhe do disco. O início e as procuras demoram um pouco mais.",
++    "dolbyVision.hdr10PlusLabel": "Converter HDR10+ em Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Reproduz vídeos HDR10+ como Dolby Vision 8.1, com o brilho de cada cena retirado dos metadados HDR10+. Requer uma TV Dolby Vision. Desligado, o HDR10+ fica como está. Não tem efeito com o passthrough de bitstream.",
+     "toneMap.label": "Mapeamento de tons HDR10",
+     "toneMap.help": "Ajusta os vídeos HDR10 masterizados com mais brilho do que a sua TV ao brilho máximo desta, para que as luzes altas mantenham o detalhe em vez de serem cortadas. Escolha o brilho máximo que a sua TV atinge. Os vídeos Dolby Vision, HDR10+ e HLG, e os que já estão dentro do brilho máximo, ficam como estão. Um vídeo com mapeamento de tons não tem imagem na imagem e reproduz Dolby Digital Plus Atmos sem as alturas.",
+     "toneMap.nits": "{n} nits",
+@@ -1413,6 +1445,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Melhora a imagem de filmes e séries que não são animes, abaixo de 1080p, a partir do tvOS 26: vídeo SD, como DVDs, com a super-resolução da Apple TV, que limpa a compressão mas pode suavizar rostos e detalhes finos, e 720p com Lanczos, que continua nítido. Vídeos HDR e Dolby Vision, vídeos com tamanho próximo ao da tela, canais ao vivo e trailers permanecem como estão. Alterar a opção durante um vídeo o reabre no mesmo ponto.",
+     "dolbyVision.felLabel": "Dolby Vision perfil 7 FEL",
+     "dolbyVision.felHelp": "Reproduz vídeos de perfil 7 com camada de aprimoramento completa (alguns remuxes de UHD Blu-ray) incorporando essa camada às curvas de brilho da imagem, para que uma TV Dolby Vision mostre mais detalhes do disco. A inicialização e a busca demoram um pouco mais.",
++    "dolbyVision.hdr10PlusLabel": "Converter HDR10+ em Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Reproduz vídeos HDR10+ como Dolby Vision 8.1, com o brilho de cada cena vindo dos metadados HDR10+. Requer uma TV Dolby Vision. Desativado, o HDR10+ permanece como está. Não tem efeito com o passthrough de bitstream.",
+     "toneMap.label": "Mapeamento de tons HDR10",
+     "toneMap.help": "Ajusta vídeos HDR10 masterizados com mais brilho do que sua TV ao brilho máximo dela, para que as luzes altas mantenham os detalhes em vez de serem cortadas. Escolha o brilho máximo que sua TV atinge. Vídeos Dolby Vision, HDR10+ e HLG, e os que já estão dentro do brilho máximo, permanecem como estão. Um vídeo com mapeamento de tons não tem picture-in-picture e reproduz Dolby Digital Plus Atmos sem as alturas.",
+     "toneMap.nits": "{n} nits",
+@@ -1497,6 +1531,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Mărește rezoluția filmelor și serialelor care nu sunt anime, sub 1080p, începând cu tvOS 26: video SD, cum ar fi DVD-urile, cu super rezoluția Apple TV, care curăță artefactele de compresie, dar poate netezi fețele și detaliile fine, și 720p cu Lanczos, care rămâne clar. Videoclipurile HDR și Dolby Vision, cele aproape la fel de mari ca ecranul, canalele live și trailerele rămân neschimbate. Schimbarea în timpul redării redeschide videoclipul din același punct.",
+     "dolbyVision.felLabel": "Dolby Vision profil 7 FEL",
+     "dolbyVision.felHelp": "Redă videoclipurile cu profil 7 cu strat de îmbunătățire complet (unele remuxuri UHD Blu-ray), cu acel strat integrat în curbele de luminozitate ale imaginii, astfel încât un televizor Dolby Vision afișează mai multe detalii de pe disc. Pornirea și derularea durează puțin mai mult.",
++    "dolbyVision.hdr10PlusLabel": "Convertește HDR10+ în Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Redă videoclipurile HDR10+ ca Dolby Vision 8.1, cu luminozitatea fiecărei scene preluată din metadatele HDR10+. Necesită un televizor Dolby Vision. Dezactivat, HDR10+ rămâne neschimbat. Nu are efect cu transmiterea bitstream.",
+     "toneMap.label": "Mapare de tonuri HDR10",
+     "toneMap.help": "Mapează videoclipurile HDR10 masterizate mai luminos decât televizorul tău la luminozitatea maximă a acestuia, astfel încât zonele luminoase își păstrează detaliile în loc să fie tăiate. Alege luminozitatea maximă a televizorului tău. Videoclipurile Dolby Vision, HDR10+ și HLG, precum și cele deja în limita acestei luminozități, rămân neschimbate. Un videoclip cu mapare de tonuri nu are imagine în imagine și redă Dolby Digital Plus Atmos fără canalele de înălțime.",
+     "toneMap.nits": "{n} de niți",
+@@ -1581,6 +1617,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Повышает разрешение фильмов и сериалов, не являющихся аниме, если оно ниже 1080p, начиная с tvOS 26: видео SD, например DVD, — суперразрешением Apple TV, которое убирает следы сжатия, но может сглаживать лица и мелкие детали, а 720p — методом Lanczos, сохраняющим чёткость. Видео HDR и Dolby Vision, видео примерно с размером экрана, каналы прямого эфира и трейлеры остаются без изменений. Переключение во время просмотра заново открывает видео с того же места.",
+     "dolbyVision.felLabel": "Dolby Vision профиль 7 FEL",
+     "dolbyVision.felHelp": "Воспроизводит видео профиля 7 с полным слоем улучшения (некоторые ремуксы UHD Blu-ray), встраивая этот слой в кривые яркости изображения, чтобы телевизор с Dolby Vision показывал больше деталей диска. Запуск и перемотка занимают немного больше времени.",
++    "dolbyVision.hdr10PlusLabel": "Преобразовывать HDR10+ в Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Воспроизводит видео HDR10+ как Dolby Vision 8.1, беря яркость каждой сцены из метаданных HDR10+. Нужен телевизор с Dolby Vision. Если выключено, HDR10+ остаётся без изменений. Не действует при передаче битстрима.",
+     "toneMap.label": "Тональное отображение HDR10",
+     "toneMap.help": "Приводит видео HDR10, записанные ярче, чем может показать ваш телевизор, к его пиковой яркости, чтобы света сохраняли детали, а не обрезались. Выберите пиковую яркость вашего телевизора. Видео Dolby Vision, HDR10+ и HLG, а также видео в пределах этой яркости остаются без изменений. У видео с тональным отображением нет режима «картинка в картинке», а Dolby Digital Plus Atmos воспроизводится без каналов высоты.",
+     "toneMap.nits": "{n} нит",
+@@ -1665,6 +1703,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Poveča ločljivost filmov in oddaj, ki niso anime, pod 1080p, od tvOS 26: video SD, na primer DVD-je, s super ločljivostjo naprave Apple TV, ki počisti sledi stiskanja, a lahko zgladi obraze in drobne detajle, in 720p z Lanczosom, ki ostane oster. Videi HDR in Dolby Vision, videi, približno tako veliki kot zaslon, kanali v živo in napovedniki ostanejo nespremenjeni. Preklop med predvajanjem znova odpre video na istem mestu.",
+     "dolbyVision.felLabel": "Dolby Vision profil 7 FEL",
+     "dolbyVision.felHelp": "Predvaja videe profila 7 s polno izboljševalno plastjo (nekateri remuxi UHD Blu-ray), ki je vgrajena v svetlostne krivulje slike, tako da televizor z Dolby Vision pokaže več podrobnosti diska. Zagon in previjanje trajata malo dlje.",
++    "dolbyVision.hdr10PlusLabel": "Pretvori HDR10+ v Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Predvaja videe HDR10+ kot Dolby Vision 8.1, s svetlostjo vsakega prizora iz metapodatkov HDR10+. Potreben je televizor z Dolby Vision. Ko je izklopljeno, HDR10+ ostane nespremenjen. Nima učinka s prepuščanjem bitnega toka.",
+     "toneMap.label": "Preslikava tonov HDR10",
+     "toneMap.help": "Videe HDR10, masterirane svetleje od vašega televizorja, preslika na njegovo najvišjo svetlost, da svetle točke ohranijo podrobnosti in se ne porežejo. Izberite najvišjo svetlost svojega televizorja. Videi Dolby Vision, HDR10+ in HLG ter videi, ki so že znotraj te svetlosti, ostanejo nespremenjeni. Video s preslikavo tonov nima slike v sliki in predvaja Dolby Digital Plus Atmos brez višinskih kanalov.",
+     "toneMap.nits": "{n} nitov",
+@@ -1749,6 +1789,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Skalar upp filmer och serier som inte är anime, under 1080p, från tvOS 26: SD-video, som dvd-skivor, med Apple TV:s superupplösning, som rensar upp komprimering men kan jämna ut ansikten och fina detaljer, och 720p med Lanczos, som förblir skarp. Videor i HDR och Dolby Vision, videor som är ungefär lika stora som skärmen, livekanaler och trailers lämnas oförändrade. Om du ändrar det under en video öppnas videon igen på samma ställe.",
+     "dolbyVision.felLabel": "Dolby Vision-profil 7 FEL",
+     "dolbyVision.felHelp": "Spelar upp videor med profil 7 och ett fullständigt förbättringslager (vissa UHD Blu-ray-remuxar) med det lagret inräknat i bildens ljusstyrkekurvor, så att en Dolby Vision-tv visar mer av skivans detaljer. Start och spolning tar lite längre tid.",
++    "dolbyVision.hdr10PlusLabel": "Konvertera HDR10+ till Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Spelar upp videor i HDR10+ som Dolby Vision 8.1 och hämtar varje scens ljusstyrka från deras metadata. Kräver en tv med Dolby Vision. Avstängt förblir HDR10+ som det är. Har ingen effekt med bitstream-genomföring.",
+     "toneMap.label": "HDR10-tonmappning",
+     "toneMap.help": "Anpassar HDR10-videor som är masterade ljusare än din tv till tv:ns toppljusstyrka, så att högdagrar behåller sina detaljer i stället för att klippas. Välj den toppnivå som din tv klarar. Videor i Dolby Vision, HDR10+ och HLG, och videor som redan ligger inom toppnivån, lämnas oförändrade. En tonmappad video har ingen bild-i-bild och spelar upp Dolby Digital Plus Atmos utan höjdkanalerna.",
+     "toneMap.nits": "{n} nits",
+@@ -1833,6 +1875,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Anime olmayan film ve dizileri tvOS 26'dan itibaren 1080p'nin altından yükseltir: DVD gibi SD videoları, sıkıştırma izlerini temizleyen ama yüzleri ve ince ayrıntıları yumuşatabilen Apple TV süper çözünürlüğüyle, 720p'yi ise keskinliği koruyan Lanczos ile. HDR ve Dolby Vision videolar, ekranla yaklaşık aynı boyuttaki videolar, canlı kanallar ve fragmanlar olduğu gibi kalır. Video sırasında değiştirmek videoyu bulunduğu yerden yeniden açar.",
+     "dolbyVision.felLabel": "Dolby Vision profil 7 FEL",
+     "dolbyVision.felHelp": "Tam geliştirme katmanlı profil 7 videolarını (bazı UHD Blu-ray remux'ları), bu katman görüntünün parlaklık eğrilerine katılarak oynatır; böylece Dolby Vision destekli TV diskin daha fazla ayrıntısını gösterir. Başlatma ve ileri sarma biraz daha uzun sürer.",
++    "dolbyVision.hdr10PlusLabel": "HDR10+'ı Dolby Vision'a dönüştür",
++    "dolbyVision.hdr10PlusHelp": "HDR10+ videolarını, her sahnenin parlaklığını HDR10+ meta verilerinden alarak Dolby Vision 8.1 olarak oynatır. Dolby Vision destekli bir TV gerekir. Kapalıyken HDR10+ olduğu gibi kalır. Bitstream aktarımıyla etkisi yoktur.",
+     "toneMap.label": "HDR10 ton eşleme",
+     "toneMap.help": "TV'nizden daha parlak hazırlanmış HDR10 videolarını TV'nizin tepe parlaklığına indirir; böylece parlak alanlar kırpılmak yerine ayrıntısını korur. TV'nizin ulaştığı tepe değerini seçin. Dolby Vision, HDR10+ ve HLG videolar ile zaten tepe değerin içindeki videolar olduğu gibi kalır. Ton eşlenmiş videoda küçük pencere (PiP) olmaz ve Dolby Digital Plus Atmos yükseklikler olmadan oynatılır.",
+     "toneMap.nits": "{n} nit",
+@@ -1917,6 +1961,8 @@ const TEXT = {
+     "upscaling.otherHelp": "Phóng to phim và chương trình không phải anime dưới 1080p, từ tvOS 26: video SD, như DVD, bằng siêu độ phân giải của Apple TV, giúp làm sạch dấu vết nén nhưng có thể làm khuôn mặt và chi tiết nhỏ mịn đi, và 720p bằng Lanczos, giữ độ sắc nét. Video HDR và Dolby Vision, video có kích thước gần bằng màn hình, các kênh trực tiếp và đoạn giới thiệu được giữ nguyên. Chuyển đổi trong khi đang xem sẽ mở lại video tại vị trí hiện tại.",
+     "dolbyVision.felLabel": "Dolby Vision profile 7 FEL",
+     "dolbyVision.felHelp": "Phát video profile 7 có lớp tăng cường đầy đủ (một số bản remux UHD Blu-ray) với lớp đó được gộp vào các đường cong độ sáng của hình ảnh, để TV hỗ trợ Dolby Vision hiển thị nhiều chi tiết của đĩa hơn. Việc bắt đầu phát và tua sẽ lâu hơn một chút.",
++    "dolbyVision.hdr10PlusLabel": "Chuyển HDR10+ sang Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "Phát video HDR10+ dưới dạng Dolby Vision 8.1, với độ sáng của từng cảnh lấy từ siêu dữ liệu HDR10+. Cần TV hỗ trợ Dolby Vision. Khi tắt, HDR10+ được giữ nguyên. Không có tác dụng khi truyền thẳng bitstream.",
+     "toneMap.label": "Ánh xạ tông màu HDR10",
+     "toneMap.help": "Ánh xạ video HDR10 được master sáng hơn TV của bạn xuống độ sáng tối đa của TV, để vùng sáng giữ được chi tiết thay vì bị cháy. Chọn độ sáng tối đa mà TV của bạn đạt được. Video Dolby Vision, HDR10+ và HLG, cùng các video đã nằm trong mức tối đa, được giữ nguyên. Video đã ánh xạ tông màu không có hình trong hình và phát Dolby Digital Plus Atmos mà không có kênh độ cao.",
+     "toneMap.nits": "{n} nit",
+@@ -2001,6 +2047,8 @@ const TEXT = {
+     "upscaling.otherHelp": "从 tvOS 26 起，放大低于 1080p 的非动漫电影和节目：DVD 等标清视频使用 Apple TV 的超分辨率，可清理压缩痕迹，但人脸和细节可能显得过于平滑；720p 使用 Lanczos，保持清晰。HDR 和 Dolby Vision 视频、与屏幕大小相近的视频、直播频道和预告片保持不变。在视频播放期间切换会从当前位置重新打开视频。",
+     "dolbyVision.felLabel": "Dolby Vision 配置文件 7 FEL",
+     "dolbyVision.felHelp": "播放带完整增强层的配置文件 7 视频（部分 UHD Blu-ray remux），并将该层融入画面亮度曲线，让支持 Dolby Vision 的电视呈现更多碟片细节。启动和跳转所需时间会稍长。",
++    "dolbyVision.hdr10PlusLabel": "将 HDR10+ 转换为 Dolby Vision",
++    "dolbyVision.hdr10PlusHelp": "将 HDR10+ 视频作为 Dolby Vision 8.1 播放，每个场景的亮度取自 HDR10+ 元数据。需要支持 Dolby Vision 的电视。关闭时，HDR10+ 保持不变。与比特流直通同时使用时无效。",
+     "toneMap.label": "HDR10 色调映射",
+     "toneMap.help": "将母带亮度高于你电视的 HDR10 视频映射到电视的峰值亮度，使高光保留细节而不是被截断。请选择你的电视能达到的峰值。Dolby Vision、HDR10+ 和 HLG 视频，以及已在峰值范围内的视频保持不变。经过色调映射的视频不支持画中画，播放 Dolby Digital Plus Atmos 时也没有高度声道。",
+     "toneMap.nits": "{n} nits",
+diff --git a/packages/web/src/lib/settings/index.ts b/packages/web/src/lib/settings/index.ts
+index 4e0af2a8..995c19d5 100644
+--- a/packages/web/src/lib/settings/index.ts
++++ b/packages/web/src/lib/settings/index.ts
+@@ -937,6 +937,11 @@ export const settings = {
+       'aiostreams-web-video-super-resolution',
+       false
+     ),
++    /** The Apple TV app plays HDR10+ videos as Dolby Vision profile 8.1 (AIOStreamsTVOS). */
++    hdr10PlusToDolbyVision: device<boolean>(
++      'aiostreams-web-video-hdr10plus-to-dolby-vision',
++      false
++    ),
+     /** The Apple TV app folds a Dolby Vision profile 7 FEL video's enhancement layer into its curves (AIOStreamsTVOS). */
+     dolbyVisionFel: device<boolean>(
+       'aiostreams-web-video-dolby-vision-fel',

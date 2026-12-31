@@ -18,7 +18,8 @@ import PackageDescription
  * no longer stalls the interface, 23.976 and 24 fps MKVs run evenly there, a long source outage no longer freezes the
  * video minutes later, Atmos stays when a title starts on centre dialogue, and live channels keep sound and picture
  * together over clock restarts. FFmpeg comes from FFmpegBuild-SPM (4.5.0, with H.266), a smaller download, and
- * `AetherEngine()` no longer throws. Its new `LoadOptions` (HDR10+ as Dolby Vision, `audioBitstreamIgnoresDialnorm`,
+ * `AetherEngine()` no longer throws. `convertsHDR10PlusToDolbyVision` is new, for the page's Convert HDR10+ to Dolby
+ * Vision switch (off by default, `AetherPlayer.options`). Its other new `LoadOptions` (`audioBitstreamIgnoresDialnorm`,
  * `resumeSnapBackSeconds`, `liveStartAudioLeadSeconds`) are off and the app doesn't use them.
  * Before it, the fork's `main` (38a9534f): ASS subtitles in the software
  * player's Picture in Picture window, which iPhone and iPad have, are plain text, where they were the raw event line.
