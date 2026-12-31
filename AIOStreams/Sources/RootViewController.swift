@@ -371,9 +371,6 @@ final class RootViewController: UIViewController, @preconcurrency RendererViewLi
             if let kind = message["kind"] as? String { Haptics.shared.play(kind) }
         case "haptics":
             if let on = JSON.flag(message["on"]) { Haptics.shared.enabled = on }
-        case "artwork-saving":
-            // Settings > Cache, which the next start of the page goes by.
-            if let on = JSON.flag(message["on"]) { ArtworkCache.saving(on) }
         case "update-notice":
             // Settings > iPhone app > Update notices, kept for the next launch, which offers a newer release.
             if let on = JSON.flag(message["on"]) { UserDefaults.standard.set(on, forKey: "update.notice") }
@@ -623,7 +620,6 @@ final class RootViewController: UIViewController, @preconcurrency RendererViewLi
             PageView.columnStyle,
             afterLoad(LaunchLogo.script),
             afterLoad(Haptics.script),
-            afterLoad(ArtworkCache.script),
         ].compactMap { $0 }.joined(separator: "\n")
     }
 
@@ -638,7 +634,6 @@ final class RootViewController: UIViewController, @preconcurrency RendererViewLi
         guard let folder = PageStart.folder else {
             return rendererDidFail("the web app is missing from the app")
         }
-        ArtworkCache.clearIfOff()
         pageStarted = true
         pageStarts += 1
         if !cssOff, DemoMode.address == nil { CustomCSS.starting() }
