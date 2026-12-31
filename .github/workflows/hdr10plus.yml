@@ -1,0 +1,281 @@
+name: HDR10+ build
+
+# AIOStreams for Apple TV with HDR10+ named to the TV and the Convert HDR10+ to Dolby Vision switch
+# (patches/web/0213), and AetherEngine's tests for both, on GitHub's Macs.
+#
+# Started by hand with a version. The release, with its tag hdr10plus-v<version>, is only made once the
+# engine's tests and the app's build have both passed, from that very build. Without "release" it is a test
+# build, whose .ipa is the run's artifact. Every version is a release of its own; an existing one is never
+# changed.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, such as 2.1.1
+        required: true
+      release:
+        description: Release it as hdr10plus-v<version> once everything has passed
+        type: boolean
+        default: false
+
+run-name: HDR10+ ${{ inputs.version }}${{ inputs.release && ' release' || ' test build' }}
+
+permissions:
+  contents: read
+
+env:
+  APP_VERSION: ${{ inputs.version }}
+
+jobs:
+  # The tag is free, before two Macs work for an hour.
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$APP_VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "not a bundle version: '$APP_VERSION'" >&2; exit 1; }
+          tags="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/hdr10plus-v$APP_VERSION" --jq '.[].ref')"
+          if grep -qx "refs/tags/hdr10plus-v$APP_VERSION" <<< "$tags"; then
+            echo "hdr10plus-v$APP_VERSION exists already" >&2; exit 1
+          fi
+
+  # The engine at the pinned commit: HDR10+ to Dolby Vision, the cdm4 brand, and what they share with
+  # Dolby Vision, HDR10 and the playlists.
+  engine-tests:
+    needs: version
+    runs-on: xcode-27
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Read the engine's pin
+        id: pin
+        run: |
+          python3 scripts/pins.py --check
+          echo "commit=$(sed -n 's/^AETHER_COMMIT=//p' pins.env)" >> "$GITHUB_OUTPUT"
+          echo "repo=$(sed -n 's#.*url: "https://github.com/\([^"]*AetherEngine\)".*#\1#p' AIOStreamsTVOS/Packages/AetherHost/Package.swift)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+        with:
+          repository: ${{ steps.pin.outputs.repo }}
+          ref: ${{ steps.pin.outputs.commit }}
+          path: engine
+
+      # The runner's default is older than its newest, as in the iPhone app's job.
+      - name: Select Xcode
+        run: |
+          xcode=$(ls -d /Applications/Xcode_2[6-9]*.app | grep -vi beta | sort -V | tail -n 1)
+          [ -n "$xcode" ] || xcode=$(ls -d /Applications/Xcode_2[6-9]*.app | sort -V | tail -n 1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+          swift --version
+
+      - name: Build the engine's tests
+        working-directory: engine
+        run: swift build --build-tests --enable-all-traits
+
+      - name: Test
+        working-directory: engine
+        run: |
+          set -o pipefail
+          suites='HDR10PlusDolbyVisionTests|HDR10PlusSignalingTests|HDR10PlusProbeIntegrationTests|HDR10PlusStripTests'
+          suites+='|ForcedDolbyVisionHDR10PlusTests|DolbyVisionBaseLayerTests|DolbyVisionProfile7BaseLayerOptionTests'
+          suites+='|DolbyVisionRecordWithoutRPUTests|RouteDrivenDynamicRangeStateTests|HEVCCodecStringTests'
+          suites+='|Issue460ReloadWithOptionsTests|ReadinessGateLatchesDisplayRefusalTests|IFramePlaylistTextTests'
+          swift test --enable-all-traits --skip-build --filter "$suites" \
+            --experimental-maximum-parallelization-width 4 2>&1 | tee "$RUNNER_TEMP/tests.log"
+          # A filter that matches nothing passes too.
+          for suite in 'HDR10+ -> Dolby Vision Profile 8.1' 'HDR10+ named in SUPPLEMENTAL-CODECS (cdm4)'; do
+            grep -qF "Suite \"$suite\" passed" "$RUNNER_TEMP/tests.log" || { echo "Not run: $suite" >&2; exit 1; }
+          done
+
+  tvos:
+    needs: version
+    runs-on: xcode-27
+    timeout-minutes: 60
+    outputs:
+      build: ${{ steps.build.outputs.build }}
+    defaults:
+      run:
+        working-directory: AIOStreamsTVOS
+    steps:
+      # The whole history: the build number is the commit count, as the iPhone app's.
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Check the pins
+        run: python3 ../scripts/pins.py --check
+
+      # The script the renderer runs before the page: one syntax error in it stops all of it.
+      - name: Check the bridge script compiles
+        run: node scripts/check-bridge.mjs
+
+      - name: Build the web app
+        run: |
+          corepack enable
+          bash scripts/fetch-web.sh
+
+      # The runner's default is older than its newest, as in the iPhone app's job.
+      - name: Select Xcode
+        run: |
+          xcode=$(ls -d /Applications/Xcode_2[6-9]*.app | grep -vi beta | sort -V | tail -n 1)
+          [ -n "$xcode" ] || xcode=$(ls -d /Applications/Xcode_2[6-9]*.app | sort -V | tail -n 1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+          swift --version
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            native/engine/target
+            native/engine/vendor
+          key: tvos-engine-${{ hashFiles('native/engine/Cargo.toml', 'native/engine/Cargo.lock', 'native/engine/rust-toolchain.toml', 'native/engine/src/**', 'native/engine/patches/**', 'scripts/build-engine.sh', 'pins.env') }}
+          restore-keys: tvos-engine-
+
+      # Before the project is generated: SwiftPM won't resolve Packages/AIOEngine without its
+      # xcframework. The Apple TV only; the simulator's slice is for local builds.
+      - name: Build the engine
+        env:
+          ENGINE_TARGETS: aarch64-apple-tvos
+        run: |
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain none
+          fi
+          export PATH="$HOME/.cargo/bin:$PATH"
+          bash scripts/build-engine.sh
+
+      - name: Fetch the renderer
+        run: bash scripts/fetch-renderer.sh
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          cp project.yml project.gen.yml
+          siri_play=$(../scripts/siri-play.sh spec project.gen.yml appletvos)
+          echo "Siri's play action: $siri_play"
+          echo "SIRI_PLAY=$siri_play" >> "$GITHUB_ENV"
+          xcodegen generate --spec project.gen.yml
+          rm -f project.gen.yml
+
+      - uses: actions/cache@v4
+        with:
+          path: AIOStreamsTVOS/build/SourcePackages
+          key: tvos-spm-${{ hashFiles('AIOStreamsTVOS/Packages/AetherHost/Package.swift', 'AIOStreamsTVOS/Packages/AIOEngine/Package.swift', 'AIOStreamsTVOS/project.yml') }}
+
+      # tvOS takes an install as an update only with a higher CFBundleVersion, for the app and its Top
+      # Shelf alike: the commit count, plus this workflow's run number, and
+      # 100 to stay above the Titles per row builds, which count with a run number of their own.
+      - name: Build for Apple TV
+        id: build
+        run: |
+          build=$(( $(git rev-list --count HEAD) + 100 + GITHUB_RUN_NUMBER ))
+          [[ "$APP_VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "not a bundle version: '$APP_VERSION'" >&2; exit 1; }
+          echo "version $APP_VERSION ($build)"
+          echo "BUILD_NUMBER=$build" >> "$GITHUB_ENV"
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          xcodebuild build \
+            -project AIOStreamsTV.xcodeproj \
+            -scheme AIOStreamsTV \
+            -configuration Release \
+            -destination 'generic/platform=tvOS' \
+            -derivedDataPath build \
+            MARKETING_VERSION="$APP_VERSION" \
+            CURRENT_PROJECT_VERSION="$build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Pack the .ipa
+        run: |
+          app="build/Build/Products/Release-appletvos/AIOStreams.app"
+          test -d "$app" || { echo "No app at $app"; ls -R build/Build/Products; exit 1; }
+          if [ "$SIRI_PLAY" = on ]; then ../scripts/siri-play.sh check "$app"; fi
+          shelf="$app/PlugIns/AIOStreamsTopShelf.appex"
+          test -d "$shelf" || { echo "No Top Shelf extension at $shelf"; exit 1; }
+          plist() { /usr/libexec/PlistBuddy -c "Print :$2" "$1/Info.plist"; }
+          echo "App $(plist "$app" CFBundleShortVersionString) ($(plist "$app" CFBundleVersion)), Top Shelf $(plist "$shelf" CFBundleShortVersionString) ($(plist "$shelf" CFBundleVersion))"
+          test "$(plist "$app" CFBundleVersion)" = "$BUILD_NUMBER" \
+            || { echo "The app's CFBundleVersion isn't $BUILD_NUMBER"; exit 1; }
+          test "$(plist "$app" CFBundleShortVersionString)" = "$APP_VERSION" \
+            || { echo "The app's version isn't $APP_VERSION"; exit 1; }
+          test "$(plist "$shelf" CFBundleVersion)" = "$(plist "$app" CFBundleVersion)" \
+            && test "$(plist "$shelf" CFBundleShortVersionString)" = "$(plist "$app" CFBundleShortVersionString)" \
+            || { echo "The Top Shelf extension's version doesn't match the app's"; exit 1; }
+          # AetherEngine's FFmpeg is dynamic frameworks in the app; without them nothing plays.
+          ls "$app/Frameworks" | grep -q '^AetherLibavcodec.framework$' \
+            || { echo "No AetherLibavcodec.framework in $app/Frameworks"; ls -la "$app/Frameworks" || true; exit 1; }
+          # The prebuilt FFmpeg frameworks say MinimumOSVersion 26.0, though built for tvOS 16.0, and
+          # tvOS checks every bundle's as it installs: they take the app's own minimum.
+          min="$(plist "$app" MinimumOSVersion)"
+          for framework in "$app"/Frameworks/*.framework; do
+            /usr/libexec/PlistBuddy -c "Set :MinimumOSVersion $min" "$framework/Info.plist" 2>/dev/null \
+              || /usr/libexec/PlistBuddy -c "Add :MinimumOSVersion string $min" "$framework/Info.plist"
+          done
+          newer() { awk -v a="$1" -v b="$2" 'BEGIN { split(a, x, "."); split(b, y, ".")
+            for (i = 1; i <= 3; i++) { if (x[i] + 0 > y[i] + 0) exit 0; if (x[i] + 0 < y[i] + 0) exit 1 }
+            exit 1 }'; }
+          for bundle in "$shelf" "$app"/Frameworks/*.framework; do
+            need="$(plist "$bundle" MinimumOSVersion)"
+            if newer "$need" "$min"; then echo "$(basename "$bundle") needs tvOS $need, newer than the app's $min"; exit 1; fi
+          done
+          # Writable by its owner, for signers that rewrite binaries in place (zsign).
+          chmod -R u+w "$app"
+          # An ad-hoc signature carrying the App Group the app and its Top Shelf share, which
+          # sideloading tools keep as they sign it again. Inside out.
+          for framework in "$app"/Frameworks/*; do
+            codesign --force --sign - --timestamp=none "$framework"
+          done
+          codesign --force --sign - --timestamp=none --entitlements TopShelf/TopShelf.entitlements "$shelf"
+          codesign --force --sign - --timestamp=none --entitlements App/AIOStreamsTV.entitlements "$app"
+          codesign -d --entitlements - "$app"
+          out="$GITHUB_WORKSPACE/build"
+          mkdir -p "$out"
+          rm -rf Payload "$out/AIOStreams-tvOS.ipa"
+          mkdir Payload
+          cp -R "$app" Payload/
+          zip -qry "$out/AIOStreams-tvOS.ipa" Payload
+          ls -lh "$out/AIOStreams-tvOS.ipa"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AIOStreams-tvOS
+          path: build/AIOStreams-tvOS.ipa
+          if-no-files-found: error
+
+  release:
+    if: inputs.release
+    needs: [engine-tests, tvos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: AIOStreams-tvOS
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_NUMBER: ${{ needs.tvos.outputs.build }}
+        run: |
+          gh release create "hdr10plus-v$APP_VERSION" AIOStreams-tvOS.ipa \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --latest \
+            --title "AIOStreams v$APP_VERSION with HDR10+" \
+            --notes "AIOStreams for Apple TV $APP_VERSION (build $BUILD_NUMBER), on upstream's 2.1.0 and its main.
+
+          - HDR10+ videos are announced to the TV as HDR10+.
+          - Settings → Player → Video → Convert HDR10+ to Dolby Vision plays them as Dolby Vision 8.1 instead, for an Apple TV that sends everything as Dolby Vision. Off by default. It has no effect with bitstream passthrough. The statistics then say HDR10+ → Dolby Vision 8.1.
+          - Settings → Browsing → Home → Titles per row, as before.
+
+          Unsigned: sign it when you install it."
