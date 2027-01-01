@@ -4,7 +4,7 @@ import TVServices
  * The Top Shelf over AIOStreams' icon on the home screen: Continue Watching
  * and Next Up, from the list the app saved when the page last sent it, or
  * one Continue Watching row where the page merges them, as its home page does.
- * Set to a carousel, the same titles full screen, as the TV app shows its own.
+ * Set to a carousel, the same titles full screen, as the TV app shows its own, with their logos or without.
  * Selecting a title opens its page in the app; Play plays it from where it
  * stopped. With nothing to show, tvOS shows the app's Top Shelf image.
  */
@@ -40,8 +40,8 @@ final class ContentProvider: TVTopShelfContentProvider {
         posters = style == .posters
         // The rows' titles in the page's language, as its home page words them.
         let text = TopShelfText.text(for: snapshot.language)
-        if style == .carousel {
-            return completionHandler(carousel(items, text: text, from: from))
+        if style.isCarousel {
+            return completionHandler(carousel(items, style: style, text: text, from: from))
         }
         // With the page's "Merge Continue Watching and Next Up" on, one row in the home page's order.
         let sections = (snapshot.merged
@@ -70,12 +70,16 @@ final class ContentProvider: TVTopShelfContentProvider {
      * the picture the app drew of its movie or show (`TopShelfCarousel`), else its landscape poster or backdrop
      * (`TopShelfItem.art`), never an episode's still; without such art, a movie keeps its thumbnail and an episode
      * its show's poster. Above the title, the row it's from and the episode; under it, its overview and running time.
+     * Without a logo (`.plainCarousel`), only ever the backdrop, the app's picture of it or the server's own, as
+     * every other picture can carry the title: a title without a backdrop is left out.
      */
-    private func carousel(_ items: [TopShelfItem], text: TopShelfText, from: String) -> TVTopShelfContent? {
-        let shown = items.compactMap { carouselItem($0, text: text) }
-        let drawn = items.filter { $0.carouselFileName.flatMap(TopShelfStore.carouselFile(named:)) != nil }.count
+    private func carousel(_ items: [TopShelfItem], style: TopShelfStyle, text: TopShelfText, from: String) -> TVTopShelfContent? {
+        let pictured = style == .plainCarousel ? items.filter { $0.backdrop != nil } : items
+        let shown = pictured.compactMap { carouselItem($0, style: style, text: text) }
+        let drawn = items.filter { $0.carouselFileName(for: style).flatMap(TopShelfStore.carouselFile(named:)) != nil }.count
         let unlinked = items.filter { $0.playURL == nil }.count
-        var why = "\(items.count) in \(from), carousel, \(drawn) with their drawn picture"
+        var why = "\(items.count) in \(from), \(style.rawValue), \(drawn) with their drawn picture"
+        if pictured.count < items.count { why += ", \(items.count - pictured.count) left out for having no backdrop" }
         if unlinked > 0 { why += ", \(unlinked) without a link" }
         if items.isEmpty { why += "; the list is empty (nothing in Continue Watching or Next Up)" }
         TopShelfStore.noteAsked(shown: shown.count, why: why)
@@ -84,7 +88,7 @@ final class ContentProvider: TVTopShelfContentProvider {
         return shown.isEmpty ? nil : TVTopShelfCarouselContent(style: .details, items: shown)
     }
 
-    private func carouselItem(_ item: TopShelfItem, text: TopShelfText) -> TVTopShelfCarouselItem? {
+    private func carouselItem(_ item: TopShelfItem, style: TopShelfStyle, text: TopShelfText) -> TVTopShelfCarouselItem? {
         guard let play = item.playURL else { return nil }
         let shelf = TVTopShelfCarouselItem(identifier: item.id)
         shelf.title = item.title
@@ -93,13 +97,13 @@ final class ContentProvider: TVTopShelfContentProvider {
         shelf.contextTitle = [row, item.episodeLabel].compactMap { $0 }.joined(separator: " · ")
         shelf.summary = item.overview
         if let durationMs = item.durationMs, durationMs > 0 { shelf.duration = durationMs / 1000 }
-        if let file = item.carouselFileName.flatMap(TopShelfStore.carouselFile(named:)) {
-            // The app's own picture (`TopShelfCarousel`): the backdrop with the logo, drawn for a 4K screen.
+        if let file = item.carouselFileName(for: style).flatMap(TopShelfStore.carouselFile(named:)) {
+            // The app's own picture (`TopShelfCarousel`): the backdrop, with the logo or without, drawn for a 4K screen.
             shelf.setImageURL(file, for: .screenScale1x)
             shelf.setImageURL(file, for: .screenScale2x)
-        } else if let art = item.art {
-            // Until it's drawn: the landscape poster, which carries the title. The page asks for 1920 wide;
-            // twice that for a 4K screen, where the server has it.
+        } else if let art = style == .plainCarousel ? item.backdrop : item.art {
+            // Until it's drawn: the landscape poster, which carries the title, or without a logo the backdrop
+            // itself. The page asks for 1920 wide; twice that for a 4K screen, where the server has it.
             if let url = URL(string: art) { shelf.setImageURL(url, for: .screenScale1x) }
             if let url = URL(string: TopShelfStore.sized(art, width: TopShelfStore.artWidth * 2)) {
                 shelf.setImageURL(url, for: .screenScale2x)

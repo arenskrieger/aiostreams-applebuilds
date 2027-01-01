@@ -6,7 +6,8 @@ import UIKit
  * backdrop without its title, darkened toward the left, with the title's logo (else its name) at the same
  * place on every one. A landscape poster carries its title wherever its designer put it, often low in the
  * middle, where the home screen's app row covers it. Saved into every App Group folder under the title's
- * `carouselFileName`, where the extension finds them; until then it shows the landscape poster.
+ * `carouselFileName`, where the extension finds them; until then it shows the landscape poster. Set to the
+ * carousel without a logo, the picture is the backdrop alone, and until it's drawn the server's own stands in.
  */
 enum TopShelfCarousel {
     /// The carousel fills the screen: 1920 by 1080 points, drawn at twice that for a 4K screen.
@@ -22,7 +23,7 @@ enum TopShelfCarousel {
 
     /// Draws the pictures the list's titles don't have yet, takes away those of titles no longer on it, and
     /// tells tvOS to ask the extension again when any were drawn. A newer list stops the one before.
-    static func draw(_ items: [TopShelfItem]) {
+    static func draw(_ items: [TopShelfItem], style: TopShelfStyle) {
         let last = drawing
         last?.cancel()
         drawing = Task.detached(priority: .utility) {
@@ -31,7 +32,7 @@ enum TopShelfCarousel {
             // The list often comes as the app leaves the screen, which keeps it awake for 8 s (AppDelegate).
             let awake = await Awake()
             await awake.begin()
-            await drawMissing(items)
+            await drawMissing(items, style: style)
             await awake.end()
         }
     }
@@ -54,12 +55,12 @@ enum TopShelfCarousel {
         }
     }
 
-    private static func drawMissing(_ items: [TopShelfItem]) async {
+    private static func drawMissing(_ items: [TopShelfItem], style: TopShelfStyle) async {
         var drawn = 0
         var failed: [String] = []
         for item in items {
             guard !Task.isCancelled else { break }
-            guard let name = item.carouselFileName, TopShelfStore.carouselFile(named: name) == nil,
+            guard let name = item.carouselFileName(for: style), TopShelfStore.carouselFile(named: name) == nil,
                   let backdrop = item.backdrop else { continue }
             // The page asks for 1920 wide; the picture is drawn at twice that.
             let address = TopShelfStore.sized(backdrop, width: Int(size.width * scale))
@@ -68,7 +69,7 @@ enum TopShelfCarousel {
                 continue
             }
             var logo: UIImage?
-            if let address = item.logo {
+            if style == .carousel, let address = item.logo {
                 switch await download(address) {
                 case let .image(image): logo = image
                 // No such logo, or not one UIKit reads: the title in type stands in for good.
@@ -81,8 +82,10 @@ enum TopShelfCarousel {
                 }
             }
             guard !Task.isCancelled else { break }
-            guard let data = autoreleasepool(invoking: { picture(image, logo: logo, title: item.title) }),
-                  TopShelfStore.saveCarouselFile(data, named: name) else {
+            let data = autoreleasepool {
+                style == .plainCarousel ? picture(image) : picture(image, logo: logo, title: item.title)
+            }
+            guard let data, TopShelfStore.saveCarouselFile(data, named: name) else {
                 failed.append(item.title)
                 continue
             }
@@ -91,9 +94,9 @@ enum TopShelfCarousel {
         // Stopped by a newer list too, which finds these drawn and says nothing of them.
         if drawn > 0 { TVTopShelfContentProvider.topShelfContentDidChange() }
         guard !Task.isCancelled else { return }
-        TopShelfStore.pruneCarouselFiles(keeping: Set(items.compactMap(\.carouselFileName)))
+        TopShelfStore.pruneCarouselFiles(keeping: Set(items.compactMap { $0.carouselFileName(for: style) }))
         if drawn > 0 || !failed.isEmpty {
-            var line = "[top-shelf] carousel: \(drawn) pictures drawn"
+            var line = "[top-shelf] \(style.rawValue): \(drawn) pictures drawn"
             if !failed.isEmpty { line += ", not drawn: \(failed.joined(separator: ", "))" }
             EngineLogBook.note(line)
         }
@@ -134,19 +137,10 @@ enum TopShelfCarousel {
     /// The backdrop filling the screen, a shade from the left edge for the logo and tvOS's own text, and the
     /// logo, else the title in large type, in the upper left.
     private static func picture(_ backdrop: UIImage, logo: UIImage?, title: String) -> Data? {
-        let format = UIGraphicsImageRendererFormat.preferred()
-        format.scale = scale
-        format.opaque = true
-        // Saved as 8-bit JPEG: standard range, not the 16-bit extended range a 4K screen would pick.
-        format.preferredRange = .standard
-        let image = UIGraphicsImageRenderer(size: size, format: format).image { context in
-            UIColor.black.setFill()
-            context.fill(CGRect(origin: .zero, size: size))
-            backdrop.draw(in: filling(backdrop.size))
-
+        picture(backdrop) { context in
             let shade = [UIColor.black.withAlphaComponent(0.6).cgColor, UIColor.black.withAlphaComponent(0).cgColor]
             if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: shade as CFArray, locations: [0, 1]) {
-                context.cgContext.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: size.width * 0.6, y: 0), options: [])
+                context.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: size.width * 0.6, y: 0), options: [])
             }
 
             let box = CGSize(width: size.width * logoBox.width, height: size.height * logoBox.height)
@@ -158,6 +152,21 @@ enum TopShelfCarousel {
             } else {
                 drawTitle(title, in: box)
             }
+        }
+    }
+
+    /// The backdrop filling the screen, with what `over` draws on it; nothing for the carousel without a logo.
+    private static func picture(_ backdrop: UIImage, over: (CGContext) -> Void = { _ in }) -> Data? {
+        let format = UIGraphicsImageRendererFormat.preferred()
+        format.scale = scale
+        format.opaque = true
+        // Saved as 8-bit JPEG: standard range, not the 16-bit extended range a 4K screen would pick.
+        format.preferredRange = .standard
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { context in
+            UIColor.black.setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+            backdrop.draw(in: filling(backdrop.size))
+            over(context.cgContext)
         }
         return image.jpegData(compressionQuality: 0.85)
     }

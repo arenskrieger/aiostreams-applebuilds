@@ -54,11 +54,15 @@ struct TopShelfItem: Codable, Equatable {
     var playURL: URL? { URL(string: link) }
 
     /// The carousel picture the app draws for this title, named after what it's drawn from, so a new backdrop,
-    /// logo or way of drawing gives a new file; nil without a backdrop.
-    var carouselFileName: String? {
-        guard let backdrop else { return nil }
+    /// logo or way of drawing gives a new file, and the carousel without a logo never shows one drawn with it;
+    /// nil without a backdrop, or in a style that isn't a carousel.
+    func carouselFileName(for style: TopShelfStyle) -> String? {
+        guard style.isCarousel, let backdrop else { return nil }
+        let parts = style == .plainCarousel
+            ? [TopShelfStore.carouselDrawing, style.rawValue, backdrop]
+            : [TopShelfStore.carouselDrawing, backdrop, logo ?? "", title]
         var hash: UInt64 = 1_469_598_103_934_665_603 // FNV-1a
-        for byte in [TopShelfStore.carouselDrawing, backdrop, logo ?? "", title].joined(separator: "\u{1F}").utf8 {
+        for byte in parts.joined(separator: "\u{1F}").utf8 {
             hash ^= UInt64(byte)
             hash &*= 1_099_511_628_211
         }
@@ -84,8 +88,13 @@ enum TopShelfStyle: String {
     /// Full screen, as the TV app's own: each movie's or show's backdrop with its logo (`TopShelfCarousel`),
     /// its overview and its buttons, never an episode's still.
     case carousel
+    /// The same with the backdrop alone, no logo or title on it; tvOS shows the title once it's clicked.
+    case plainCarousel = "carousel-plain"
     /// Nothing: tvOS shows the app's Top Shelf image.
     case off
+
+    /// Full screen, one title at a time, with pictures the app draws (`TopShelfCarousel`).
+    var isCarousel: Bool { self == .carousel || self == .plainCarousel }
 }
 
 /**

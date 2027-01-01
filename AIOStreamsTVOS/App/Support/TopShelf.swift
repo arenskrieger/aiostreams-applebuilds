@@ -23,7 +23,7 @@ enum TopShelf {
         if items == TopShelfStore.load(), merged == TopShelfStore.merged, style == TopShelfStore.style, lastSaved {
             received = (Date(), items, dropped, style, merged, true)
             // Pictures tvOS cleared from the caches are drawn again; those still there are kept.
-            if style == .carousel { TopShelfCarousel.draw(items) }
+            if style.isCarousel { TopShelfCarousel.draw(items, style: style) }
             return
         }
         let saved = TopShelfStore.save(items, merged: merged, style: style)
@@ -45,7 +45,7 @@ enum TopShelf {
         if saved {
             TVTopShelfContentProvider.topShelfContentDidChange()
             checkPicture(items, style: style)
-            if style == .carousel { TopShelfCarousel.draw(items) } else { TopShelfCarousel.clear() }
+            if style.isCarousel { TopShelfCarousel.draw(items, style: style) } else { TopShelfCarousel.clear() }
         } else {
             NSLog("[top-shelf] no App Group container took the list; groups: %@", TopShelfStore.entitled.joined(separator: ", "))
         }
@@ -54,8 +54,8 @@ enum TopShelf {
     /// The app is back on screen: the carousel's pictures that weren't drawn are tried again, as the page
     /// sends its list only when it changes. Before the page's first list there's nothing to do.
     static func appWillEnterForeground() {
-        guard let received, received.saved, received.style == .carousel else { return }
-        TopShelfCarousel.draw(received.items)
+        guard let received, received.saved, received.style.isCarousel else { return }
+        TopShelfCarousel.draw(received.items, style: received.style)
     }
 
     /// The first picture asked about, so the same one isn't fetched again with each list.
@@ -71,7 +71,13 @@ enum TopShelf {
      */
     private static func checkPicture(_ items: [TopShelfItem], style: TopShelfStyle) {
         guard style != .off, let first = items.first else { return }
-        let address = (style == .posters ? first.poster : nil) ?? (style == .carousel ? first.art : nil) ?? first.image
+        let address: String?
+        switch style {
+        case .posters: address = first.poster ?? first.image
+        case .carousel: address = first.art ?? first.image
+        case .plainCarousel: address = first.backdrop
+        case .thumbnails, .off: address = first.image
+        }
         guard let address, address != checkedPicture else { return }
         checkedPicture = address
         let host = URLComponents(string: address)?.host ?? "no host"
@@ -203,7 +209,8 @@ enum TopShelf {
         let art = items.compactMap(\.art)
         let backdrops = items.compactMap(\.backdrop)
         let logos = items.compactMap(\.logo).count
-        let drawn = items.compactMap(\.carouselFileName).filter { TopShelfStore.carouselFile(named: $0) != nil }.count
+        let style = TopShelfStore.style
+        let drawn = items.compactMap { $0.carouselFileName(for: style) }.filter { TopShelfStore.carouselFile(named: $0) != nil }.count
         let noImage = items.count - images.count
         let noPoster = items.count - posters.count
         let noArt = items.count - art.count
