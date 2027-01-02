@@ -583,6 +583,22 @@ YouTube trailers play in the player. The app asks YouTube's player API for the v
 AIOStreams' desktop and Android apps do (`YouTube.swift` in the repository's `Shared`). Where YouTube gives none,
 the page opens the trailer's link, which goes to the YouTube app if it's installed.
 
+Of a title's trailers the app plays **the best one**: in the page's language first, then the largest. The metadata
+names one without saying how large it is, and an English one where it knows no other, so the app also searches
+YouTube for the title's trailers in the page's language and takes one of those where it is larger, or the metadata's
+isn't in the language (`App/Support/TrailerFinder.swift`; the page sends the title with a title's first trailer,
+`patches/web/0216-tvos-the-best-trailer.patch`). Only a sure match counts (`TrailerMatch.swift`): the whole name, the year and
+the language, no teaser, clip or subtitled original, and for a show only its first season's or one that names none. So
+far it knows how German uploads say so; with the page in another language the metadata's trailer plays. YouTube is
+searched once for a title and the pick kept for a month (three days where nothing was better), and after a refusal not
+for ten minutes.
+
+**4K trailers** (Settings → Browsing → Trailers, on by default) plays trailers above 1080p. YouTube has those in VP9, which
+AVPlayer plays once the app has registered tvOS's decoder, from tvOS 26.2. The app serves AVPlayer YouTube's playlist cut
+to what it wants, on the device itself (`TrailerPlaylists.swift`): VP9 from 720p up, without HDR. One that plays two seconds
+without a picture, fails, or shows nothing for ten goes on in H.264, 1080p at most, and after the first of these, or two of the
+others in a row, so do the next ones until the app is started again. The Trailer log says which trailer it took and why, and the size that shows.
+
 Trailers can also **play by themselves** in a card you rest on, the hero and title pages (Settings →
 Interface → Trailers, **Play by themselves**). They are off by default on a new install; an install
 that already had a server saved when it updated keeps them as they were

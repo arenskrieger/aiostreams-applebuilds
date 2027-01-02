@@ -93,6 +93,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func sceneWillEnterForeground(_ scene: UIScene) {
         endBackgroundTask()
         TopShelf.appWillEnterForeground()
+        TrailerPlaylists.shared.appWillEnterForeground()
         main.appWillEnterForeground()
     }
 

@@ -775,7 +775,14 @@ final class MainViewController: UIViewController, PressWatcher {
         case "youtube-resolve":
             // A trailer: its stream, for the player. Without one the page opens the link, which the YouTube app takes.
             let request = message.text("request") ?? ""
-            YouTube.resolve(message.text("id") ?? "") { [weak self] stream in
+            // With the title it's for, the best of the title's trailers (`TrailerFinder`), where the page says so.
+            var asked = TrailerFinder.Request(id: message.text("id") ?? "", title: nil, uhd: message.flag("uhd") == true)
+            if let name = message.text("title"), let year = message.number("year"),
+               (1900...2200).contains(year), let language = message.text("language") {
+                asked.title = TrailerTitle(name: name, original: message.text("originalTitle"), year: Int(year),
+                                           series: message.flag("series") == true, language: language)
+            }
+            TrailerFinder.resolve(asked) { [weak self] stream in
                 var answer: Message = ["type": "youtube-resolved", "request": request, "url": nullable(stream?.url)]
                 if let language = stream?.originalLanguage { answer["originalLanguage"] = language }
                 self?.sendToPage(answer)

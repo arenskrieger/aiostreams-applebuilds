@@ -17,7 +17,7 @@ extension ProtocolError: LocalizedError {
 }
 
 struct LoadRequest {
-    let url: String
+    var url: String
     let headers: [String: String]
     /// Moved by a seek made before the engine has the load (`AetherPlayer.checkingLive`).
     var startMs: Double
