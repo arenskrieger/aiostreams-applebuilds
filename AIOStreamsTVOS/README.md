@@ -775,8 +775,9 @@ again.
   The page sends each title's `backdrop`, `logo`
   and landscape poster `art`, and its overview as `description` (`patches/web/0181-tvos-top-shelf.patch`).
 - **Carousel without logo** (`carousel-plain`, `patches/web/0215-tvos-top-shelf-carousel-without-logo.patch`) is the
-  same carousel with the backdrop alone: no logo or name on it and no shade. The title, its overview and the buttons
-  come with a click, as in the other, from tvOS. Until the app has drawn a picture, the server's own backdrop
+  same carousel with the backdrop alone: no logo or name on it and no shade. The overview and the buttons
+  come with a click, as in the other, from tvOS, which doesn't show the title with them (seen on tvOS 27.3.1), so the
+  overview starts with it, on a line of its own, with the episode (`Show · S1 E3`). Until the app has drawn a picture, the server's own backdrop
   stands in, never the landscape poster, which carries the title; a title without a backdrop is left out. Its
   pictures have file names of their own, so none drawn with a logo shows after switching.
 - Selecting a title opens its page in the app (`aiostreams://item/…`); Play plays it, from where it

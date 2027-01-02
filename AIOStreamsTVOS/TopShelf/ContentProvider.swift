@@ -71,7 +71,7 @@ final class ContentProvider: TVTopShelfContentProvider {
      * (`TopShelfItem.art`), never an episode's still; without such art, a movie keeps its thumbnail and an episode
      * its show's poster. Above the title, the row it's from and the episode; under it, its overview and running time.
      * Without a logo (`.plainCarousel`), only ever the backdrop, the app's picture of it or the server's own, as
-     * every other picture can carry the title: a title without a backdrop is left out.
+     * every other picture can carry the title: a title without a backdrop is left out. Its name leads the overview.
      */
     private func carousel(_ items: [TopShelfItem], style: TopShelfStyle, text: TopShelfText, from: String) -> TVTopShelfContent? {
         let pictured = style == .plainCarousel ? items.filter { $0.backdrop != nil } : items
@@ -95,7 +95,11 @@ final class ContentProvider: TVTopShelfContentProvider {
         // "Continue watching · S1 E3": why it's here, and which episode.
         let row = item.resumes ? text.continueWatching : text.nextUp
         shelf.contextTitle = [row, item.episodeLabel].compactMap { $0 }.joined(separator: " · ")
-        shelf.summary = item.overview
+        // tvOS shows the overview with the buttons but not the title, which the other carousel has in its
+        // picture. Without a logo it leads the overview instead, on a line of its own, with the episode.
+        shelf.summary = style == .plainCarousel
+            ? [item.label, item.overview].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n")
+            : item.overview
         if let durationMs = item.durationMs, durationMs > 0 { shelf.duration = durationMs / 1000 }
         if let file = item.carouselFileName(for: style).flatMap(TopShelfStore.carouselFile(named:)) {
             // The app's own picture (`TopShelfCarousel`): the backdrop, with the logo or without, drawn for a 4K screen.
