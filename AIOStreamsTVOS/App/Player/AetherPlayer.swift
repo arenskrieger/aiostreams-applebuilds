@@ -475,7 +475,8 @@ final class AetherPlayer {
         picker.cancel()
         let shift = seconds.flatMap { at in request.archive.map { (archive: $0, minute: Int(at / 60)) } }
         // An engine's stream from where it is now, which can differ from the address the page has for it.
-        let address = shift.map { $0.archive.address(from: $0.minute) } ?? EngineStreams.shared.current(request.url)
+        let address = shift.map { $0.archive.address(from: $0.minute) } 
+            ?? TrailerPlaylists.shared.current(EngineStreams.shared.current(request.url))
         guard let url = URL(string: address) else { return }
         loadedAddress = address
         awaitsStream = false
@@ -524,6 +525,7 @@ final class AetherPlayer {
         current = request
         queued = nil
         ended = false
+        watchTrailer(request)
         // Before the audio session's activation below, which would otherwise ask for every channel.
         loadedPassthrough = asksPassthrough(request)
         AudioOutput.leavesChannelsToEngine = loadedPassthrough
@@ -1232,6 +1234,58 @@ final class AetherPlayer {
         if engine.hasFirstFrameReadyForDisplay { firstFrameShown() }
     }
 
+    // MARK: Trailers
+
+    /// Watches a trailer start, until it shows or another video takes its place.
+    private var trailerWatch: Task<Void, Never>?
+
+    /**
+     * A 4K trailer (`TrailerPlaylists`) that plays without a picture, or hasn't shown one after a while, goes on in
+     * 1080p: VP9 where tvOS says it decodes it, but shows black, would leave the sound alone, with no error to go by.
+     * Then the trailer log says what size shows.
+     */
+    private func watchTrailer(_ request: LoadRequest) {
+        trailerWatch?.cancel()
+        trailerWatch = nil
+        guard request.isTrailer, request.playsOnAVPlayer else { return }
+        let generation = generation
+        trailerWatch = Task { @MainActor [weak self] in
+            var waited = 0.0
+            while true {
+                try? await Task.sleep(nanoseconds: 500_000_000)
+                guard !Task.isCancelled, let self, generation == self.generation, !self.ended else { return }
+                // Until the engine has the load, its picture and clock are the last video's.
+                let loaded = self.loadedAt != nil
+                if loaded, self.engine.hasFirstFrameReadyForDisplay {
+                    if let url = URL(string: request.url) { TrailerPlaylists.shared.shown(url) }
+                    break
+                }
+                guard !self.paused else { continue }
+                waited += 0.5
+                let played = loaded ? self.engine.clock.currentTime - request.startMs / 1000 : 0
+                if played > 2, self.leave4K(String(format: "%.1f s of sound without a picture", played), lasting: true) { return }
+                if waited >= 10, self.leave4K("no picture after 10 s", lasting: false) { return }
+            }
+            try? await Task.sleep(nanoseconds: 5_000_000_000)
+            guard !Task.isCancelled, let self, generation == self.generation, !self.ended,
+                  let size = self.engine.currentAVPlayerItem?.presentationSize, size.width > 0 else { return }
+            let spot = request.trailerSpot.map { " (\($0))" } ?? ""
+            EngineLogBook.note("[trailer] player\(spot): shows \(Int(size.width))x\(Int(size.height))")
+        }
+    }
+
+    /// The trailer again in 1080p, if it's playing from its 4K playlist; `lasting`, and so do the next ones.
+    private func leave4K(_ why: String, lasting: Bool) -> Bool {
+        guard var request = current, request.isTrailer, let url = URL(string: request.url),
+              let hd = TrailerPlaylists.shared.hd(of: url) else { return false }
+        let refused = TrailerPlaylists.shared.notShown(lasting: lasting)
+        EngineLogBook.note("[trailer] player: 4K, \(why); on in 1080p\(refused ? ", as the next trailers do" : "")")
+        request.url = hd.absoluteString
+        if engine.hasFirstFrameReadyForDisplay { request.startMs = shownSeconds * 1000 }
+        start(request, reopen: true)
+        return true
+    }
+
     /// The video shows its first picture and plays: the page stops showing buffering.
     private func firstFrameShown() {
         logStartTiming()
@@ -1262,6 +1316,8 @@ final class AetherPlayer {
             start(request, asLive: true)
             return
         }
+        // A 4K trailer, which AVPlayer refuses where its VP9 doesn't decode: on in 1080p, before the page hears of it.
+        if leave4K("failed: \(error.prefix(160))", lasting: false) { return }
         let info = engine.errorInfo
         // An origin that answers byte ranges with other bytes, as IPTV catch-up archives do, at the open or
         // mid-video: once more read straight through from its start, before the page hears of it.

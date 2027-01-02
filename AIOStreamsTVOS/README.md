@@ -583,6 +583,24 @@ YouTube trailers play in the player. The app asks YouTube's player API for the v
 AIOStreams' desktop and Android apps do (`YouTube.swift` in the repository's `Shared`). Where YouTube gives none,
 the page opens the trailer's link, which goes to the YouTube app if it's installed.
 
+Of a title's trailers the app plays **the best one**: in the page's language first, then English, and of those the
+largest. The metadata names one without saying how large it is, an English one where it knows no other, and sometimes one
+YouTube no longer has, so the app also searches YouTube for the title's trailers and takes one of those where it is larger,
+or the metadata's isn't in the language or doesn't play (`App/Support/TrailerFinder.swift`; the page sends the title with a
+title's first trailer, `patches/web/0215-tvos-the-best-trailer.patch`). The search marks what's in 4K, so only those and a
+few others are asked for their stream. Only a sure match counts (`TrailerMatch.swift`): the whole name, the year, by the
+upload's title or its age, and the language, no teaser, clip or fan's concept, and for a show only its first season's or one
+that names none. It searches in English, German, French, Spanish, Italian, Brazilian Portuguese, Polish, Turkish and
+Russian; in the page's other languages, whose countries mostly subtitle films, for English ones, and leaves a trailer of
+the metadata's that isn't English as it is. YouTube is searched once for a title and the pick kept for a month (three days
+where nothing was better), and after a refusal not for ten minutes.
+
+**4K trailers** (Settings → Browsing → Trailers, on by default) plays trailers above 1080p. YouTube has those in VP9, which
+AVPlayer plays once the app has registered tvOS's decoder, from tvOS 26.2. The app serves AVPlayer YouTube's playlist cut
+to what it wants, on the device itself (`TrailerPlaylists.swift`): VP9 from 720p up, without HDR. One that plays two seconds
+without a picture, fails, or shows nothing for ten goes on in H.264, 1080p at most, and after the first of these, or two of the
+others in a row, so do the next ones until the app is started again. The Trailer log says which trailer it took and why, and the size that shows.
+
 Trailers can also **play by themselves** in a card you rest on, the hero and title pages (Settings →
 Interface → Trailers, **Play by themselves**). They are off by default on a new install; an install
 that already had a server saved when it updated keeps them as they were

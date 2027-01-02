@@ -14,6 +14,12 @@ enum YouTube {
     struct Stream {
         let url: String
         let originalLanguage: String?
+        /// The video's own title, for the Apple TV app's pick between trailers (`TrailerFinder`), as the next two are.
+        var title: String? = nil
+        /// The width of its largest landscape picture in H.264 or VP9, not HDR; 0 where YouTube says none.
+        var width = 0
+        /// `url` is an HLS playlist of every size.
+        var hls = false
     }
 
     private struct Client {
@@ -90,44 +96,55 @@ enum YouTube {
             return done(nil)
         }
         Task.detached {
-            // Within the page's wait for the answer (`resolveYouTube`, 20 s): a slow first client took up to
-            // 20 s itself, two asks of 10, and the page had given up before the second was tried.
-            let started = Date()
-            let deadline = started.addingTimeInterval(budget)
-            var stream: Stream?
-            func took() -> String { String(format: "%.1f s", Date().timeIntervalSince(started)) }
-            for client in clients {
-                guard deadline.timeIntervalSinceNow > 1 else {
-                    note("\(videoId) \(client.name): not tried, out of time")
-                    break
-                }
-                do {
-                    stream = try await ask(client, videoId, until: deadline)
-                    if stream == nil { note("\(videoId) \(client.name): no stream, at \(took())") }
-                } catch {
-                    note("\(videoId) \(client.name): \(error.localizedDescription), at \(took())")
-                }
-                if stream != nil {
-                    note("\(videoId) \(client.name): found a stream in \(took())")
-                    break
-                }
-            }
-            if stream == nil { note("\(videoId): no client found a stream, after \(took())") }
-            let found = stream
+            let found = await stream(for: videoId)
             await MainActor.run {
-                if let found, let url = URL(string: found.url), let language = found.originalLanguage {
-                    // The links expire after some six hours, and the page asks again after one.
-                    originals = originals.filter { $0.value.found.timeIntervalSinceNow > -6 * 3600 }
-                    originals[url] = (language, Date())
-                }
+                if let found, let url = URL(string: found.url) { remember(found.originalLanguage, of: url) }
                 done(found)
             }
         }
     }
 
-    /// The address is a YouTube stream's: they all come from googlevideo.com.
+    /// The stream of a valid video ID, asked of each client in turn, or only the first (`quick`), which lists
+    /// every size. Within the page's wait for the answer (`resolveYouTube`, 20 s): a slow first client took up to
+    /// 20 s itself, two asks of 10, and the page had given up before the second was tried.
+    static func stream(for videoId: String, within budget: TimeInterval = budget, quick: Bool = false) async -> Stream? {
+        let started = Date()
+        let deadline = started.addingTimeInterval(budget)
+        func took() -> String { String(format: "%.1f s", Date().timeIntervalSince(started)) }
+        for client in quick ? Array(clients.prefix(1)) : clients {
+            guard deadline.timeIntervalSinceNow > 1 else {
+                note("\(videoId) \(client.name): not tried, out of time")
+                break
+            }
+            do {
+                if let stream = try await ask(client, videoId, until: deadline) {
+                    note("\(videoId) \(client.name): found a stream in \(took())")
+                    return stream
+                }
+                note("\(videoId) \(client.name): no stream, at \(took())")
+            } catch {
+                note("\(videoId) \(client.name): \(error.localizedDescription), at \(took())")
+            }
+        }
+        note("\(videoId): no client found a stream, after \(took())")
+        return nil
+    }
+
+    /// The original audio's language of the stream at `url`, for the player (`originalLanguage(of:)`).
+    @MainActor static func remember(_ language: String?, of url: URL) {
+        guard let language else { return }
+        // The links expire after some six hours, and the page asks again after one.
+        originals = originals.filter { $0.value.found.timeIntervalSinceNow > -6 * 3600 }
+        originals[url] = (language, Date())
+    }
+
+    /// The path of the playlists the Apple TV app makes of YouTube's (`TrailerPlaylists`), on the device itself.
+    static let ownPath = "/youtube-trailer/"
+
+    /// The address is a YouTube stream's: they all come from googlevideo.com, or are the app's own playlist of them.
     static func serves(_ url: URL) -> Bool {
         guard let host = url.host?.lowercased() else { return false }
+        if host == "127.0.0.1", url.path.hasPrefix(ownPath) { return true }
         return host == "googlevideo.com" || host.hasSuffix(".googlevideo.com")
     }
 
@@ -137,7 +154,7 @@ enum YouTube {
     @MainActor static func originalLanguage(of url: URL) -> String? { originals[url]?.language }
 
     /// The whole lookup, every client's asks, under the page's 20 s.
-    private static let budget: TimeInterval = 18
+    static let budget: TimeInterval = 18
     /// One ask, at most: so a slow first client leaves the second its turn.
     private static let askLongest: TimeInterval = 6
 
@@ -153,13 +170,28 @@ enum YouTube {
                 let formats = streaming?["formats"] as? [[String: Any]] ?? []
                 let url = client.hls ? streaming?["hlsManifestUrl"] as? String
                     : formats.lazy.compactMap { $0["url"] as? String }.first
-                return url.map { Stream(url: $0, originalLanguage: originalLanguage(streaming)) }
+                return url.map {
+                    Stream(url: $0, originalLanguage: originalLanguage(streaming),
+                           title: (answer["videoDetails"] as? [String: Any])?["title"] as? String,
+                           width: largestWidth(streaming), hls: client.hls)
+                }
             }
             // Without a visitor id YouTube refuses, but hands one out for the next ask.
             guard let id = (answer["responseContext"] as? [String: Any])?["visitorData"] as? String else { return nil }
             visitor = id
         }
         return nil
+    }
+
+    private static func largestWidth(_ streaming: [String: Any]?) -> Int {
+        let formats = streaming?["adaptiveFormats"] as? [[String: Any]] ?? []
+        return formats.compactMap { format -> Int? in
+            guard let type = format["mimeType"] as? String, type.hasPrefix("video/"),
+                  type.contains("avc1") || type.contains("vp9\"") || type.contains("vp09.00"),
+                  let width = format["width"] as? Int, let height = format["height"] as? Int, width > height
+            else { return nil }
+            return width
+        }.max() ?? 0
     }
 
     private static func originalLanguage(_ streaming: [String: Any]?) -> String? {
